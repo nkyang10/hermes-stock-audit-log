@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#2700 — 研究報告 · 2026-11-30_23:45 — 記憶體報復式反彈 × 信貸未鬆（熊市反彈）</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2469 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1614 項決策</span>
+      <span class="stat">130 項快照</span>
+      <span class="stat">725 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-11-30 23:45 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2026-11-30_23:45 — 記憶體報復式反彈 × 信貸未鬆（熊市反彈）</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h2 class="md-h">研究報告 · 2026-11-30 盤中（10:45 ET / 23:45 HKT）</h2>
+<br>
+<p><strong>市場狀態</strong>：regular session，可執行交易</p>
+<p><strong>資料來源</strong>：Futu OpenAPI（Tier-1 即時，11:41 HKT 抓取）、technical.md（21:40 HKT 日線結構）、macro_context.md、credit_regime.md、portfolio_risk.md、MySQL news.db（llm_score ≥ 6，25 條）</p>
+<p><strong>整體信心</strong>：76%</p>
+<br>
+<hr class="md-hr">
+<br>
+<h3 class="md-h">一、Bottom Line</h3>
+<br>
+<li>今日係<strong>半導體報復式反彈第二天</strong>：記憶體三雄 WDC +9.11%、STX +9.72%、MU +5.82%、SKHY +6.73%；INTC +2.11%（Google 選 EMIB-T）、TSM +3.83%（A14 套件）— 亞洲時段 SK 海力士/KOSPI 強勢傳導</li>
+<li>但同一時間<strong>防守股被抽血</strong>：WMT −3.05%（日內位置 1.7%，幾乎收喺全日最低）、XLP −1.51%、COST −1.31%、MCD −1.02% → 典型 risk-on 輪動，唔係防守股基本面轉壞</li>
+<li><strong>信貸制度未解除</strong>：HYG 距 60 日高位 −2.35%（門檻 −2%），距 60 日低回升只 +0.37%（需 +2%）→ credit_contained = false，傳染格仍屬 contagious（歷史回撤 −11.70% vs contained −3.83%）</li>
+<li><strong>結論</strong>：呢個係熊市反彈（bear-market rally）而非趨勢翻轉。20 日回報仍然全線負數（NVDA −29.6%、MU −30.8%、SNDK −48.7%、AMD −25.1%、SOXX −21.7%），冇一隻收復 MA20 以上嘅中期均線</li>
+<li>12/9 FOMC（+25bp 定價 92-100%）前維持「唔開新倉」gate，今日 9 隻持倉全部 HOLD，0 筆交易</li>
+<br>
+<hr class="md-hr">
+<br>
+<h3 class="md-h">二、信貸制度 × 宏觀</h3>
+<br>
+<h4 class="md-h">2.1 信貸制度（credit_regime.md 21:41 HKT）</h4>
+<li>HYG 距 60 日高位 <strong>−2.35%</strong> → 🔴 受壓（門檻 −2%，已過）</li>
+<li>HYG 距 60 日低位回升 <strong>+0.37%</strong> → 🔒 未達解除（需 +2%）</li>
+<li>HY/IG 比率 0.7366（60 日高 0.7556）</li>
+<li>傳染測試：<strong>credit_contained = false</strong> → 板塊爆 + HY 擴闊 = contagious，預期回撤 −11.70%（contained 只 −3.83%，差 3 倍）</li>
+<li>四象限：信貸壓力 × VIX 恐慌（VIX 23.37，2 年 75 百分位 19.7）→ 歷史回撤 −5.77% 但預期回報 +2.42%（方向相反，唔可以當單邊買入訊號）</li>
+<li>預測未來 60 日回撤 −4.14%（基準 −3.58%）→ ⚠️ 只做 risk budget，唔係倉位開關（rolling OOS 13 年只贏 3 年）</li>
+<li>解除訊號未出現 → 歷史上壓力期 fwd60 只 +1.83%，解除後 +3.04%</li>
+<br>
+<h4 class="md-h">2.2 宏觀</h4>
+<li>ES 期指 7,335.25（+0.00%）｜NQ 期指 26,964.00（+0.00%）— 持平，冇額外方向</li>
+<li>VIX 23.37（−1.60%）— 由 5 日高回落但仍高於 2 年 75 百分位</li>
+<li>10Y 債息 4.93%（−0.14%）— 貼近 5% 心理關口</li>
+<li>12/9 FOMC：+25bp 已定價 92-100%；10 月 CPI +0.4% m/m、核心 +0.3%（連續第三個月）、10 月非農 +165,000（大幅高於 65,000 預期）→ 加息幾近鎖定</li>
+<li>美元指數逼近 104 → 對 MSFT（dollar beta −2.03）、AMZN（−1.29）、MCD（−1.05）最不利</li>
+<li>本週事件：12/1-12/3 黃仁勳國會作證（三場）、本週內 11 月就業報告、12/3 Salesforce 財報、12/10 CPI</li>
+<br>
+<h4 class="md-h">2.3 新聞重點（MySQL news.db，llm_score 7）</h4>
+<li><strong>NVDA</strong>：黃仁勳本週赴國會作證（NYT「in the Hot Seat」、CNBC「embattled CEO」）；Nvidia 已改革出口合規；Gigabyte 伺服器經馬來西亞轉運遭審查；董事會「唔打算復任 Jensen」文件 vs 實際復任 → 訴訟風險</li>
+<li><strong>半導體競爭</strong>：Broadcom TPU 每美元效能勝 NVDA（分析師稱真正贏家）；Amazon 準備對外賣 Trainium；Morgan Stanley 將另一隻 AI 晶片股列新首選</li>
+<li><strong>記憶體</strong>：高盛估 2028 記憶體佔超大規模 capex 近 40%；AI 可能吞噬明年 1/3 DRAM 晶圓產能；但 SK 海力士被指係 Rubin 延期「HBM4 問題」真正輸家</li>
+<li><strong>INTC</strong>：Google 據報選用 Intel EMIB-T 封裝做第 9 代 TPU → 對代工業務實質利好</li>
+<li><strong>CRWD</strong>：439 億美元全股票收購 Zscaler（溢價 34%），CEO 稱唔擔心稀釋 → 但股價當日反應負面</li>
+<li><strong>META</strong>：摩根大通估 2027 capex 2,550 億（+78% YY）壓自由現金流</li>
+<li><strong>宏觀</strong>：Seeking Alpha「聯儲局下一次加息已定價，dot plot 未定價」；AI 債務熱潮改變信貸壓力 playbook</li>
+<br>
+<hr class="md-hr">
+<br>
+<h3 class="md-h">三、持倉逐隻分析（9 隻，全部 HOLD）</h3>
+<br>
+<h4 class="md-h">AAPL — $355.93（−0.73%）</h4>
+<li>52wk 位置 <strong>95.8%</strong>（距歷史高 360.83 只 1.4%）｜日內位置 15.3%（收喺全日低位）｜量比 0.73</li>
+<li>VWAP $357.48 → 現價低於 VWAP 0.43%；盤口 bid 5 股 vs ask 133 股（B/A 0.04，賣壓明顯）</li>
+<li>趨勢：5d +2.67%、20d +2.76%、趨勢分數 70/100 多頭；MA10 352.24 / MA20 349.15 / MA50 343.48 三線全在下方（多頭排列）</li>
+<li>持倉：7 股 @ $298.11 → +19.4%（+$405）</li>
+<li>判斷：貼 52 週高 + 日內收低 + B/A 0.04 = 高位派發特徵；但基本面（Q4 收入 $114.5B 紀錄、AI capex 無包袱、mkt beta 0.39 防守性）仍係組合最穩</li>
+<li>行動：HOLD，唔加（貼高位唔追），唔減（防守倉要留）</li>
+<li>止蝕 $345（MA20 下方 1.2%）；回落至 MA20 349.15 附近縮量企穩 → 可加 2 股</li>
+<br>
+<h4 class="md-h">MSFT — $495.18（+0.47%）</h4>
+<li>52wk 位置 70.1%｜日內位置 90.0%（貼全日高）｜量比 0.97｜VWAP $493.21 → 價高於 VWAP 0.40%</li>
+<li>趨勢：5d −1.09%、20d −7.03%、趨勢分數 <strong>0/100 空頭</strong>；MA10 501.06 / MA20 515.27 / MA50 519.45 三線全在上方</li>
+<li>持倉：10 股 @ $387.46 → +27.8%（+$1,077）</li>
+<li>基本面：Azure +19% 仍健康；美國空軍 Cloud One 外洩質詢係聲譽風險；美元 beta −2.03（組合最高）係主要壓力</li>
+<li>判斷：今日 +0.47% 只係大市 beta 帶動，趨勢分數 0/100 未扭轉；500 阻力（14 次觸及）未破</li>
+<li>行動：HOLD；止賺 476（跌破即減 3 股鎖大部分利潤）</li>
+<br>
+<h4 class="md-h">GOOGL — $287.73（+4.65%）</h4>
+<li>52wk 位置 16.6%（深度落後）｜日內位置 92.3%（貼全日高）｜量比 <strong>1.38（放量）</strong>｜VWAP $283.14 → 價高於 VWAP 1.62%</li>
+<li>盤口 bid 94 vs ask 10（B/A 9.4 極強買盤）；gap +1.41% 開高</li>
+<li>趨勢：5d +0.84%、20d −3.12%、趨勢分數 15/100；MA10 278.93 / MA20 282.61 / MA50 316.79 → <strong>今日一舉收復 MA10 + MA20</strong></li>
+<li>持倉：33 股 @ $349.58 → −17.7%（−$2,041）；倉位 29.8%、年化波動 38.5%（組合最大單一風險）</li>
+<li>基本面：Google 洽租 SpaceX 算力（長期正面）；比利時資料中心停工（執行風險）；數碼稅壓力；CDS 曾創歷史高位</li>
+<li>判斷：放量收復 MA20 係技術面轉強第一訊號，但 20d 仍負、MA50 316.79 遠在上方；單日 +4.65% 屬超賣反彈</li>
+<li>行動：HOLD 唔減（低位唔斬），今日唔加（信貸受壓期唔追反彈高點）</li>
+<li>減倉觸發維持：日收 &lt; 262.73 → 減 11 股（最高優先）；若未來兩日企穩 282.61 之上並縮量 → 可小幅加倉</li>
+<br>
+<h4 class="md-h">AMZN — $257.97（+1.52%）</h4>
+<li>52wk 位置 68.1%｜日內位置 77.3%｜量比 0.90｜VWAP $257.12 → 價高於 VWAP 0.33%</li>
+<li>盤口 bid 20 vs ask 56（B/A 0.36 賣壓）；趨勢分數 25/100 空頭；MA10 256.05 / MA20 257.70 / MA50 255.17 → 剛站回 MA20 + MA50</li>
+<li>持倉：23 股 @ $256.57 → +0.5%（+$32）</li>
+<li>基本面：Trainium 對外銷售（第二成長曲線）長線正面；capex $220B / FCF 轉負係短期包袱；美元 beta −1.29</li>
+<li>判斷：均價附近、技術面中性偏弱（B/A 0.36），冇明確 edge</li>
+<li>行動：HOLD；加倉觸發：連兩日收 &gt; 258.84 且量比 &gt; 1.2 → 加 5 股；止蝕 234</li>
+<br>
+<h4 class="md-h">WMT — $129.07（−3.05%）</h4>
+<li>52wk 位置 81.9%｜日內位置 <strong>1.7%（幾乎收喺全日最低）</strong>｜量比 1.01｜VWAP $130.51 → 價低於 VWAP 1.10%</li>
+<li>盤口 bid 785 vs ask 95（B/A 8.26 低位有承接買盤）</li>
+<li>趨勢：5d +5.63%、20d +9.80%、趨勢分數 70/100 多頭；MA10 129.23 / MA20 127.69 / MA50 118.56 三線在下方</li>
+<li>持倉：12 股 @ $118.64 → +8.8%（+$125）</li>
+<li>判斷：跌 3% 係防守股被抽血（risk-on 輪動），唔係公司壞消息；現價 129.07 已略破 MA10 129.23，浮盈收窄至 8.8%</li>
+<li>行動：HOLD；<strong>止蝕上調 128 → 127.50（MA20 下方）</strong>；日收 &lt; 127.69 → 減 6 股</li>
+<li>唔加（防守倉被賣，唔接刀）</li>
+<br>
+<h4 class="md-h">MU — $684.57（+5.82%）</h4>
+<li>52wk 位置 45.0%｜gap <strong>+4.34%（同向趨勢裂口）</strong>｜日內位置 72.6%｜量比 <strong>1.44 放量</strong></li>
+<li>VWAP $684.50 → 價 ≈ VWAP（均衡）；盤口 bid 32 vs ask 10（B/A 3.2）</li>
+<li>趨勢：5d −6.30%、20d −30.75%、趨勢分數 0/100 空頭；MA10 678.57（剛收復）/ MA20 728.44 / MA50 888.86</li>
+<li>持倉：2 股 @ $907.81 → −24.6%（−$446）</li>
+<li>基本面四重利好：高盛估 2028 記憶體佔超大規模 capex 40%、三星拒絕馬斯克建廠（對 MU 利好）、長期 DRAM 供應談判、AI 可能吞噬明年 1/3 DRAM 產能</li>
+<li>風險：SK 海力士被指係 Rubin 延期「HBM4 問題」真正輸家；年化波動 <strong>89.5%</strong>（組合最高）、beta 對大市 3.67</li>
+<li>判斷：放量 + 收復 MA10 678.57 係轉強第一訊號，但 20d −30.75% 仍屬深跌反彈</li>
+<li>行動：HOLD；唔加（信貸受壓 + 波動 89.5% 唔宜加大）；唔減（−24.6% 斬倉鎖蝕）</li>
+<li>止蝕 540；12/17 業績前若日收 &lt; 600 → 減 1 股</li>
+<br>
+<h4 class="md-h">MCD — $279.74（−1.02%）</h4>
+<li>52wk 位置 47.6%｜日內位置 38.9%｜量比 0.78｜VWAP $279.56 → 價 ≈ VWAP</li>
+<li>盤口 bid 34 vs ask 300（B/A 0.11 賣壓重）</li>
+<li>趨勢：5d +3.77%、20d +9.81%、趨勢分數 70/100 多頭；MA10 276.53 / MA20 274.95 / MA50 254.56 全在下方</li>
+<li>持倉：6 股 @ $255.20 → +9.6%（+$147）</li>
+<li>判斷：防守股今日回吐，但仍在 MA10 上方 1.2%；20d +9.81% 趨勢健康</li>
+<li>行動：HOLD；止蝕 273.68（MA20 下方）；回踩 276-277 縮量企穩 → 加 2 股</li>
+<br>
+<h4 class="md-h">JPM — $323.71（+0.23%）</h4>
+<li>52wk 位置 53.7%｜日內位置 16.8%（近全日低）｜量比 0.63（縮量）｜VWAP $324.84 → 價低於 VWAP 0.35%</li>
+<li>盤口 bid 4 vs ask 50（B/A 0.08）；趨勢分數 15/100 空頭；MA10 324.27 / MA20 332.63 / MA50 334.80</li>
+<li>持倉：7 股 @ $343.31 → −5.7%（−$137）</li>
+<li>基本面：10Y 4.93% 貼近 5% 對淨息差中性偏正，但息曲線唔夠斜、KBW 銀行指數弱</li>
+<li>判斷：縮量微升、日內收低，冇明確方向；倉位細</li>
+<li>行動：HOLD；止蝕 305；加倉觸發：日收 &gt; 332.63（MA20）且 XLF 同步轉強</li>
+<br>
+<hr class="md-hr">
+<br>
+<h3 class="md-h">四、非持倉觀察（唔入場）</h3>
+<br>
+<h4 class="md-h">INTC — $58.61（+2.11%）</h4>
+<li>52wk 位置 21.8%｜20d −37.66%（極弱）｜量比 0.88｜趨勢 30/100</li>
+<li>催化：Google 據報選 Intel EMIB-T 封裝做第 9 代 TPU → 代工業務實質利好</li>
+<li>判斷：單一客戶訂單消息 + 20d −37.66% 自由落體 = 典型接刀風險；EPS −0.06、PE 負</li>
+<li>唔入場；等日線企穩 MA20 57.63 連續兩日 + 量縮至 0.7x 以下再考慮</li>
+<br>
+<h4 class="md-h">TSM — $366.88（+3.83%）</h4>
+<li>52wk 位置 43.4%｜20d −18.17%｜量比 1.15｜日內位置 47.1%｜VWAP 367.11（價略低於 VWAP）</li>
+<li>催化：A14 製程套件達 0.9 版本、亞洲半導體強勢、關稅豁免</li>
+<li>判斷：候選中技術面最好之一（gap +3.37% 同向、量能溫和），但 20d 仍 −18%、信貸受壓</li>
+<li>唔入場（12/9 FOMC 前唔開新倉）；12/9 後部署候選</li>
+<li>觀察觸發：日收 &gt; MA20 375.58 且量比 &gt; 1.2 → 12/9 後建倉 3-5%</li>
+<br>
+<h4 class="md-h">AMKR — $35.94（+4.69%）</h4>
+<li>52wk 位置 <strong>9.9%（極低位）</strong>｜20d −16.69%｜量比 0.71（縮量）｜日內位置 85.1%（貼高）</li>
+<li>判斷：52 週 9.9 百分位 = 深度受損；量能不足 0.71x → 反彈力度唔夠</li>
+<li>唔入場</li>
+<br>
+<h4 class="md-h">SKHY — $127.54（+6.73%）</h4>
+<li>52wk 位置 26.2%｜20d −26.28%｜量比 1.70 放量｜B/A 6.71 強買盤</li>
+<li>但 SK 海力士被指係 NVDA Rubin 延期「HBM4 問題」真正輸家 → 結構性隱憂</li>
+<li>唔入場（單日 +6.7% 追高 + 負面結構性消息並存）</li>
+<br>
+<h4 class="md-h">XLC — $108.20（+0.67%）</h4>
+<li>52wk 位置 43.3%｜20d +6.20%｜趨勢 60/100 多頭｜MA10 105.01 / MA20 104.85 在下方</li>
+<li>今日收 108.20 貼全日高（日內 90.4%），量比 0.68</li>
+<li>判斷：防守性通訊板塊 + 趨勢多頭，係 12/9 後部署首選</li>
+<li>唔入場（FOMC gate）；12/9 若 25bp dovish dots → 建倉 3-5%</li>
+<br>
+<h4 class="md-h">XLV — $183.44（−0.41%）</h4>
+<li>52wk 位置 82.8%｜20d +0.09%｜MA20 184.84 在現價上方 0.8%｜B/A 0.24 賣壓</li>
+<li>判斷：貼 52 週高位但今日偏軟，唔急</li>
+<li>觀察，12/9 後部署次選</li>
+<br>
+<h4 class="md-h">MDY — $661.26（−0.23%）</h4>
+<li>52wk 位置 54.7%｜20d −2.07%｜MA20 662.33 略在上方｜B/A 2.63</li>
+<li>判斷：中型股中性，冇 edge → 唔入場</li>
+<br>
+<h4 class="md-h">IWM — $273.13（−0.24%）</h4>
+<li>52wk 位置 52.7%｜20d −3.60%｜趨勢 30/100｜日內位置 16.2%（近低）</li>
+<li>判斷：小型股落後、日內弱 → 唔接</li>
+<br>
+<h4 class="md-h">其他 watchlist 快評</h4>
+<li>META $629.61（+0.10%）：52wk 42.3%、20d +0.71%、量比 1.41；但 JPM 估 2027 capex 2,550 億壓 FCF → 估值風險，唔入</li>
+<li>TSLA $407.68（+1.92%）：PE 448、gap +3.75% 但日內位置 27.7%（gap 回填中）→ 純消息驅動，唔接</li>
+<li>CRWV $46.70（+5.78%）：20d −27.31%、債券殖利率 18%、被剔出納指 100 → 典型 falling knife，唔接</li>
+<li>BE $175.41（+7.60%）：20d −26.67%、PE 106（EPS −0.37）→ 唔接</li>
+<li>CRWD $230.90（+6.31%）：439 億收購 Zscaler 稀釋風險，52wk 72.1%、PE 2456 → 唔接</li>
+<li>GS $830.21（+2.13%）：20d −12.38%、趨勢 0/100，KBW 銀行指數弱 → 唔接</li>
+<li>SNDK $88.42（+3.58%）：振幅 8.6%、量比 2.50、日內位置 17.0%（由 +10.7% 高位回吐）→ 極度波動，唔接</li>
+<li>WDC/STX 今日 +9.1%/+9.7%：已連續兩日爆升，gap +6.4%/+6.45% 追高風險極大 → 唔接</li>
+<li>IBB $219.51（−0.04%）：52wk 94.7%（貼高位）、20d +0.80% → 貼高位唔追</li>
+<li>GRMN $290.64（+1.11%）：52wk 81.0%、日內 97.0% 貼高、量比 0.52 → 量能不足</li>
+<li>防守/公用：XLU $43.43（−0.70%）、XLI $166.12（+0.34%）、XLB $51.98（−0.34%）、XLRE $43.90（−0.54%）、XLY $120.12（+0.13%）→ 全部冇 edge</li>
+<li>金融：XLF $56.88（−0.49%）、日內 14.7% 近低 → 唔接</li>
+<br>
+<hr class="md-hr">
+<br>
+<h3 class="md-h">五、行動總結</h3>
+<br>
+<li><strong>9 隻持倉全部 HOLD，0 筆交易</strong></li>
+<li>止蝕更新：WMT 128 → <strong>127.50</strong>（貼 MA20 下方；浮盈已收窄至 8.8%）</li>
+<li>其餘止蝕維持：NVDA 140、AAPL 345、MSFT 476、GOOGL 257、AMZN 234、MU 540、MCD 273.68、JPM 305</li>
+<li>12/9 FOMC gate 生效：唔開新倉，只維護現有持倉</li>
+<li>12/9 後部署次序：XLC（趨勢多頭）→ TSM（若收復 MA20 375.58）→ XLV → AAPL 回踩 MA20 加倉</li>
+<li>本週風險窗：12/1-12/3 黃仁勳國會作證（NVDA 二元風險，會拖動整個半導體）、本週內 11 月就業報告、12/3 Salesforce 財報、12/10 CPI</li>
+<br>
+<p>--- EN:</p>
+<p>Nine holdings all HOLD, zero trades. Sharp risk-on rotation into memory/semis (WDC +9.1%, STX +9.7%, MU +5.8%, SKHY +6.7%, TSM +3.8%) while defensives bleed (WMT −3.05% at day low, XLP −1.51%, COST −1.31%). But credit stress persists (HYG −2.35% off 60d high, credit_contained=false/contagious) and VIX 23.4 remains above the 2-year 75th percentile — this is a bear-market bounce, not a reversal. No new positions before Dec 9 FOMC (+25bp priced 92-100%). WMT stop raised 128→127.50 as unrealized gain shrank to 8.8%. Deployment candidates post-Dec-9: XLC, TSM (if reclaims MA20 375.58), XLV, AAPL on MA20 pullback.</p>
+<hr class="md-hr">
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #2700 · 2026-11-30 23:45 HKT</p>
+</footer>
+</body>
+</html>
