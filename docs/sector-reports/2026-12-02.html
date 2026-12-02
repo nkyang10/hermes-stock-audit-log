@@ -1,0 +1,312 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股板塊新聞分析 · 24h</title>
+<style>
+:root{--paper:#f7f4ef;--ink:#1f2421;--muted:#6b6a63;--green:#3e7a52;--red:#b8462f;--amber:#9a7b3f;--neutral:#b9b6ad;--line:#ddd7cc;--card:#fffdf9}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:34px 20px 70px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:700}
+h1{font-family:"Noto Serif TC","Songti TC",Georgia,serif;font-size:34px;line-height:1.2;margin:8px 0 6px;font-weight:700}
+.sub{font-size:13.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:13px 16px}
+.stat .n{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat.g .n{color:var(--green)} .stat.r .n{color:var(--red)} .stat .l{font-size:11.5px;color:var(--muted)}
+.sent{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 18px;margin-bottom:20px}
+.sl{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:9px}
+.dbar{display:flex;width:100%;border-radius:3px;overflow:hidden;margin:0}
+.dg{background:var(--green)} .dr{background:var(--red)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.dot-g{background:var(--green)} .dot-r{background:var(--red)} .dot-n{background:var(--neutral)} .dot-m{background:linear-gradient(90deg,#3e7a52 50%,#b8462f 50%)}
+.nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+.nav a{font-size:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:3px 9px;border-radius:4px}
+.blk{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-left-style:solid;border-radius:9px;padding:17px 20px;margin-bottom:15px;scroll-margin-top:14px}
+.hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.ttl{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700}
+.pill{font-size:11.5px;font-weight:700;color:#fff;padding:2px 9px;border-radius:4px}
+.pg{background:var(--green)} .pr{background:var(--red)} .pn{background:#a9a69d} .pm{background:var(--amber)}
+.cnt{font-size:11.5px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.brrow{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.brrow .dbar{flex:1;max-width:320px}
+.brtxt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr{font-size:14.5px;margin:0 0 12px;color:#2c312d}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px}
+.chip{font-size:11px;color:#41503f;background:#eef2ea;border:1px solid #dde4d7;border-radius:3px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.nl{margin:0 0 13px;padding:0;list-style:none}
+.nl li{position:relative;padding-left:17px;margin-bottom:7px;font-size:14px}
+.nl li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:#b9b3a6}
+.nl li.pos::before{background:var(--green)} .nl li.neg::before{background:var(--red)}
+.nl .tm{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}
+.ent{font-weight:700;color:#0f1a13}
+.jd{background:#f6f3ec;border:1px solid #e4ddcf;border-radius:7px;padding:12px 14px}
+.jdhead{font-family:"Noto Serif TC",serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.jg-line{border-left:3px solid;padding-left:11px;margin-bottom:9px}
+.jg-line:last-child{margin-bottom:0}
+.jg-label{font-size:11px;font-weight:700;letter-spacing:.04em;margin-bottom:3px}
+.jl2{margin:0;padding-left:15px;font-size:13.5px;color:#3b403c}
+.jl2 li{margin-bottom:3px}
+.warn{background:#fbf1e6;border:1px solid #e8d3b8;border-left-width:4px;border-left-style:solid;border-left-color:var(--amber);border-radius:6px;padding:11px 14px;font-size:13px;color:#6a5738;margin-bottom:16px}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
+@media(max-width:600px){h1{font-size:26px}.stats{grid-template-columns:1fr}.cnt{margin-left:0}.brtxt{font-size:10.5px}.wrap{padding:24px 14px 60px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">美股 · 全市場 sector 新聞分析</div>
+<h1>美股板塊新聞摘要<br>綠色好消息 · 紅色壞消息</h1>
+<div class="sub">最近 24 小時 · 513 條相關新聞 → 10 個板塊 · 生成於 2026-12-02 18:41 HKT</div></header>
+<div class="stats">
+<div class="stat"><div class="n">513</div><div class="l">相關新聞條目</div></div>
+<div class="stat"><div class="n">10</div><div class="l">有新聞嘅板塊</div></div>
+<div class="stat g"><div class="n">108</div><div class="l">合併後重點條目</div></div></div>
+<div class="sent"><div class="sl">板塊方向</div>
+<div class="legend">
+<span><i class="dot dot-g"></i>利好 0 個</span>
+<span><i class="dot dot-r"></i>不利 0 個</span>
+<span><i class="dot dot-m"></i>分歧 10 個</span>
+<span><i class="dot dot-n"></i>中性 0 個</span></div></div>
+<div class="chips" style="margin-bottom:18px"><span class="chip">NVDA ×17</span><span class="chip">AMZN ×10</span><span class="chip">聯準會 ×8</span><span class="chip">MU ×3</span><span class="chip">AMD ×3</span><span class="chip">Broadcom ×3</span><span class="chip">HPE ×3</span><span class="chip">CoreWeave ×3</span><span class="chip">Nebius ×3</span><span class="chip">川普 ×3</span></div>
+<div class="nav"><a href="#s-0">半導體</a><a href="#s-1">人工智能</a><a href="#s-2">科技</a><a href="#s-3">宏觀</a><a href="#s-4">地緣政治</a><a href="#s-5">消費</a><a href="#s-6">金融</a><a href="#s-7">工業</a><a href="#s-8">能源</a><a href="#s-9">其他</a></div>
+<section class="blk" id="s-0" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">半導體</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">249 篇 → 12 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:58.3%"></div><div class="dr" style="width:41.7%"></div></div><span class="brtxt">好消息 58% · 壞消息 42%</span></div>
+  <p class="tr">過去24小時半導體板塊由<b class="ent">NVDA</b>主導，多空訊號交織。<b class="ent">NVDA</b>執行長黃仁勳赴國會作證，承認AI晶片曾流入中國，美國司法部對其發出傳票調查晶片走私，S&amp;P將AA評級列入負向觀察，政策與治理風險明顯升溫；同時川普政府傳出考慮入股<b class="ent">NVDA</b>、川普公開力挺，加上<b class="ent">NVDA</b>與<b class="ent">Cerebras</b>結盟、SpaceX太空晶片合作等利多，股價與AI族群震盪走高。記憶體端韓國11月晶片出口創新高、<b class="ent">MU</b> HBM產能鎖定至2027年、<b class="ent">SK hynix</b> DRAM增速領先，支撐報價與利潤率。<b class="ent">AMD</b>獲Waymo自駕晶片長約、<b class="ent">INTC</b>客製晶片規模突破50億美元、<b class="ent">AVGO</b> Google訂單延長至2031年，顯示AI需求從GPU擴散至客製晶片與記憶體。惟<b class="ent">AMZN</b>自研Trainium3性價比超越<b class="ent">NVDA</b> GB300並計劃2027年外售，中國雲端三巨頭轉向國產晶片，長期競爭與政策風險仍存。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-02 15:58 HKT</span><b class="ent">NVDA</b>黃仁勳赴華府接受國會11小時閉門質詢，焦點在其與疑似中國間諜往來及AI晶片流向中國。</li>
+<li class="neg"><span class="tm">12-02 11:57 HKT</span>黃仁勳宣誓作證時承認<b class="ent">NVDA</b>高階AI晶片曾流入中國，推翻公司多年否認違反美國貿易限制的說法。</li>
+<li class="neg"><span class="tm">12-02 13:28 HKT</span>彭博報導美國司法部近幾週對<b class="ent">NVDA</b>發出傳票，協助調查晶片走私中國的刑事案件（另有 6 篇同類報導）</li>
+<li class="neg"><span class="tm">12-02 17:16 HKT</span><b class="ent">BABA</b>、<b class="ent">Tencent</b>與<b class="ent">ByteDance</b>計劃把2027年<b class="ent">NVDA</b>採購預算轉向國產晶片，以因應美國出口限制收緊。</li>
+<li class="pos"><span class="tm">12-02 05:51 HKT</span>韓國11月晶片出口年增264.9%至創紀錄的630億美元，帶動<b class="ent">SK Hynix</b>漲5%、<b class="ent">MU</b>漲6%。</li>
+<li class="pos"><span class="tm">12-02 11:10 HKT</span><b class="ent">MU</b>簽下延續至2031年之後的合約，並稱即使最低價格也能超越過去利潤率，12月9日起可啟動350億美元回購。</li>
+<li class="pos"><span class="tm">12-02 08:28 HKT</span><b class="ent">MU</b>已鎖定2027年大部分HBM供應合約，接下來須全力擴產以滿足資料中心需求。</li>
+<li class="pos"><span class="tm">12-02 04:32 HKT</span><b class="ent">AMD</b>獲Waymo選定為自駕平台晶片供應商，多年合約激勵股價單日大漲9%。</li>
+<li class="pos"><span class="tm">12-02 13:12 HKT</span><b class="ent">INTC</b>在執行長陳立武帶領下客製晶片年化規模突破50億美元，並計劃2027年爭取Arm架構伺服器晶片設計訂單。</li>
+<li class="pos"><span class="tm">12-02 01:46 HKT</span><b class="ent">Broadcom</b>因Google晶片合作可望延續至2031年的說法大漲6%，Bernstein稱其估值便宜，<b class="ent">AMD</b>、<b class="ent">Marvell</b>同步走強。</li>
+<li class="pos"><span class="tm">12-02 07:45 HKT</span><b class="ent">Morgan Stanley</b>的Wilson稱晶片修正結束，將<b class="ent">Broadcom</b>、<b class="ent">TSMC</b>、<b class="ent">ASML</b>納入買進清單，並以<b class="ent">Broadcom</b>取代<b class="ent">Nvidia</b>為首選。</li>
+<li class="neg"><span class="tm">12-02 16:27 HKT</span>分析師將<b class="ent">SMH</b>半導體ETF評級下調至賣出，指其反彈17%後宜獲利了結。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>記憶體超級循環延續：<b class="ent">MU</b>的HBM供應已鎖定至2027年、韓國晶片出口創新高，價格與利潤率展望強勁。</li><li><b class="ent">INTC</b>客製晶片規模突破50億美元、<b class="ent">AMD</b>資料中心銷售近倍增，非<b class="ent">NVDA</b>陣營的AI與客製運算需求仍在擴張。</li><li>晶片股12月開局為近30年最強，AI資本開支與政府潛在入股<b class="ent">NVDA</b>構成短線催化。</li><li><b class="ent">AMD</b>獲Waymo採用、<b class="ent">MU</b>看緊記憶體供應至2028年，AI需求外溢至周邊環節。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li><b class="ent">NVDA</b>承認晶片流入中國、遭司法部傳票調查，加上川普排除Blackwell輸中，出口管制與法律風險明顯升級。</li><li>中國雲端三巨頭把2027年預算轉向國產晶片，<b class="ent">NVDA</b>在中國資料中心市場的長期份額面臨結構性流失。</li><li><b class="ent">NVDA</b>晶片走私中國疑雲、國會作證與馬來西亞執法行動，令出口限制風險實質升溫。</li><li><b class="ent">AMZN</b> 2027年外售Trainium系統並自研對抗<b class="ent">NVDA</b>，長期或侵蝕AI晶片龍頭定價權。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-1" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">人工智能</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">49 篇 → 17 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:81.2%"></div><div class="dr" style="width:18.8%"></div></div><span class="brtxt">好消息 81% · 壞消息 19%</span></div>
+  <p class="tr">過去24小時AI板塊消息面明顯分歧，但資金情緒在回調後回暖，那斯達克100領漲1.69%，AI相關個股普遍走強。<b class="ent">NVDA</b>仍是絕對核心：GTC華盛頓大會串聯<b class="ent">Nebius</b>、<b class="ent">CrowdStrike</b>、<b class="ent">Salesforce</b>、<b class="ent">WEKA</b>等生態夥伴，並與<b class="ent">Cerebras</b>達成多年推論合作、發布Nemotron 4開源模型家族，同時黃仁勳重返國會山莊接受AI政策質詢。<b class="ent">AMZN</b>以Trainium3SR晶片封裝、Ergo開放權重模型與Bedrock AgentCore切入代理型AI，<b class="ent">AMD</b>與<b class="ent">HPE</b>擴大機架級合作，<b class="ent">META</b>與<b class="ent">Anthropic</b>則在消費端穿戴裝置爭奪目光。風險面在於華府監管升溫、美國電網與資料中心基建落後，以及2027至2029年AI債務到期與融資成本分化。J.P. Morgan則提示2027年投資主線應從硬體供應商轉向能實際變現的應用端。</p>
+<ul class="nl">
+<li class="pos"><span class="tm">12-02 17:00 HKT</span><b class="ent">AMD</b>與<b class="ent">HPE</b>擴大機架級合作，<b class="ent">HPE</b>成為最新出貨AMD Helios機架方案的OEM。</li>
+<li class="neg"><span class="tm">12-02 15:51 HKT</span>美國議員對<b class="ent">NVDA</b>執行長黃仁勳的評論令AI行情信心動搖，全球股市漲勢受挫。</li>
+<li class="pos"><span class="tm">12-02 08:34 HKT</span><b class="ent">AMZN</b>旗下AWS推出Trainium3SR晶片封裝與Ergo開放權重模型，並計劃搭配快速生成晶片。</li>
+<li class="pos"><span class="tm">12-02 05:58 HKT</span>黃仁勳安撫性談話與產業交易消息帶動<b class="ent">CoreWeave</b>、<b class="ent">Nebius</b>等neocloud股價大漲。</li>
+<li class="neg"><span class="tm">12-02 04:41 HKT</span><b class="ent">AMZN</b>執行長Jassy警告美國電網與資料中心建設落後，恐把AI領導地位讓給中國。</li>
+<li class="neg"><span class="tm">12-02 03:41 HKT</span><b class="ent">CoreWeave</b>與<b class="ent">AMZN</b>借貸成本差5個百分點，2027至2029年AI債務到期恐成競爭劣勢。</li>
+<li class="pos"><span class="tm">12-02 03:24 HKT</span><b class="ent">NVDA</b>財務長Kress稱世界需要neocloud，帶動<b class="ent">CoreWeave</b>與<b class="ent">Nebius</b>股價飆升。</li>
+<li class="pos"><span class="tm">12-01 20:11 HKT</span><b class="ent">Cerebras</b>宣布與<b class="ent">NVDA</b>達成多年AI推論合作，盤前股價飆漲近22%。</li>
+<li class="pos"><span class="tm">12-01 19:54 HKT</span><b class="ent">NVDA</b>於執行長風波後首場GTC發布Nemotron 4開源AI模型家族（另有 1 篇同類報導）</li>
+<li class="pos"><span class="tm">12-01 19:52 HKT</span><b class="ent">Nebius</b>於GTC擴大全球AI雲端夥伴網絡，讓企業透過第三方通路取得<b class="ent">NVDA</b>算力。</li>
+<li class="pos"><span class="tm">12-01 19:19 HKT</span><b class="ent">CrowdStrike</b>擴大與<b class="ent">NVDA</b>合作，將高效能AI推論導入Falcon Guardian安全平台。</li>
+<li class="pos"><span class="tm">12-02 03:03 HKT</span><b class="ent">AWS</b>推出代理式AI生產力工具，正面挑戰<b class="ent">MSFT</b>與Google的企業AI版圖。</li>
+<li class=""><span class="tm">12-02 08:22 HKT</span>J.P. Morgan 2027年AI展望偏好能實際獲利的應用端，而非基礎設施供應商。</li>
+<li class="pos"><span class="tm">12-02 05:34 HKT</span>AI交易復甦帶動美股收高，那斯達克100上漲1.69%，費半相關AI股走強。</li>
+<li class="pos"><span class="tm">12-02 01:15 HKT</span><b class="ent">AZIO AI</b>簽下9,010萬美元企業GPU雲協議，涵蓋576顆<b class="ent">NVDA</b> B300 Blackwell Ultra。</li>
+<li class="pos"><span class="tm">12-02 07:20 HKT</span><b class="ent">Anthropic</b>推出Apple Watch專用Claude應用，語音即可與聊天機器人互動。</li>
+<li class="pos"><span class="tm">12-02 07:20 HKT</span><b class="ent">AMZN</b>發布首個開源權重模型Ergo，主打保護企業提示與資料不外流。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li><b class="ent">AMZN</b>、<b class="ent">AMD</b>、<b class="ent">META</b>接連推出晶片與終端產品，加上neocloud獲<b class="ent">NVDA</b>背書，硬體與算力需求動能仍強。</li><li>開放權重模型與低價策略可望壓低企業AI成本、擴大採用面。</li><li><b class="ent">NVDA</b>生態系全面開花，從推論、開源模型到雲端與資安夥伴接連落地，強化AI算力平台護城河。</li><li><b class="ent">AWS</b>、<b class="ent">HPE</b>/<b class="ent">AMD</b>同步加碼企業級代理式AI與開放基礎設施，應用端需求持續擴散。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>黃仁勳聽證會與AI監管升溫，加上電網與資料中心基建落後，政策與電力瓶頸構成風險。</li><li>AI債務2027至2029年到期，融資成本差異恐加劇neocloud與雲端巨頭的競爭分化。</li><li>黃仁勳赴國會作證，AI政策與安全監管風險升溫，可能牽動<b class="ent">NVDA</b>政治與合規壓力。</li><li>美中關係報導提及美企採用中國AI與新關稅，供應鏈與地緣政治不確定性仍在。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-2" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">科技</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">125 篇 → 17 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:50.0%"></div><div class="dr" style="width:50.0%"></div></div><span class="brtxt">好消息 50% · 壞消息 50%</span></div>
+  <p class="tr">過去24小時科技板塊多空交錯，AI資本開支續強但融資壓力浮現：<b class="ent">Microsoft</b> Azure增48%、<b class="ent">Amazon</b> AWS升39%、<b class="ent">Apple</b>營收創4,790億美元紀錄，惟<b class="ent">Amazon</b>發行130億美元可轉債、<b class="ent">Alphabet</b>信用風險上升與盈利下修，令市場質疑AI燒錢的可持續性。AI代理與自駕商業化題材發酵，<b class="ent">Meta</b> 299美元Muse Charm裝置開賣、<b class="ent">Cloudflare</b>與<b class="ent">Dell</b>受惠代理與伺服器需求，<b class="ent">CRWD</b>、<b class="ent">HPE</b>、<b class="ent">ServiceNow</b>企業級合作接連落地。<b class="ent">NVDA</b>同時獲川普政府入股傳聞與對沖基金重倉支撐，卻面臨國會調查、高層緋聞與Saxo暴跌65%極端預測，治理雜音與高估值風險並存。<b class="ent">Apple</b>遭Michael Burry放空、COO大額減持，<b class="ent">MSFT</b> Outlook中斷恐損失近5億美元，短線情緒偏審慎。整體屬多點開花的題材面行情，缺乏單一主導催化劑。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-02 00:43 HKT</span><b class="ent">Amazon</b>發行130億美元2030年到期可轉債，AI支出已超現金流，股價早盤跌約1%。</li>
+<li class="pos"><span class="tm">12-01 20:22 HKT</span><b class="ent">Microsoft</b> Azure營收增48%至332億美元超指引，惟展望中斷事件添憂。</li>
+<li class="neg"><span class="tm">12-01 20:17 HKT</span><b class="ent">Apple</b>年度營收創4,790億美元紀錄，但記憶體晶片威脅48.8%毛利率。</li>
+<li class="neg"><span class="tm">12-02 01:50 HKT</span><b class="ent">Alphabet</b>營收超預期且<b class="ent">Gemini</b> AI整合改善增長前景，惟信用風險上升與盈利預測下修。</li>
+<li class="pos"><span class="tm">12-02 05:38 HKT</span><b class="ent">Meta</b>推出299美元Muse Charm AI代理裝置，或取代部分iPhone功能，週四門市開賣。</li>
+<li class="pos"><span class="tm">12-02 14:06 HKT</span><b class="ent">Cloudflare</b>受惠AI代理浪潮，代理式流量增長屬實，惟估值與利潤率承壓。</li>
+<li class="pos"><span class="tm">12-02 13:27 HKT</span><b class="ent">Dell</b>伺服器增長前景強勁，受新雲與企業需求支撐。</li>
+<li class="pos"><span class="tm">12-01 21:13 HKT</span><b class="ent">CRWD</b>與<b class="ent">AWS</b>達成數十億美元擴大合作，規模化守護AI安全並連奪五項夥伴大獎。</li>
+<li class="pos"><span class="tm">12-01 20:36 HKT</span><b class="ent">HPE</b>擴大與<b class="ent">NVDA</b>合作，協助企業部署自主AI代理並強化資料安全。</li>
+<li class="pos"><span class="tm">12-02 02:37 HKT</span><b class="ent">ServiceNow</b>與<b class="ent">AMZN</b>擴大AI代理監控合作，協助企業跨平台管理AI代理。</li>
+<li class="pos"><span class="tm">12-02 01:39 HKT</span>報導指川普政府認真考慮入股<b class="ent">NVDA</b>，帶動晶片股與大盤走高。</li>
+<li class="neg"><span class="tm">12-02 03:17 HKT</span><b class="ent">NVDA</b>執行長黃仁勳赴國會作證否認洩密，民主黨議員指控白宮可能掩蓋。</li>
+<li class="neg"><span class="tm">12-02 05:29 HKT</span><b class="ent">NVDA</b>一名據稱與黃仁勳有婚外情的副總裁已請假，公司治理形象受關注（另有 1 篇同類報導）</li>
+<li class="neg"><span class="tm">12-02 06:40 HKT</span><b class="ent">MSFT</b> Outlook近一日中斷，主管稱恐造成近5億美元營收損失並需向客戶補償。</li>
+<li class="neg"><span class="tm">12-02 00:44 HKT</span>Michael Burry對<b class="ent">AAPL</b>、可口可樂、摩根大通與Costco建立空頭部位。</li>
+<li class="neg"><span class="tm">12-01 23:21 HKT</span><b class="ent">AAPL</b>營運長Sabih Khan減持11萬股、套現近3,900萬美元，引發市場側目。</li>
+<li class=""><span class="tm">12-02 01:20 HKT</span><b class="ent">AMZN</b>旗下<b class="ent">Zoox</b>在拉斯維加斯接入<b class="ent">Uber</b>叫車平台，為首個外部合作案。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>雲端與AI需求續強：Azure增48%、AWS升39%、Apple營收創紀錄，基本面仍具支撐。</li><li>AI代理與伺服器題材擴散，<b class="ent">Cloudflare</b>、<b class="ent">Dell</b>、<b class="ent">Meta</b>新裝置帶來新增長點。</li><li>AI變現路徑擴大：<b class="ent">AAPL</b>探索聊天介面銷售、<b class="ent">META</b>硬體開賣、<b class="ent">CRWD</b>拿下AWS大單。</li><li><b class="ent">AMZN</b>自研Ergo模型與晶片、AWS仍高成長，雲端AI需求未見降溫。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>AI資本開支失控跡象浮現：<b class="ent">Amazon</b>發債130億美元、<b class="ent">Alphabet</b>信用風險上升與盈利下修。</li><li><b class="ent">Apple</b>面臨記憶體成本與App Store被AI繞過的雙重毛利風險。</li><li><b class="ent">AMZN</b>靠可轉債為巨額資本支出籌資，AWS市占流失與評級下調增添壓力。</li><li><b class="ent">GOOGL</b>股價受壓、<b class="ent">AAPL</b>面臨記憶體成本與利潤率雜音，短線情緒偏審慎。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-3" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">宏觀</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">28 篇 → 18 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:38.9%"></div><div class="dr" style="width:61.1%"></div></div><span class="brtxt">好消息 39% · 壞消息 61%</span></div>
+  <p class="tr">過去24小時宏觀主線圍繞利率與通膨預期分歧：<b class="ent">美債10年期殖利率</b>站上5%、實質殖利率逼近5.5%，強勁就業數據（職缺升至774萬、創兩年半新高）與製造業PMI優於預期，推升<b class="ent">聯準會</b>下週升息押注，日債同步走弱、<b class="ent">日圓</b>貶破160。風險資產與油價同步回升，<b class="ent">標普500</b>與<b class="ent">納斯達克100</b>在科技股帶動下收高，但盤前期貨因科技股回檔與觀望<b class="ent">ADP</b>就業數據而走弱。機構看法明顯分歧：<b class="ent">滙豐</b>認為市場高估緊縮力道、<b class="ent">M&amp;G</b>視高實質殖利率為2027年布局良機、<b class="ent">BlackRock</b>稱殖利率已提供足夠補償，交易員卻一面押注升息、一面建立2027年降息的大額選擇權部位。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-01 22:54 HKT</span><b class="ent">美債10年期殖利率</b>升破5%，資金回流股市、油價走高。</li>
+<li class="neg"><span class="tm">12-02 12:50 HKT</span><b class="ent">美債10年期</b>重返5%上方，分析師預期殖利率還有上行空間。</li>
+<li class="neg"><span class="tm">12-02 10:45 HKT</span><b class="ent">日圓</b>貶破160，交易員押注東京當局等到<b class="ent">聯準會</b>決議後才干預。</li>
+<li class="neg"><span class="tm">12-02 09:19 HKT</span><b class="ent">日本公債</b>全面下跌，跟隨美債隔夜重挫、<b class="ent">聯準會</b>升息預期升溫。</li>
+<li class="neg"><span class="tm">12-02 08:06 HKT</span><b class="ent">黃金</b>維持跌勢，強勁就業數據推升美元與殖利率、鞏固升息押注。</li>
+<li class="pos"><span class="tm">12-02 02:49 HKT</span>美國融資成本居高不下，強化<b class="ent">聯準會</b>本月重啟國庫券購買的理由。</li>
+<li class="neg"><span class="tm">12-01 22:15 HKT</span>分析認為<b class="ent">聯準會</b>這回不會出手救市，政策重心轉向通膨。</li>
+<li class="neg"><span class="tm">12-01 18:50 HKT</span><b class="ent">標普500</b>漲勢恐陷「<b class="ent">聯準會</b>賣權」陷阱，rally可能止步7,500點。</li>
+<li class="neg"><span class="tm">12-02 10:16 HKT</span><b class="ent">馬來西亞令吉</b>貶至一年低點，受晶片管制與外資撤出拖累。</li>
+<li class="neg"><span class="tm">12-02 08:50 HKT</span>美國10月職缺升至774萬、創兩年半新高，勞動市場仍偏緊。</li>
+<li class="pos"><span class="tm">12-02 06:22 HKT</span><b class="ent">美債殖利率</b>與油價同步急升，這回可能對經濟反而是好消息。</li>
+<li class="pos"><span class="tm">12-02 05:45 HKT</span>交易員建立大額選擇權部位，押注<b class="ent">聯準會</b>最快2027年底轉向降息。</li>
+<li class="pos"><span class="tm">12-01 20:00 HKT</span><b class="ent">BlackRock</b>認為殖利率已夠高，足以補償投資人承擔進一步上行的風險。</li>
+<li class="pos"><span class="tm">12-01 18:27 HKT</span><b class="ent">滙豐</b>稱市場高估<b class="ent">聯準會</b>緊縮力道，暗示利率預期可能過鷹。</li>
+<li class="pos"><span class="tm">12-02 16:58 HKT</span><b class="ent">M&amp;G</b>的Municchi指出實質殖利率近5.5%，是2027年平衡型投資組合具吸引力的起點。</li>
+<li class="neg"><span class="tm">12-02 14:06 HKT</span>美股期貨盤前走低，受科技股回檔拖累，市場等待11月<b class="ent">ADP</b>民營就業報告與雲端軟體財報。</li>
+<li class="pos"><span class="tm">12-02 00:18 HKT</span><b class="ent">標普500</b>漲0.72%、<b class="ent">納斯達克100</b>漲1.18%，科技股強勢與經濟樂觀情緒帶動大盤走高。</li>
+<li class="neg"><span class="tm">12-02 04:00 HKT</span><b class="ent">Grant Cardone</b>抨擊<b class="ent">聯準會</b>本身才是通膨來源，並公開押注12月不升息。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>融資成本高漲可能迫使聯準會重啟購債，注入流動性</li><li>殖利率與油價同步上升被解讀為經濟轉強訊號</li><li>BlackRock 認為高殖利率已提供足夠風險補償</li><li>實質殖利率高檔被機構視為中長期布局良機</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>10年期殖利率破5%、升息預期升溫，壓抑評價面</li><li>日圓貶破160、日債重挫，全球利率連動風險擴散</li><li>標普500漲勢恐因聯準會轉向抗通膨而停滯</li><li>10年期殖利率站上5%、就業與PMI偏強，壓抑降息預期</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-4" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">地緣政治</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">31 篇 → 18 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:18.8%"></div><div class="dr" style="width:81.2%"></div></div><span class="brtxt">好消息 19% · 壞消息 81%</span></div>
+  <p class="tr">過去24小時地緣政治風險明顯升溫，中美在太空武器、機器人出口管制與營商警告上互相施壓，科技與供應鏈脫鉤疑慮升高，但五角大廈釋出「戰略穩定」訊號為川習會前降溫。區域安全面，金正恩訪北京、愛沙尼亞關閉對俄邊境、中東與俄烏衝突同步升溫，聯合國認定以色列在黎巴嫩犯下戰爭罪、伊朗里亞爾貶至歷史新低。科技供應鏈層面，<b class="ent">NVDA</b> 對華晶片銷售與疑似情報人員關係遭國會聽證，但 <b class="ent">Cerebras</b> 結盟與 <b class="ent">Amazon</b> 開放權重模型為AI算力競局提供替代敘事。整體而言，避險配置需求上升，惟管制升級與衝突外溢壓抑相關類股評價。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-02 04:16 HKT</span><b class="ent">川普</b>稱美方正在了解中國反衛星武器測試報導，強調美國在太空競賽中領先。</li>
+<li class="neg"><span class="tm">12-02 02:12 HKT</span>繼關鍵礦產後，北京將機器人納入新一輪出口管制，衝擊<b class="ent">特斯拉</b>等依賴中國供應鏈美企。</li>
+<li class="neg"><span class="tm">12-01 18:43 HKT</span><b class="ent">川普</b>政府對美國企業發出中國風險警告，加劇跨國企業合規與供應鏈不確定性。</li>
+<li class="pos"><span class="tm">12-02 13:57 HKT</span>五角大廈高層稱美國並非「扼殺中國」，而是追求「戰略穩定」，為川習會前釋出緩和訊號。</li>
+<li class="neg"><span class="tm">12-01 21:06 HKT</span>中國商務部駁斥美方營商風險警告，指華盛頓才是製造商業不確定性的一方。</li>
+<li class=""><span class="tm">12-01 22:10 HKT</span><b class="ent">金正恩</b>與<b class="ent">習近平</b>在北京會談，為1982年以來北韓領導人首次國事訪中。</li>
+<li class="neg"><span class="tm">12-01 19:08 HKT</span>北約成員國<b class="ent">愛沙尼亞</b>關閉對俄羅斯公路邊境，並稱其他國家可能跟進。</li>
+<li class="neg"><span class="tm">12-02 18:00 HKT</span>中國預告新型隱形「忠誠僚機」無人機將於珠海航展亮相，展示軍用無人技術進展。</li>
+<li class="neg">五角大廈確認中國測試新型太空武器，稱其發展威脅美國國安利益。</li>
+<li class="neg">伊朗警告若美國不解除港口封鎖將報復海灣石油出口，<b class="ent">川普</b>稱無意談判。</li>
+<li class=""><b class="ent">沙烏地阿拉伯</b>與<b class="ent">卡達</b>簽署防務協議加強聯合協調，因應區域緊張升溫。</li>
+<li class="neg">俄羅斯稱擊落逾850架無人機，烏克蘭發動近五年戰爭最大規模夜襲之一。</li>
+<li class="neg"><b class="ent">NVDA</b> 執行長黃仁勳赴國會作證，否認違反出口管制並回應與疑似中國情報人員關係。</li>
+<li class="pos"><b class="ent">Cerebras</b> 與 <b class="ent">NVDA</b> 宣布透過 Dynamo 軟體整合硬體合作，股價單日飆漲19%。</li>
+<li class="pos"><b class="ent">Amazon</b> 推出前沿開放權重模型 Ergo，加劇雲端與AI模型競爭格局。</li>
+<li class="neg">聯合國調查認定以色列在黎巴嫩犯下戰爭罪，中東法律與外交壓力升高。</li>
+<li class="neg">伊朗里亞爾兌美元貶至300萬歷史新低，顯示制裁與封鎖下經濟承壓。</li>
+<li class="neg">俄羅斯以彈道與巡弋飛彈白晝攻擊基輔並擊中關鍵橋樑，5死逾50傷。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>五角大廈釋出「戰略穩定」訊號，川習會前有望為中美緊張降溫</li><li>中東海灣國家簽署防務協議，區域安全架構出現協調機制</li><li>AI算力結盟（<b class="ent">Cerebras</b>×<b class="ent">NVDA</b>）與開放模型競賽，為受管制衝擊的晶片鏈提供替代需求敘事</li><li>中東與俄烏衝突推升國防、能源與資安相關題材的避險配置需求</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>中美在太空武器、機器人出口管制與營商警告上互相施壓，科技與供應鏈脫鉤風險上升</li><li>俄烏與中東衝突同步升溫，地緣風險溢價恐壓抑相關類股評價</li><li>美中科技管制升級疊加 <b class="ent">NVDA</b> 聽證風波，對在華營收曝險的半導體與軟體企業構成評價壓力</li><li>中東戰爭罪認定、伊朗貨幣崩跌與俄烏白晝攻擊，令能源與航運風險溢價難降</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-5" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">消費</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">8 篇 → 5 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:75.0%"></div><div class="dr" style="width:25.0%"></div></div><span class="brtxt">好消息 75% · 壞消息 25%</span></div>
+  <p class="tr">過去24小時消費板塊消息集中於<b class="ent">AMZN</b>：管理層提出2032年零售業務規模翻倍、以機器人與自研AI晶片構築護城河，並在Cyber Monday後估值與盈利動能勝過<b class="ent">SHOP</b>；同時<b class="ent">AMZN</b>關閉印度Kindle電子書店、與iVisa合作拓展旅遊簽證品類。另一方面，<b class="ent">TGT</b>、<b class="ent">BBY</b>、<b class="ent">KSS</b>獲得3.87億美元關稅退款引發政治爭議，<b class="ent">CPNG</b>在資料外洩後被拿來與<b class="ent">AMZN</b>、<b class="ent">MELI</b>比較估值。整體多空交織，方向分歧。</p>
+<ul class="nl">
+<li class="pos"><span class="tm">12-01 23:02 HKT</span><b class="ent">AMZN</b>的Jassy稱2032年前零售業務可望翻倍，靠機器人實現約12%年增長且人力不必同步擴張。</li>
+<li class="pos"><span class="tm">12-02 04:41 HKT</span><b class="ent">AMZN</b>自研AI晶片形成電商與AWS之外的新護城河，股價年內累計上漲約12.1%。</li>
+<li class="pos"><span class="tm">12-01 22:23 HKT</span>Cyber Monday後<b class="ent">AMZN</b>在估值與盈利動能上均優於<b class="ent">SHOP</b>（另有 3 篇同類報導）</li>
+<li class="neg"><span class="tm">12-01 23:30 HKT</span><b class="ent">TGT</b>、<b class="ent">BBY</b>、<b class="ent">KSS</b>獲3.87億美元關稅退款，參議員Warren批評為「大規模盜竊」。</li>
+<li class=""><span class="tm">12-02 17:38 HKT</span><b class="ent">CPNG</b>資料外洩後被拿來與<b class="ent">AMZN</b>、<b class="ent">MELI</b>比較，市場是否低估其規模化電商平台引發討論。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li><b class="ent">AMZN</b>以機器人、自研AI晶片與品類擴張（旅遊簽證）多線並進，龍頭護城河持續加深。</li><li>Cyber Monday後<b class="ent">AMZN</b>估值與盈利動能勝出，電商龍頭相對同業更具吸引力。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li><b class="ent">AMZN</b>退出印度Kindle電子書業務，反映部分海外市場變現困難。</li><li><b class="ent">TGT</b>、<b class="ent">BBY</b>、<b class="ent">KSS</b>的關稅退款引發政治爭議，零售業政策風險升溫。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-6" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">金融</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">14 篇 → 11 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:62.5%"></div><div class="dr" style="width:37.5%"></div></div><span class="brtxt">好消息 62% · 壞消息 38%</span></div>
+  <p class="tr">過去24小時金融板塊訊息分歧：摩根資產管理固定收益主管<b class="ent">Michele</b>稱債市「近乎完美」、10年期美債殖利率約5%，<b class="ent">Vanguard</b>的<b class="ent">Davis</b>建議以政府債券對沖AI轉型風險，<b class="ent">Blackstone</b>則透過CMBS為亞馬遜承租的資料中心融資7.2億美元；但同時<b class="ent">Michael Burry</b>放空<b class="ent">Apple</b>、<b class="ent">Costco</b>與<b class="ent">JPMorgan</b>，對沖基金在公債市場成為「影子交易商」也引發需求持續性疑慮。券商端<b class="ent">Interactive Brokers</b>公布11月營運指標並擴充預測市場產品，惟股價單日下跌3.86%。</p>
+<ul class="nl">
+<li class=""><span class="tm">12-02 15:00 HKT</span><b class="ent">Fed</b>常設回購操作連續三日使用量超過230億美元，顯示資金市場需求回升。</li>
+<li class="neg"><span class="tm">12-02 14:30 HKT</span>對沖基金成為公債市場「影子交易商」，在創紀錄發債需求下提供買盤但持續性存疑。</li>
+<li class="neg"><span class="tm">12-02 00:01 HKT</span><b class="ent">Michael Burry</b>放空<b class="ent">Apple</b>、<b class="ent">Costco</b>與<b class="ent">JPMorgan</b>，理由為估值偏高、報酬空間有限。</li>
+<li class="pos"><span class="tm">12-01 22:51 HKT</span><b class="ent">JPMorgan</b>資產管理<b class="ent">Michele</b>稱債市「近乎完美」，10年期殖利率約5%且投資級發債潮可望緩衝波動。</li>
+<li class="pos"><span class="tm">12-02 08:39 HKT</span><b class="ent">Blackstone</b>旗下數位基建信託擬發行約7.2億美元CMBS，為收購亞馬遜承租資料中心組合融資。</li>
+<li class="pos"><span class="tm">12-02 02:58 HKT</span><b class="ent">Vanguard</b>首席經濟學家<b class="ent">Davis</b>建議買入高品質政府債券，作為對沖AI轉型風險的工具。</li>
+<li class="pos"><span class="tm">12-02 02:16 HKT</span><b class="ent">Franklin Templeton</b>策略師<b class="ent">Dudley</b>預期2027年股市表現強勁。</li>
+<li class="pos"><span class="tm">12-01 23:00 HKT</span><b class="ent">Interactive Brokers</b>擴充預測市場業務，推出<b class="ent">Cboe</b> KPI二元選擇權產品。</li>
+<li class=""><span class="tm">12-02 01:01 HKT</span><b class="ent">Interactive Brokers</b>公布11月電子券商營運指標與其他財務資訊。</li>
+<li class="neg"><span class="tm">12-02 05:50 HKT</span><b class="ent">Interactive Brokers</b>股價收於76美元、單日下跌3.86%，跑輸大盤。</li>
+<li class=""><span class="tm">12-01 21:57 HKT</span><b class="ent">Alphabet</b>在對沖基金最受歡迎持股季度排名中位居第五。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>債市環境被大型資產管理機構形容為「近乎完美」，投資級發債與5%殖利率提供收益緩衝。</li><li>私募信貸與證券化管道活躍，<b class="ent">Blackstone</b>以CMBS為資料中心收購籌資，顯示結構性融資需求穩健。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>知名投資人<b class="ent">Burry</b>放空<b class="ent">JPMorgan</b>等權值股，加上對沖基金承接公債需求的持續性存疑，構成情緒面壓力。</li><li>券商營運面出現雜音，<b class="ent">Interactive Brokers</b>股價單日回落近4%。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-7" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">工業</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">1 篇 → 1 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:100.0%"></div><div class="dr" style="width:0.0%"></div></div><span class="brtxt">好消息 100% · 壞消息 0%</span></div>
+  <p class="tr">過去24小時工業板塊焦點集中在北美汽車製造業：<b class="ent">Stellantis</b> 位於加拿大安大略省的工廠面臨出售與停產，加拿大聯邦政府、安省政府與工會正與該車廠談判，試圖逆轉出售並恢復生產。事件背景是特朗普再度威脅加徵關稅，令跨境汽車供應鏈與北美產能布局的不確定性升溫。整體而言，消息屬單一企業層面的政策與勞資協商進展，對整體工業板塊方向性指引有限。</p>
+<ul class="nl">
+<li class="pos"><span class="tm">12-02 18:03 HKT</span>加拿大聯邦、安省政府與工會正與<b class="ent">Stellantis</b> 談判，力圖逆轉工廠出售並恢復生產。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>政府與工會介入搶救產能，若談判成功可避免汽車製造就業與供應鏈進一步流失。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>特朗普關稅威脅升溫，北美汽車產能布局與跨境供應鏈面臨下修風險。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-8" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">能源</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">5 篇 → 6 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:100.0%"></div><div class="dr" style="width:0.0%"></div></div><span class="brtxt">好消息 100% · 壞消息 0%</span></div>
+  <p class="tr">過去24小時，波斯灣油輪攻擊事件升溫，帶動油價創近兩個月最大單日漲幅後回穩，地緣政治風險溢價重新主導市場，取代先前的供給過剩憂慮。同時，美國試圖維持霍爾木茲海峽暢通，但中國經該海峽的原油進口量反而高於戰前，印度與韓國流量亦回升；美國參議院民主黨人則推動限制對伊朗軍事行動的撥款。另一方面，俄羅斯煉油活動因烏克蘭無人機攻擊降至近三十年低點，迫使這個柴油出口大國增加進口。</p>
+<ul class="nl">
+<li class="pos"><span class="tm">12-02 13:35 HKT</span>波斯灣攻擊事件推動油市大漲，油價錄得近兩個月最大單日升幅。</li>
+<li class="pos"><span class="tm">12-02 07:03 HKT</span>油價在創近兩個月最大漲幅後回穩，波斯灣油輪攻擊升高地緣風險溢價。</li>
+<li class=""><span class="tm">12-02 18:02 HKT</span>美國力圖維持<b class="ent">霍爾木茲海峽</b>暢通，但中國經該海峽原油進口量高於戰前。</li>
+<li class="pos"><span class="tm">12-02 18:02 HKT</span>印度與韓國經霍爾木茲海峽的石油流量亦已回升。</li>
+<li class=""><span class="tm">12-02 14:38 HKT</span>美國參議院民主黨人推動限制對伊朗軍事行動撥款，封鎖下仍有貨運通行。</li>
+<li class="pos"><span class="tm">12-02 00:49 HKT</span>烏克蘭無人機攻擊令<b class="ent">俄羅斯</b>煉油活動降至近三十年低點，被迫增加燃料進口。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>波斯灣地緣衝突升溫推升油價與風險溢價，利好能源板塊短線表現</li><li>俄羅斯煉油受阻、柴油供應收緊，支撐成品油裂解價差</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>美國參議院民主黨人推動限制伊朗軍事撥款，政策不確定性壓抑油價上行空間</li><li>海峽貨運持續通行、供給未實質中斷，油價漲勢的可持續性存疑</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-9" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">其他</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">3 篇 → 3 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:100.0%"></div><div class="dr" style="width:0.0%"></div></div><span class="brtxt">好消息 100% · 壞消息 0%</span></div>
+  <p class="tr">過去24小時，「其他」類股缺乏直接的財報或政策催化，焦點分散在三大方向：<b class="ent">Meta</b> 推出線下社交應用 IRL，顯示大型科技平台持續擴張新場景；10月職缺數升至774萬、創逾兩年新高，勞動市場韌性支撐消費與服務需求；Cramer 則點名工業AI個股並評論 <b class="ent">Jensen Huang</b> 作證，反映AI題材仍主導資金流向。整體屬題材輪動而非基本面轉折。</p>
+<ul class="nl">
+<li class="pos"><b class="ent">Meta</b> 新應用 IRL 曝光，主打發現本地活動並與朋友相約，意在把人拉回線下。</li>
+<li class="pos">Cramer 建議續抱某檔工業AI個股，並就 <b class="ent">Jensen Huang</b> 作證發表看法。</li>
+<li class="pos">10月職缺增至774萬、月增21.4萬，為2024年5月以來最高，勞動需求仍強。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>大型平台持續開拓線下社交與本地活動場景，可望帶動相關廣告與服務需求</li><li>職缺創高顯示勞動市場未明顯降溫，支撐消費與服務類股基本面</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>AI題材資金集中於少數個股，其他類股易被邊緣化、缺乏獨立催化</li><li>職缺強勁恐延後降息預期，對高評價小型股形成壓力</li></ul></div>
+</div>
+</section>
+<footer>
+資料來源：Hermes news pipeline（Bloomberg / CNBC / MarketWatch / Seeking Alpha / Benzinga /
+SCMP / NYT / Fortune / Tom's Hardware 等 RSS）· 只計最近 24 小時、related=1、已去重嘅新聞。<br>
+公司名與好消息／壞消息判斷由 LLM 逐篇閱讀後產生，非死名單比對。數字為機器統計，投資判斷請自行覆核。
+<br>今日無相關新聞：監管、醫療保健<br>
+生成於 2026-12-02 18:41 HKT · Hermes Agent</footer></div></body></html>
