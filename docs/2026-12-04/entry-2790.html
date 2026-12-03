@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#2790 — 研究報告 · 2026-12-04_00:40</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2548 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1668 項決策</span>
+      <span class="stat">134 項快照</span>
+      <span class="stat">746 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-04 00:40 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2026-12-04_00:40</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h2 class="md-h">研究報告 · 2026-12-04 00:35 HKT（美東 12-03 11:35 EST，開市後 2 小時）</h2>
+<br>
+<h3 class="md-h">一、大盤同制度背景（BLUF）</h3>
+<br>
+<li><strong>今日係「分裂日」</strong>：指數表面平靜，但內部極端分化 — 記憶體/儲存族群（MU +7.3%、SKHY +7.6%、SNDK +11.7%、WDC +5.1%、STX +3.2%）同資安族群（NET +15.7%、CRWD +13.3%）大幅跑贏，而 NVDA −1.07%、AAPL −1.51%、MSFT −2.09%、META −1.89% 拖後腿。</li>
+<li>大盤：S&amp;P 500 前收 7,401.26（−0.04%），Nasdaq Composite 前收 24,689.01（−0.45%），Dow 前收 51,257.32（+0.63%，七連升）。今日開低後回穩，SPY −0.04%、QQQ +0.98%、DIA −0.37%（Futu 即時）。</li>
+<li><strong>最大宏觀事實：聯儲局 12 月 9 日加息幾乎 100% 定價</strong>（CME FedWatch 25bp 91.5%、50bp 8.5%；Kalshi 25bp 94.5%）。10 年債息 5.03%（−0.99%），前一日收 5.08%。加息週期未完 — 呢個係全份研究嘅貼現率背景。</li>
+<li><strong>今晚（12-04 08:30 ET / 21:30 HKT）係 11 月非農</strong>：共識 +90,000（前值 +165,000），失業率 4.1%。ADP 已公佈 76,000（低於預期 80,000）。強數據 = 支撐進一步加息 → 股市壓力；弱數據 = 加息預期動搖 → 但同時增長憂慮。</li>
+<li>VIX 19.02（Futu yfinance，+3.16%）；macro_context 版本 20.94（+13.93%，2 年 75 百分位 19.8 = 恐慌區）。</li>
+<li>ES 期貨 −0.95%、NQ −0.81%（21:40 HKT 時點）→ 但開市後 QQQ 轉正 +0.98%，說明盤中買盤強過盤前情緒。</li>
+<br>
+<h3 class="md-h">二、信貸制度（必須背景，唔可以取代個股分析）</h3>
+<br>
+<li><strong>HYG 距 60 日高位 −2.42%（🔴 受壓，已過 −2% 門檻）</strong> — 信貸壓力確認。</li>
+<li>HYG 距 60 日低位回升 +0.12%（未達 2% 解除訊號）→ <strong>仍然受壓，唔好急返場</strong>。</li>
+<li>HY/IG 比率 0.7417（60 日高 0.7556）— 未極端，但方向偏弱。</li>
+<li><strong>傳染測試判定：⚠️ credit_contained = FALSE</strong>。即係話今日板塊爆（記憶體 + 資安急升）<strong>唔係教科書級 contained</strong>，HY 已擴闊 → 按歷史模型預期回撤可達 −11.70%（vs contained −3.83%）。</li>
+<li>但<strong>四象限</strong>：信貸壓力 + VIX 恐慌 = 歷史回撤 −5.77% 但預期回報 +2.42% → 均值回歸買入訊號同避險需求方向相反，<strong>唔可以混淆</strong>。</li>
+<li>預測 60 日回撤 −3.95%（基準 −3.58%）— 接近正常，只做 risk budget，模型經 rolling out-of-sample 驗證<strong>冇交易價值</strong>。</li>
+<li><strong>實務結論</strong>：呢個制度下，研究要<strong>強調風險多過機會</strong>，新倉要細注、要貼近支撐、要即時止蝕；唔好因為單日族群爆升就當牛市返嚟。</li>
+<br>
+<h3 class="md-h">三、持倉逐隻分析（現價 vs 均價，未實現盈虧）</h3>
+<br>
+<p><strong>持倉總值 $29,323.65（股票）+ $75,857.75 現金 = $105,181（Futu 即時口徑）</strong></p>
+<p>組合風險檔：VaR95 −0.59%、VaR99 −0.80%、平均相關 0.251（偏低，分散有效）。</p>
+<br>
+<h4 class="md-h">GOOGL — $290.885（−0.26%），33 股 @ 均價 $349.58，未實現 −$1,943.70（−16.8%）</h4>
+<li>52 週位置 19.4%（低位區）| MA10 $281.64 / MA20 $285.00 / MA50 $313.42 → <strong>已收復 MA20</strong>，MA50 仍在上方壓住</li>
+<li>量比 0.532（縮量）| VWAP $290.34，現價略高於 VWAP | <strong>B/A 0.12（極端賣壓，5 檔深度 bid 10 股 vs ask 86 股）</strong></li>
+<li>20 日 +4.14%、5 日 +4.51% — 反彈中但成交未配合</li>
+<li><strong>催化劑（實證）</strong>：Bloomberg 12-02 報導 Meta 正洽談向 Crux AI（Alphabet + Blackstone 合資）租約 375MW Google TPU（約 Crux 2027 年 500MW 目標嘅 75%），另同時洽談 Google Cloud 直接容量協議，<strong>每筆都可能達「數百億美元」</strong>。Crux 已要求銀行將 $220 億晶片貸款擴至 $290 億。（來源：Bloomberg via Yahoo Finance / MLQ.ai，Tier-3）</li>
+<li>另一面：Google Cloud Q3 已有 $5,608 億 backlog；Alphabet Q3 FCF 轉負 −$91 億（capex 翻倍至 $514 億），外租算力短期壓縮雲端利潤率（Alphabet CFO 法說會明言 Q4 租用量增加會壓 margin）。（Tier-1 公司披露）</li>
+<li><strong>集中度 32.5% 係組合最大單一風險</strong> — 波動 41.8% 年化。呢個係唯一需要考慮「減」嘅持倉，但均價 $349.58 遠高於現價，止蝕唔可以放太近。</li>
+<li><strong>判斷：HOLD，唔加。</strong> TPU 大單係真嘅結構性利多（Tier-3 報導 + Tier-1 backlog 數字），但 B/A 0.12 講明即時賣壓重，加上組合集中度 32.5% + 信貸受壓制度 = 唔應該喺呢度加大。</li>
+<br>
+<h4 class="md-h">AMZN — $258.71（−1.43%），23 股 @ $256.57，未實現 +$33.12（+0.8%）</h4>
+<li>52 週位置 68.8% | MA10 $256.18 / MA20 $260.05 / MA50 $255.51 → 現價貼 MA10 同 MA50，MA20 略高</li>
+<li>量比 0.784 | VWAP $257.66，現價略高 | <strong>B/A 3.05（買盤厚）</strong>，5 檔 bid 847 股 vs ask 404 股</li>
+<li>盤前 −1.58%、隔夜 −0.51% → 開市後回穩，日內位置 70.1%（近高位）</li>
+<li><strong>催化劑（實證）</strong>：12-01 完成 <strong>$130 億 0.75% 可換股債定價</strong>（2030 到期，溢價 30%，$262.48 基準），另可加 $20 億 = 最多 $150 億；同時做 capped call 對沖稀釋。（Tier-1 公司新聞稿）</li>
+<li>Amazon、Meta、Alphabet 已佔 AA 債券指數約 1/3 → 借貸成本問題（Tier-4，需留意）</li>
+<li>另一面：AWS CEO 講 AI 需求「遠超」供給；Amazon 推免費開源權重模型 Ergo 對標 Anthropic；Blue Origin 加購 120 次 New Glenn 發射</li>
+<li><strong>判斷：HOLD。</strong> 130 億換股債係真稀釋（即使有 capped call），但 0.75% 息率極低 = 融資成本優勢。B/A 3.05 買盤支持。止蝕 $250（MA10 下方 + 20 日支撐簇）。</li>
+<br>
+<h4 class="md-h">MSFT — $466.59（−2.09%），7 股 @ $387.46，未實現 +$557.97（+20.6%）</h4>
+<li>52 週位置 56.5% | <strong>趨勢分數 0/100（最弱）</strong>，MA10 $490.17 / MA20 $509.73 / MA50 $518.37 → 三線全部上方壓住</li>
+<li>20 日 −8.53%、5 日 −3.95% — 持續陰跌</li>
+<li>量比 0.74（縮量下跌，非恐慌拋售）| VWAP $467.69，現價略低 | <strong>B/A 6.15（bid 80 vs ask 13）</strong> — 呢個係全日最強買盤訊號之一</li>
+<li>日內位置 23.0%（近日低）</li>
+<li><strong>催化劑（實證，全部負面）</strong>：</li>
+<li>OpenAI 將 2026 現金燒錢預測由 $250 億上調至 <strong>$450 億</strong>，並難以完成 $200 億融資輪（The Information 12-01）。OpenAI 佔 Microsoft 商業 backlog 至少 36-45%（Microsoft 2026 年 1 月法說會口述 45% of $6,250 億；以 9 月 $6,770 億 RPO 推算 floor 36%）</li>
+<li>Bob Elliott（Unlimited Funds）11-30 講 AI capex 需要實體經濟每年新增 <strong>$3 兆</strong>支出才回本；Microsoft FY26 capex $1,159 億，FY27 FCF 預計跌至 ~$320 億</li>
+<li>Karen Finerman 指 Copilot 用戶「不足 5,000 萬」；M365 付費席位僅 +5%（前季 +6%），公司未更新 7 月公佈嘅 3,000 萬 Copilot 席位</li>
+<li>對沖：Azure 9 月季 +48%；FY26 微軟雲收入近 90% 來自非 AI lab 客戶</li>
+<li><strong>判斷：HOLD，但係最需要監控嘅一隻。</strong> 20 日 −8.53% 且趨勢 0/100 係最差組合，但 B/A 6.15 + 縮量下跌 = 賣壓已衰竭。23x forward PE（低於三年均值 30x）已 price in 部分 OpenAI 風險。止蝕上移 $458（MA10 下方）。</li>
+<br>
+<h4 class="md-h">AAPL — $345.645（−1.51%），7 股 @ $298.11，未實現 +$325.64（+15.6%）</h4>
+<li>52 週位置 87.2%（高位）| 趨勢 40/100，MA10 $351.76 / MA20 $351.22 / MA50 $344.30 → 跌穿 MA10/MA20，貼 MA50</li>
+<li>量比 0.883 | VWAP $346.66，現價略低 | <strong>B/A 0.31（賣壓重）</strong> — 5 檔 bid 545 股 vs ask 832 股</li>
+<li>日內位置 33.6%（近日低）</li>
+<li>PE 38.49 — Seeking Alpha 指蘋果係大型科技股中「最昂貴的避風港」</li>
+<li><strong>催化劑（實證）</strong>：</li>
+<li>英國最高法院上訴得直，推翻 $5.02 億專利授權費（消除法律負擔）</li>
+<li><strong>Apple 11-30 修改訴狀，指控 OpenAI 盜取至少 481 項商業秘密</strong>（原 104 項），涉及前 Apple 硬件主管 Tang Tan；OpenAI 11-27 反訴 Apple 用僱傭手法「困住」員工。（Tier-1 法院文件 + Reuters/Bloomberg）</li>
+<li>iPhone Duo 初期銷量貼近 Samsung Fold8，但門店維修零件短缺</li>
+<li>Apple 加入後量子加密聯盟（12-02）</li>
+<li><strong>判斷：HOLD。</strong> 87.2% 52 週位置 + PE 38.5 + B/A 0.31 = 唔加。止蝕 $340（20 日支撐 17 次 + MA50 $344 附近）。</li>
+<br>
+<h4 class="md-h">NVDA — $150.095（−1.07%），8 股 @ $205.19，未實現 −$453.76（−24.8%）</h4>
+<li>52 週位置 21.7%（低位區）| 趨勢 15/100 | MA10 $150.36 / MA20 $161.70 / MA50 $197.93 → 貼 MA10，MA20/MA50 遠在上方</li>
+<li>20 日 −26.60%（!!）— 呢個係全 watchlist 最嚴重嘅單月跌幅之一</li>
+<li>量比 1.443（放量）| VWAP $148.93，現價高於 VWAP +0.78% | B/A 1.33</li>
+<li>盤前 −3.447%、開 146.27（裂口 −3.59%）→ 開低後回升至日內 65.9%，<strong>低開高走</strong></li>
+<li><strong>催化劑（實證，全部治理/政策風險）</strong>：</li>
+<li><strong>12-03 黃仁勳出席參議院銀行委員會公開聽證</strong>（主題：Protecting America&#x27;s AI Advantage: Oversight of U.S. Export Controls）。書面證詞承認「直到最近才清楚看到 NVIDIA 在地緣政治中的位置」，並講「NVIDIA 未向任何它相信會轉運至中國的客戶出售受限晶片」。已設 Chief Compliance Officer、VP of Global Intelligence、董事會國安與出口管制監督委員會、Fleet Intelligence 防走私技術。（Tier-1 參議院 PDF 證詞）</li>
+<li><strong>司法部已向 NVIDIA 發傳票</strong>（Bloomberg 首報 12-02），但 <strong>AG Todd Blanche 明確講 NVIDIA 唔係調查目標</strong>，只係證人身份、完全配合（ABC News 12-02）</li>
+<li>兩黨議員指其作證「迴避」（「我不知道、我不記得」），並指公司總法律顧問證詞同黃仁勳有矛盾（WSJ 12-03）</li>
+<li>特朗普提及政府或入股 NVIDIA（白宮高層稱「應認真看待」）</li>
+<li>中國科技巨頭重新評估採購，騰訊或將最多一半 NVIDIA 預算轉向國產晶片</li>
+<li>對沖：Vera Rubin 平台全面量產；NVIDIA 與 SpaceX 2027 年將 Vera Rubin 送上軌道；Majestic Labs 取得 $6 億 AI 伺服器訂單（競爭對手但印證需求）</li>
+<li><strong>判斷：HOLD（唔加，亦唔止蝕）。</strong> 21.7% 52 週位置 = 低位，但呢個唔係「跌夠就買」嘅情境 — 係<strong>治理風險折價</strong>。用戶規則明確：個股有自身壞消息時，統計均值回歸唔可以照搬。B/A 1.33 + 低開高走 + 現價 &gt; VWAP 係短線支撐訊號，但 20 日 −26.6% 說明趨勢未轉。<strong>等 MA20 $161.70 收復再講加倉。</strong> 現有 8 股只佔組合 1.13%，風險可控。止蝕 $140（跌穿 11 月低位區）。</li>
+<br>
+<h4 class="md-h">WMT — $126.08（−0.44%），12 股 @ $118.64，未實現 +$93.24（+6.3%）</h4>
+<li>52 週位置 73.2% | 趨勢 40/100 | MA10 $129.23 / MA20 $128.09 / MA50 $119.75 → 跌穿 MA10/MA20，MA50 在下支持</li>
+<li>量比 0.417（極縮量）| VWAP $125.77，現價高於 | <strong>B/A 0.21（賣壓重）</strong> — bid 101 vs ask 487</li>
+<li><strong>Beta 特性：mkt = −0.1394（逆 beta）</strong>，rate = −0.3806 → 加息環境下最受壓（因為 WMT 屬防守型、估值對利率敏感）</li>
+<li>20 日 +1.43% — 相對抗跌</li>
+<li><strong>判斷：HOLD。</strong> 逆 beta 喺今日大市偏弱時反而靠穩（−0.44% vs SPY −0.04%），但 rate beta −0.38 係加息週期嘅逆風。5 日 −4.29% 需留意。止蝕 $119（MA50 下方）。</li>
+<br>
+<h4 class="md-h">MU — $771.86（+7.28%），2 股 @ $907.81，未實現 −$309.64（−17.1%）</h4>
+<li>52 週位置 53.3% | 趨勢 30/100 | MA10 $671.75 / MA20 $706.84 / MA50 $868.58 → <strong>已收復 MA20</strong>，MA50 仍遠</li>
+<li>量比 1.295 | VWAP $751.09，現價高於 +2.77% | <strong>B/A 5.0（bid 25 vs ask 5）</strong></li>
+<li>日內位置 92.4%（近日高）| 振幅 5.39% | 換手率 1.539%</li>
+<li>5 日 +14.25%（21:40 時）→ 今日再 +7.28%，累計約 +22%</li>
+<li><strong>催化劑（實證，強）</strong>：</li>
+<li><strong>Goldman Sachs 12-03 將 MU 由 Neutral 上調至 Buy</strong>，12 個月目標價 $1,100（前 $1,250），隱含 53% 上行。分析師 James Schneider：「DRAM 供需緊張預期延續至 CY27」、「股價現水平提供 compelling tactical entry point（距 10 月高位約 −35%）、CY28 風險在現倍數下被錯誤定價」（Seeking Alpha / CNBC / Benzinga / Investing.com，Tier-3 多重來源一致）</li>
+<li><strong>CEO Sanjay Mehrotra 12-01 講記憶體短缺將延續至 2028</strong>；行業供給增長 2027/2028 都只得 low-20%，因為 HBM3E→HBM4/HBM4E 每 bit 需更多 wafer（Investing.com 引 Reuters）</li>
+<li>Micron Q4 FY26 收入 $542 億（+31% QoQ），DRAM $398 億（73%）；<strong>26 份策略客戶協議 + 約 $1,500 億履約義務</strong>（有明確定價框架）</li>
+<li>TrendForce：Q4 DRAM 合約價 +10~15% QoQ、NAND +8~13%，都高過 Goldman 本身預測</li>
+<li>韓國 11 月半導體出口 +264.9% 至 $629.8 億（歷史新高），記憶體出口 +297% 至 $403.1 億</li>
+<li><strong>風險面</strong>：GS 同時講 CY28 需求不確定性係「meaningful risk」；TrendForce 對 2027 價格展望已下調（PC OEM 減單、CSP 資金問題、美國政策不確定）；NAND 2027 供給增長 22-25% vs 需求 19-23% = NAND 價格支撐只靠企業 SSD mix</li>
+<li><strong>判斷：HOLD（唔追高）。</strong> 今日 92.4% 日內位置 + 5 日累計 +22% = <strong>過度擴張，唔應該喺度加倉</strong>。均價 $907.81 仍高於現價。GS 目標 $1,100 係 12 個月，唔係短線。<strong>止蝕 $660</strong>（MA20 $706 下方緩衝）。如果要做多，等回踩 MA20 $707 附近。</li>
+<br>
+<h4 class="md-h">MCD — $277.46（−0.41%），6 股 @ $255.20，未實現 +$134.34（+8.8%）</h4>
+<li>52 週位置 47.4% | 趨勢 55/100（中性）| MA10 $277.17 / MA20 $277.05 / MA50 $256.21 → <strong>三線下方多頭排列</strong>，現價剛好貼 MA10/MA20</li>
+<li>量比 1.193 | VWAP $278.26，現價略低 | <strong>B/A 4.27（bid 111 vs ask 26）</strong></li>
+<li>Beta：mkt −0.01（零相關）、rate −0.4406 → 加息環境最受壓嘅持倉之一</li>
+<li>20 日 +5.92% — 相對強</li>
+<li><strong>判斷：HOLD。</strong> 零市場 beta + 高股息 2.68% 喺加息週期係防守價值，但 rate beta −0.44 係最大弱點。止蝕上移至 $270（20 日支撐 29 次）。</li>
+<br>
+<h4 class="md-h">JPM — $321.735（−1.04%），7 股 @ $343.31，未實現 −$164.99（−6.9%）</h4>
+<li>52 週位置 52.1% | 趨勢 30/100 | MA10 $319.98 / MA20 $330.42 / MA50 $333.40 → 貼 MA10，MA20/MA50 壓住</li>
+<li>量比 0.837 | VWAP $320.00，現價高於 | B/A 0.77（略偏賣）</li>
+<li>盤前 −2.337%、開 317.80（裂口 −2.25%）→ 開低走高至日內 91.2%</li>
+<li><strong>催化劑（實證）</strong>：12 月加息對銀行係 NII 順風 — JPM FY2026 NII 指引 $1,055 億；Q3 NII $270 億（+12.8% YoY），存款成本 −2.0%。CFO 10-13 明確講銀行仍係 asset sensitive。但 Trefis 指出：<strong>9 月加息後 JPM 反而跑輸 SPY（−6.6% vs −2.9%）</strong>，即「加息 = 銀行好」嘅交易已經唔再 work，因為預期已 price in。（Tier-2/3）</li>
+<li><strong>判斷：HOLD。</strong> 開低走高 + 量縮 = 賣壓有限。止蝕 $310（跌穿 MA10 及 20 日支撐簇）。</li>
+<br>
+<h3 class="md-h">四、非持倉 watchlist — 值得注意嘅 setup（按重要性排序）</h3>
+<br>
+<h4 class="md-h">記憶體/儲存族群 — 今日最強主線</h4>
+<li><strong>SKHY $141.41（+7.63%）</strong> — 52 週位置 40.3%，B/A 7.67，日內 94.0%，5 日 +17.32%。韓國 11 月半導體出口 $629.8 億（+264.9%，歷史新高），記憶體出口 +297%。外資四日淨買入三星+SK 海力士共 4.67 兆韓圜（約 KOSPI 外資淨買入 77%）。但注意：<strong>部分外資買盤可能係空頭回補 + MSCI 指數調整</strong>，非全新資金（Kiwoom 分析師：只逆轉咗 10 月以來累計賣出嘅約 15%）。<strong>唔追高</strong>，若做多等回踩 MA20 $125.99。</li>
+<li><strong>SNDK $100.60（+11.69%）</strong> — 52 週位置 28.1%，量比 1.737、換手率 6.73%（極高）。催化：SanDisk CEO David Goeckeler 12-02 講數據中心已佔 NAND 需求約一半、兩年內可升至 60%；已簽 8 個客戶覆蓋約 2/3 FY2028 NAND bit 供給，最低合約收入 $93.9 億。<strong>風險</strong>：Counterpoint 指 Sandisk Q3 NAND bit 出貨份額 +1pp 但<strong>收入份額 −2pp</strong>（價格/組合落後）。日內 90.8% = 過度擴張，唔追。</li>
+<li><strong>WDC $339.54（+5.06%）</strong> — Zacks 12-02 上調至 Rank #1（Strong Buy），FY27 EPS 共識 $24.36（三個月上調 20.2%）；FY27 淨利率 69.2%、營收 +43%。但 Goldman 同日將 WDC 目標價由 $540 下調至 $400。<strong>分析師方向分歧</strong>，B/A 0.35（賣壓重），日內 91.9%。唔追。</li>
+<li><strong>STX $595.99（+3.22%）</strong> — <strong>Goldman 12-03 下調 STX 由 Buy 至 Neutral，目標價 $900 → $700</strong>（理由：Toshiba 擴產 + 市佔提升成為 overhang）。但 B/A 11.0（全 watchlist 最強買盤）+ 日內 97.7%。矛盾訊號：分析師降評但盤口極強。<strong>觀察，唔入場。</strong></li>
+<li><strong>AMKR $36.37（+4.90%）</strong> — 52 週位置 10.7%（極低位），PE 14.67。催化：Q3 計算/Auto&amp;Industrial +37% YoY，Computing 佔收入由 19%→26%（歷史新高）；已取得 NVIDIA $28 億客戶預付款；2030 年 EPS 目標 &gt;$5。但 B/A 0.14（極端賣壓）。<strong>低位 + 真基本面</strong>，但盤口唔支持即時入場。</li>
+<br>
+<h4 class="md-h">資安族群 — 第二主線（後量子加密）</h4>
+<li><strong>NET $381.67（+15.66%）</strong> — 52 週位置 99.0%（<strong>歷史新高</strong>），量比 3.826（機構級活動），裂口 +11.15%。催化：Cloudflare 12-03 宣佈 2027 年全面後量子化（提前兩年至 2027 年底，原定 2029），並加入 8 家公司聯盟（Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle）支持 NSA 加速後量子加密遷移。CEO Matthew Prince：「Do not ignore this. Do not underestimate it.」但 Cloudflare 未就此事發任何財務指引。（Tier-3 多源一致）</li>
+<li><strong>CRWD $271.03（+13.28%）</strong> — 52 週位置 92.1%，量比 2.536。催化：Q3 FY27 淨新增 ARR $4.19 億（歷史新高，+58% YoY）、總 ARR $62.6 億（+27%）、FCF $4.74 億；<strong>宣布以 $439 億全股票收購 Zscaler</strong>（1.135 CRWD 換 1 ZS，預計 H2 FY2028 完成，目標 $10 億年化增量收入 + $5 億年化節省）；FY27 淨新增 ARR 增長指引中點由 34% 上調至 45%（+1,060bp）。但 PE 2,883（負 EPS）。</li>
+<li><strong>⚠️ 判斷：兩隻都唔追。</strong> NET 99% 52 週位置 + 裂口 11% + 事件驅動（無財務指引）= 典型「消息爆升後接刀風險」。CRWD 92.1% 位置 + $439 億全股票收購 = 整合執行風險巨大。<strong>若真要做，等回踩</strong>：NET MA20 $296 附近、CRWD MA10 $226 附近。</li>
+<br>
+<h4 class="md-h">AI 基建/電力</h4>
+<li><strong>DELL $383.33（+7.33%）</strong> — 52 週位置 56.4%，裂口 +2.53%，日內 94.7%。催化（Tier-1 公司財報 11-24）：Q3 FY27 收入 $549.4 億（+103% YoY，預期 $493.2 億）、調整 EPS $9.45（預期 $6.59）、AI 伺服器收入 $220 億（+291%）、新 AI 訂單 $602 億、backlog $1,323 億；FY27 收入指引 $1,920 億→$2,020 億、EPS $25.50→$29.68、AI 伺服器收入 $740 億→$780 億；新增 $250 億回購授權。<strong>基本面係全 watchlist 最強之一</strong>，但 5 日已 +20.95%，PE 16.16 仍平。<strong>B/A 0.55（賣壓）</strong>。若做多等回踩 MA10 $318.64。</li>
+<li><strong>BE $230.40（+2.04%）</strong> — 5 日 +44.36%！催化：SpaceX Starbase 4.3GW 燃料電池（Texas TCEQ 11-13 申請書，Bloomberg 11-30 報導）；Mizuho 估可為 Bloom 帶來約 $150 億收入、backlog 增至 &gt;$470 億（2025 年終 $60 億）。<strong>⚠️ 但關鍵事實：呢個只係 air permit 申請，唔係訂單</strong> — 兩間公司都未確認供貨合約，申請書無價格、無交貨期、無商業條款；TCEQ 11-16 批嘅只係另一個 750MW 燃氣輪機廠，唔包 Bloom 安裝。（Bull Run Flash，Tier-4 但有具體文件核對）<strong>呢個係典型「申請 ≠ 訂單」嘅炒作出貨，PE 139.6、5 日 +44% = 絕對唔追。</strong></li>
+<li><strong>CRWV $55.67（+6.83%）</strong> — 52 週位置 18.1%，但 20 日 −3.03%、量比 1.052、換手率 6.21%。<strong>負面事實</strong>：NVIDIA CFO Colette Kress 12-01 講要對 neocloud「be diligent、be selective」，理由係 higher cost of capital；NVIDIA 對 neocloud 承諾由 $360 億降至 $320 億（−11%）；CRWV 2032 無擔保債息 &gt;16%、分析師預期 FCF 到 2030 年都係負；可能被剔出 Nasdaq-100。<strong>呢個係高風險反彈，唔入場。</strong></li>
+<li><strong>INTC $63.11（+4.31%）</strong> — 52 週位置 26.2%，量比 1.062、換手率 0.807。催化：Tesla/SpaceX Terafab 進度落後（ASML 工具延至 2027 年初），Tesla 洽談由 Intel 代工 AI 晶片（The Information 12-02）；18A 良率已達 70%（CEO Lip-Bu Tan）、18A 成本較 Q1 2026 降 40%；Microsoft 成為 EMIB 封裝首個公開客戶 + 採購 Xeon Diamond Rapids。但 EPS 負（PE −26.9）、MA50 $83.23 遠在上方。<strong>故事好但財務未轉，觀察。</strong></li>
+<li><strong>AMD $489.735（+6.99%）</strong> — 52 週位置 64.1%，裂口 +1.78%，日內 92.8%，量比 1.116。催化（Tier-1 公司 11-03 法說）：<strong>2027 年總收入增長「超過 80%」</strong>（LSEG 共識 77%，長期模型兩倍以上）；伺服器收入 2027 翻倍、Data Center AI 收入增長更快；Data Center 2027 佔總收入 &gt;80%；Helios 機架 + MI450 系列 + Venice 仍在早期 ramp；已鎖定 wafer/substrate/先進封裝/記憶體供應。CFO Jean Hu 明確講出口管制「完全冇影響，客戶需求更多」。<strong>但 PE 106.2、5 日 +10.76%、日內 92.8% = 估值 + 位置都貴。唔追高。</strong></li>
+<br>
+<h4 class="md-h">大盤 ETF / 防守</h4>
+<li><strong>SPY $738.53（−0.04%）</strong> 52 週位置 72.3% | <strong>QQQ $672.78（+0.98%）</strong> 56.8% | <strong>DIA $510.735（−0.37%）</strong> 65.6% | <strong>IWM $275.92（−0.38%）</strong> 57.4% | <strong>MDY $673.10（+0.45%）</strong> 65.0%</li>
+<li>全部 20 日負（SPY −2.05%、QQQ −2.78%、IWM −1.01%）但 5 日正（+2.79%、+4.41%、+3.68%）→ <strong>短線反彈、中期未轉</strong></li>
+<li>板塊：XLV −1.17%（日內 28.4%）、XLP −0.51%（87.6% 位置）、XLU −0.03%、XLRE −0.33%、XLC −1.76%（B/A 0.20 賣壓重）、XLF −1.24%（量比 1.657 放量下跌）、XLI +0.91%、XLB +0.73%、XLY −0.79%、XLK +1.97%</li>
+<li><strong>防守板塊今日全線跑輸</strong>（XLV/XLP/XLRE/XLC 跌），資金流向半導體/資安 → 呢個係 risk-on 輪動，同 VIX 恐慌 + 信貸受壓制度矛盾。<strong>唔好當呢個輪動有持續性。</strong></li>
+<br>
+<h4 class="md-h">其他</h4>
+<li><strong>TSLA $424.366（−0.05%）</strong> — 52 週位置 63.0%，趨勢 70/100（多頭），量比 0.872。催化：<strong>Tesla 與 SpaceX 併購談判「heated」，目標聖誕前完成</strong>（CNBC David Faber 12-03）；Robotaxi 突破 1,000 萬自動駕駛英里、Austin 服務區擴大 56% 至 689 平方英里。<strong>但 PE 466、Terafab 延誤</strong>。併購消息係真嘅（Tier-3 CNBC），但估值極貴。觀察。</li>
+<li><strong>TSM $378.82（+2.22%）</strong> — 52 週位置 49.3%，B/A 1.02。催化：Counterpoint 11-25 全球純代工收入 Q3 +36% YoY/+13% QoQ，台積電市佔由 73% 升至 <strong>75%</strong>（Samsung 6.9%→6.4%）；2nm 高雄/寶山月產能目標 10 萬片；DIGITIMES 估 2027 CoWoS 需求 216.5 萬片、台積電佔高階雲端 AI 加速器封裝 85.8%。10 月營收 NT$5,868.9 億（+59.7% YoY）。但台灣 12-03 台積電現貨跌 2.04%。<strong>基本面強，但 20 日 −8.45%，等回踩 MA20 $370.82。</strong></li>
+<li><strong>IBKR $77.385（+1.01%）</strong> — 52 週位置 42.5%，20 日 −1.10%，B/A 0.14（賣壓重）。催化（Tier-1 11 月月報 12-01）：DARTs 516.2 萬（+21% YoY、+20% MoM）、客戶權益 $8,995 億（+17% YoY，−3% MoM）、客戶保證金貸款 $918 億（+10% YoY，−14% MoM）、客戶賬戶 583 萬（+35% YoY）、每股平均佣金 $2.41。<strong>DARTs 創高係好，但客戶權益 MoM −3%、保證金 −14% = 市場去槓桿，12 月交易量可能回落。</strong> 觀察。</li>
+<li><strong>LLY $1,381.705（−2.04%）</strong> — 52 週位置 85.1%，<strong>B/A 0.03（極端，bid 1 股 vs ask 37 股）</strong>、日內 18.1%、VWAP $1,398.44（現價低於 −1.2%）。技術面差。唔掂。</li>
+<li><strong>COST $1,097.56（+0.67%）</strong> — 52 週位置 96.7%（接近歷史新高），PE 52.87。用戶真倉有 1 股 @ ~$955 舊 stop。<strong>96.7% 位置 + PE 52.9 = 唔加，止賺要考慮。</strong></li>
+<li><strong>IBB $226.21（−0.06%）</strong> — 52 週位置 98.0%，趨勢 70/100（多頭），MA10 $214.10 / MA20 $214.08 / MA50 $210.69 全下方多頭排列。B/A 0.30。生技係今日防守輪動中少數保持強勢嘅。<strong>若信貸壓力加劇，IBB 係最純 beta 倉（用戶規則：純 beta 統計適用）。觀察，等回踩 MA20 $214。</strong></li>
+<li><strong>GRMN $289.76（+1.19%）</strong> — 52 週位置 80.2%，B/A 11.0（強買盤）、量比 0.486（極縮量）。貼 52 週高區。</li>
+<li><strong>CVX $213.87（−0.83%）</strong> / <strong>XOM $162.13（−0.57%）</strong> — 油價：商用原油庫存增 330 萬桶（前一週 +110 萬）。CVX 52 週位置 77.8%、XOM 66.7%。CVX B/A 10.5（bid 210 vs ask 20）但量比 0.41 極縮。油股跟油價，非今日主線。</li>
+<li><strong>UNH $363.22（+1.11%）</strong> — 52 週位置 53.6%，20 日 −11.17%，B/A 6.0（強買盤）。XLV 今日 −1.17% 但 UNH 逆勢升 = 個股分化。</li>
+<li><strong>CAT $599.53（+2.28%）</strong> — 52 週位置 16.3%（極低位），B/A 0.55，量比 0.668。</li>
+<li><strong>GS $845.79（−0.14%）</strong> — 52 週位置 20.8%，開低走高（日內 85.9%），MA50 $885.73 壓住。同 JPM 一樣，加息預期已 price in。</li>
+<li><strong>RTX $205.165（+0.69%）</strong> — 52 週位置 65.1%，B/A 0.28，量比 0.48 極縮。MA20 $196.82 支持。</li>
+<li><strong>AAL $12.44（−0.08%）</strong> — 52 週位置 27.0%，趨勢 10/100（最弱），20 日 −2.89%。EPS 負、PB 負。<strong>唔掂。</strong></li>
+<li><strong>VOO $678.89（−0.04%）</strong> — 同 SPY 一致。</li>
+<br>
+<h3 class="md-h">五、風險因素 / 矛盾點（必須明示）</h3>
+<br>
+<li><strong>制度矛盾</strong>：VIX 恐慌（19-21，2 年 75 百分位）+ 信貸受壓（HYG −2.42%）= 歷史回撤 −5.77% 但預期回報 +2.42%。呢個係最難做嘅格：均值回歸訊號叫你買，信貸壓力叫你避。<strong>兩者唔可以混淆</strong> — 我嘅做法係：只買有真基本面 + 貼支撐 + 細注，唔買「族群爆升」嘅追高單。</li>
+<li><strong>傳染測試唔包住</strong>（credit_contained = false）：今日記憶體 + 資安嘅爆升係喺 HY 已擴闊嘅背景下發生，唔係教科書級 contained。如果 HY 再擴闊，呢啲高位族群回撤幅度可以係 3 倍。</li>
+<li><strong>12-09 加息 100% 定價</strong> — 但 Trefis 數據顯示 9 月加息後銀行股跑輸大市（JPM −6.6% vs SPY −2.9%）。即係「加息 = 買銀行」呢個交易已經失效。</li>
+<li><strong>今晚非農（21:30 HKT）</strong>：共識 +90,000、失業率 4.1%。強數據 → 支撐 2027 進一步加息 → 高 PE 股（AAPL 38.5x、TSLA 466x、COST 52.9x、LLY 44.8x）受壓。弱數據 → 加息預期動搖，但增長憂慮。<strong>呢個係未來 24 小時最大變數，任何新倉都應該等佢出咗先。</strong></li>
+<li><strong>NVDA 治理風險未解</strong>：DOJ 傳票（雖然 AG 講唔係目標）、參議員指證詞矛盾、政府入股傳聞、騰訊可能將一半預算轉國產。呢啲唔係一日可以消化嘅事。21.7% 52 週位置唔等於「便宜」。</li>
+<li><strong>AI capex 融資鏈條</strong>：OpenAI 燒錢 $450 億（原 $250 億）難以完成 $200 億融資；Amazon $130 億換股債；Amazon/Meta/Alphabet 佔 AA 債券指數 1/3；Bob Elliott 講需要 $3 兆實體經濟新增支出。<strong>呢個係慢變量，但如果 2027 有 AI 債到期潮，會係系統性壓力。</strong></li>
+<li><strong>組合集中度</strong>：GOOGL 32.5% 係單一最大風險（波動 41.8%）。其次 AMZN 20.4%。兩者合共 52.9% = 超過半個股票倉押喺兩隻大型科技。<strong>呢個係結構性問題，但唔係今日可以解決 — 減倉要喺反彈時做，唔好喺低位割。</strong></li>
+<br>
+<h3 class="md-h">六、今日研究結論（唔係交易決策）</h3>
+<br>
+<li><strong>全部 9 隻持倉：HOLD。</strong> 冇一隻出現「5+ of 8 green」嘅加倉條件，亦冇一隻觸發「3 of 5 red」嘅減倉條件。</li>
+<li><strong>最需要監控</strong>：MSFT（趨勢 0/100 + OpenAI 集中風險）、NVDA（治理風險 + 20 日 −26.6%）、GOOGL（集中度 32.5%）。</li>
+<li><strong>最唔應該追</strong>：NET（99% 位置、無財務指引）、BE（申請 ≠ 訂單、5 日 +44%）、CRWD（92.1% 位置、$439 億收購整合）、SNDK（日內 90.8%、量比 1.74）、SKHY（外資買盤可能係空頭回補）、MU（日內 92.4%、5 日 +22%）。</li>
+<li><strong>值得排隊等回踩</strong>（唔係今日入）：DELL（MA10 $318.64）、AMD（MA20 $476.81）、TSM（MA20 $370.82）、MU（MA20 $706.84）、IBB（MA20 $214.08）。</li>
+<li><strong>今晚關鍵事件</strong>：11 月非農 21:30 HKT（08:30 ET）。任何新倉都應該等佢出咗先。</li>
+<li><strong>信貸制度行動</strong>：HYG 距高位 −2.42%，未達解除條件（+2% 回升）。<strong>唔好急返場</strong>，壓力期 fwd60 只有 +1.83% vs 解除後 +3.04%。</li>
+<br>
+<p>--- EN: US research 2026-12-04 00:35 HKT (11:35 EST). Market split: memory/storage + cybersecurity surging (MU +7.3%, SNDK +11.7%, SKHY +7.6%, NET +15.7%, CRWD +13.3%) while mega-cap AI lagged (NVDA -1.1%, MSFT -2.1%, META -1.9%). Fed Dec-9 hike ~100% priced (CME FedWatch 91.5% for 25bp); 10Y at 5.03%. Credit regime STRESSED (HYG -2.42% from 60d high, contained=FALSE) with VIX in panic zone — the worst risk/reward quadrant. All 9 holdings rated HOLD; none meets 5-of-8 add criteria, none meets 3-of-5 trim criteria. Key catalysts verified: Goldman upgraded MU to Buy ($1,100 PT, DRAM tight through CY27), GS downgraded STX to Neutral ($700 PT, Toshiba risk), NVIDIA CEO Senate testimony + DOJ subpoena (witness only, not target), Meta in talks to lease 375MW Google TPUs via Crux AI, Amazon $13B 0.75% converts priced, Cloudflare post-quantum pledge to 2027, CrowdStrike $43.9B Zacks all-stock Zscaler deal, Dell Q3 FY27 revenue +103% with $132.3B AI backlog, Bloom Energy SpaceX deal is permit-filing only (no order). Nov NFP due tonight 21:30 HKT (consensus +90K, unemployment 4.1%) — biggest 24h variable. Sources: Senate Banking Committee PDF (T-1), Amazon/Dell/CrowdStrike IR (T-1), CME FedWatch/Kalshi, Reuters/Bloomberg/CNBC/WSJ/Seeking Alpha (T-3), Investing.com/Benzinga/MarketBeat (T-4, corroborated).</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #2790 · 2026-12-04 00:40 HKT</p>
+</footer>
+</body>
+</html>
