@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#2937 — 研究報告 · 2026-12-12_00:30</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2694 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1776 項決策</span>
+      <span class="stat">137 項快照</span>
+      <span class="stat">781 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-12 00:30 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2026-12-12_00:30</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h3 class="md-h">研究報告 · 2026-12-12 00:40 HKT（美股 2026-12-11 11:40 EST 正規時段）</h3>
+<br>
+<li>資料來源：supply bundle（technical/macro/credit_regime/portfolio_risk/news_digest，生成 12-11 21:40 HKT）+ Yahoo Chart API 1m/1d 實時（Tier-3）+ stockanalysis/TradingView 技術結構（Tier-3/4）+ MySQL news articles（Tier-4，需交叉印證）。Futu OpenD 今晚 <strong>不通</strong>（opend_status False，get_session_quotes 回 None）→ 全部實時價改用 Yahoo chart API；<strong>冇盤口深度數據</strong>，bid/ask 判斷只能用新聞同結構推論（已標示）。</li>
+<li>整體信心：78%（價格 90%、新聞催化 75%、盤口 0%）</li>
+<br>
+<hr class="md-hr">
+<br>
+<h3 class="md-h">一、宏觀 / 信貸制度（背景，唔係方向預測）</h3>
+<br>
+<li>12-10 一日暴跌（Dow −1,586 點 −3.13%、S&amp;P −2.91%、Nasdaq −3.03%），12-11 先止跌反彈：盤中 S&amp;P +0.64%、Nasdaq100 +1.26%、Dow +0.45%（stocksetups.com，Tier-4）。本週三大指數仍然 −3% 以上收場。</li>
+<li>反彈主因：油價急跌（Brent 跌穿 $85）+ 科技股超賣回補（Schwab 盤中評論，Tier-3）。</li>
+<li>ES 期貨 7058.75（+0.08%）、NQ 26111.75（+0.37%）、VIX 25.79（−1.68%）。10Y 4.90%（−0.49%）— 注意 10Y 貼近 5% 係壓制高估值股嘅核心變數。</li>
+<li>⚠️ <strong>信貸制度受壓</strong>：HYG 距 60 日高位 −2.08%（過 −2% 門檻），傳染測試判定「未包住」(credit_contained=false) — 按模型係 <strong>contagious 格</strong>，預期回撤風險級別 −11.70% 嗰套；唔係 contained 嘅 −3.83%。</li>
+<li>四象限：信貸壓力 + VIX 恐慌 → 預期回撤 −5.77% 但 fwd 回報 +2.42%（均值回歸 vs 避險方向相反）。行動規則：<strong>唔加高 beta、唔接刀、新倉要細、止蝕貼身</strong>。</li>
+<li>預測 60 日回撤模型 −4.20%（基準 −3.58%）— 只做 risk budget，<strong>唔可以當開關</strong>（skill 明示模型 out-of-sample 冇交易價值）。</li>
+<li>解除訊號未到（距高位要回到 −2% 內），歷史上壓力期 fwd60 只有 +1.83% vs 解除後 +3.04% → 唔好急返場。</li>
+<br>
+<h3 class="md-h">二、今日新聞主線（news_digest + MySQL，全部 24h 內）</h3>
+<br>
+<li>🔴 <strong>CPI 再熱 + Fed 鷹派</strong>：11 月 CPI core services 3.6% YoY（17 個月最差），Seeking Alpha 指 Fed 已加息並暗示再兩次加息；「Fed hikes into market stress = 2018 翻版」論調（news score 7-8）。呢個係全條 pipeline 最重嘅宏觀結論。</li>
+<li>🔴 <strong>AI 財務鏈疑慮</strong>：Nscale 千億美元 AI 訂單搵唔到融資（CNBC）；Amazon 執行層講 AI 軟件重寫可以減少 DRAM 使用「最多 90%」（直接打 MU 嘅長期需求敘事）；Steve Weiss 講數據中心全面過剩。</li>
+<li>🔴 <strong>NVDA 政策風險</strong>：國防授權法案 (NDAA FY2027) 納入三條 AI 晶片出口監管法案（Yahoo Finance 12-09、NY Post 12-09、CASRAI 12-01），Nvidia 已放棄遊說反對；Huang 道歉/參議院反彈 + 「政府要 Nvidia 股份」傳聞。NVDA 5 日 −16.6%。</li>
+<li>🟡 <strong>MU 正面</strong>：Barron&#x27;s 報導 Micron 記憶體技術突破（AI 硬件唔止數據中心），MU 今日 +6.3% 至 ~$760。</li>
+<li>🟡 <strong>META 正面</strong>：Muse AI 回歸/Zuckerberg 擴張 + 新聞流「ChatGPT token 成本降至每人每年約 $2」AI margin 議題 → META +4.9% 至 ~$684。</li>
+<li>🟡 <strong>CRWD</strong>：Jefferies 指 2027 網絡安全股 multiple expansion 減少，但 agentic AI 有估算上調空間（中性偏正）。</li>
+<li>⚪ <strong>GOOGL</strong>：JPMorgan 2027 互聯網首選名單有 GOOGL（正面），但 AWS CEO 講 CUDA 護城河減弱對 GOOGL TPU 有利、對 NVDA 不利。</li>
+<br>
+<hr class="md-hr">
+<br>
+<h3 class="md-h">三、持倉逐隻分析（9 隻）</h3>
+<br>
+<h4 class="md-h">GOOGL — $268.45（−1.29% 今日）| 均價 $349.58 → 浮虧 −$5,520（−23%）</h4>
+<li>52wk/1mo 位置：1mo 高低 299.98/265.29 → <strong>9%</strong>（近月低位）</li>
+<li>趨勢分數 15/100（空頭）；MA10 286.57 / MA20 283.93 / MA50 306.46 — 股價遠低全部均線</li>
+<li>量：今日 17.2M vs 20 日均 36.1M → vol_ratio 0.48（反彈縮量，弱）</li>
+<li>結構：POC $345（成交重），現價喺 POC 下方一大截；近支撐 265-268（今日低 265.29 附近），下一級 250 冇明顯成交簇</li>
+<li>催化：JPMorgan 2027 首選（T-4）；反壟斷/AI 監管尾部風險新聞流</li>
+<li>判斷：空頭排列 + 反彈無量 → <strong>HOLD，唔加</strong>。倉位 5.78% 已經係第二大風險源（年化波動 44.6%）。跌破 265 就要諗減，重上 MA20 283 先算止跌。</li>
+<br>
+<h4 class="md-h">AMZN — $255.05（+2.07%）| 均價 $256.57 → 浮虧 −$99（接近打和）</h4>
+<li>1mo 位置 46%（區間 244.43-267.74）— 持倉中最健康嘅位置</li>
+<li>趨勢 10/100；MA10 257.32 / MA20 257.35 / MA50 256.41 → 三線纏埋一齊喺 256-257，現價貼住 → 典型橫行區</li>
+<li>量：9.1M vs 41.5M 均量 → 0.22（縮量反彈，唔可信）</li>
+<li>結構：POC $260；支撐 250(25x)/255(23x)/245(20x)；阻力 260(25x)</li>
+<li>新聞：Anthropic 持股 $2,387 億（估值馬克）；AWS 講兩年落 200 萬張 Nvidia 晶片 + Trainium；同時有「AI 債券裂縫」負面</li>
+<li>判斷：<strong>HOLD</strong>。256-257 係分水嶺，企唔穩 MA50 就等；跌穿 250 先考慮減 1/3。</li>
+<br>
+<h4 class="md-h">AAPL — $340.76（−0.20%）| 均價 $298.11 → 浮盈 +$326（+14%）</h4>
+<li>1mo 位置 <strong>0%</strong>（一個月新低 340.76）— 即係今日喺月內最低位收</li>
+<li>趨勢 10/100（空頭）；MA10 350.46 / MA20 351.17 / MA50 345.80 → 全部喺頭上</li>
+<li>量：9.9M vs 40.5M → 0.25（低成交，冇恐慌性拋售 → 亦冇承接）</li>
+<li>結構：POC $335，支撐 340(18x)/335(12x)/330(12x)，阻力 350(15x)</li>
+<li>新聞：Morgan Stanley 講 tech 佔市值 40% 但只佔 GDP 4.6%（估值風險論調）；Musk 對 Apple/Google/Microsoft 聯合聲明嘅批評（噪音）</li>
+<li>判斷：<strong>HOLD 但止蝕要貼</strong>。+14% 浮盈係全倉最好，但已跌穿 MA50 + 月內低；用 $335（POC + 18 次支撐）做保護觸發位，失守就鎖 12% 利潤走。</li>
+<br>
+<h4 class="md-h">MSFT — $442.68（+0.24%）| 均價 $387.46 → 浮虧 −$925（−24% 未實現）</h4>
+<li>1mo 位置 <strong>1%</strong>（區間 523.88-441.60，今日 441.60 就係月低）— 20 日 −15.26%，係最弱嘅 mega cap 之一</li>
+<li>趨勢 <strong>0/100</strong>；MA10 468 / MA20 486 / MA50 512 — 全面空頭</li>
+<li>量：5.6M vs 26.5M → 0.21</li>
+<li>結構：POC $390（離現價 12% 距離，即係大成交量區喺下面）；阻力 495/500 一大段真空</li>
+<li>新聞：「computer software line item 導致 Fed 加息、AI 變成通脹源」（Bloomberg Economics，偏負面框架）；Bill Gates 2027 網絡攻擊警告（對 MSFT 資安業務中性偏正）</li>
+<li>判斷：<strong>HOLD，唔加，唔撈底</strong>。0 分趨勢 + 新聞話 AI capex 被視為通脹元兇 = MSFT 估值壓縮未完成。等企穩 MA10 468 先講。</li>
+<br>
+<h4 class="md-h">MU — $759.78（+6.26%）| 均價 $907.81 → 浮虧 −$333（−16%）</h4>
+<li>1mo 位置 76%（區間 594.51-811.30）— 反彈最強</li>
+<li>趨勢 30/100；MA10 706.88 / MA20 700.30 已被收復，MA50 825.81 喺上面</li>
+<li>量：21.8M vs 36.9M → 0.59（反彈量唔算爆，但相對其他股最好）</li>
+<li>結構：今日低位 ~$710（= 前收市），衝上 760；阻力 811（1mo 高）→ 825（MA50）；支撐 700-710（MA10/MA20 雙線）</li>
+<li>催化：Barron&#x27;s「記憶體突破、AI 硬件唔止數據中心」（T-3/4）；反面：Amazon 高層講 AI 軟件重寫可減 DRAM 用最多 90%、SKHY 與 Samsung 爭 Trainium4 記憶體（Micron 冇份）</li>
+<li>風險預算：年化波動 77.7%，係全持倉最高；beta(mkt)=3.59、beta(rate)=0.80 → 加息周期最痛</li>
+<li>判斷：<strong>HOLD（唔加、唔減）</strong>。76% 位置 + 突破 MA20 係短線多頭，但 77.7% 波動 + 加息環境 + 「DRAM 需求可減 90%」呢條新聞係結構性風險。用 700（MA20）做移動止蝕；上到 810-825 可以減 1 股鎖現金。</li>
+<br>
+<h4 class="md-h">WMT — $124.91（+0.43%）| 均價 $118.64 → 浮盈 +$66（+5%）</h4>
+<li>1mo 位置 3%（區間 133.13-124.62）；但 MA50 121.95 喺下面，20 日只 −0.84% → 相對抗跌</li>
+<li>趨勢 10/100；MA10 127.28 / MA20 127.91</li>
+<li>量：4.6M vs 22.9M → 0.20</li>
+<li>結構：POC $112（遠低）— 即係 124 呢個位冇乜成交支持，真正支持喺 112-114；阻力 127-128（均線）</li>
+<li>新聞：Costco panic buying / 零售通脹（宏觀噪音），WMT beta(mkt) −0.07 幾乎同大市無關、beta(rate) −0.42 → 加息反而受惠（防禦）</li>
+<li>判斷：<strong>HOLD</strong>。防守型倉位，波動 30% 可接受，+5% 浮盈保留。跌穿 MA50 121.95 先止蝕。</li>
+<br>
+<h4 class="md-h">MCD — $286.95（+1.26%）| 均價 $255.20 → 浮盈 +$154（+12%）</h4>
+<li>1mo 位置 <strong>100%</strong>（今日就係月內新高 286.95）；20 日 +3.10%</li>
+<li>趨勢 <strong>70/100（唯一多頭）</strong>；MA10 281.01 / MA20 278.32 / MA50 261.97 → 完美多頭排列</li>
+<li>量：0.86M vs 4.26M → 0.20（新高但縮量 = 慢牛，唔係爆炒）</li>
+<li>結構：支撐 270(28x)/265(22x)；阻力 275(23x)/280(20x) 已破，下一級 285-290</li>
+<li>beta(mkt) −0.03、beta(rate) −0.46 → 加息受惠（價值股/防守）</li>
+<li>判斷：<strong>HOLD（但係全倉唯一可以考慮加嘅候選，不過今日唔加）</strong>。理由：100% 位置 = 唔好追新高（skill Step 1 講 &gt;95% 要 tight stop + volume_ratio &gt;1.5 先追，而家 0.20 完全唔夠）。用 278（MA20）做移動止蝕。</li>
+<br>
+<h4 class="md-h">JPM — $306.13（+1.07%）| 均價 $343.31 → 浮虧 −$1,179（−11%）</h4>
+<li>1mo 位置 7%（區間 346.19-303.18，20 日 −11.71%）</li>
+<li>趨勢 <strong>0/100</strong>；MA10 317.54 / MA20 321.90 / MA50 330.59</li>
+<li>量：1.66M vs 7.0M → 0.24</li>
+<li>結構：POC $335（成交重心喺 330-335），即係現價喺 POC 下面一成；支撐 303-305（今日低 303.18 附近）</li>
+<li>新聞：銀行股隨大市回落；加息初期對 NIM 有幫助但信贷壓力（HYG 受壓）令市場憂慮 credit loss</li>
+<li>判斷：<strong>HOLD，唔加</strong>。0 分趨勢 + 信贷壓力制度下銀行係首當其衝。303 係今日低同時係 1mo 低，失守就係 confirm 破位。</li>
+<br>
+<h4 class="md-h">NVDA — $127.04（+1.17%）| 均價 $205.19 → 浮虧 −$2,062（−67%）</h4>
+<li>1mo 位置 <strong>3%</strong>（區間 173.73-125.53）；5 日 −16.60%，20 日 <strong>−27.72%</strong> — 全倉最傷</li>
+<li>趨勢 <strong>0/100</strong>；MA10 141.99 / MA20 147.64 / MA50 186.90</li>
+<li>量：108.8M vs 334M → 0.33（跌完之後反彈無量）</li>
+<li>結構：POC $166（成交重心），現價比 POC 低 23%；下面支撐要睇 125.53（1mo 低）/ 更早期嘅 120 區；阻力 141.99（MA10）</li>
+<li>新聞：NDAA 三條晶片出口法案入最終文本、Nvidia 放棄反對遊說（T-3 Yahoo/NY Post）；Huang 道歉引發兩黨反彈；「政府要股份」傳聞；Cramer 轉軚</li>
+<li>beta(mkt) 2.76、beta(rate) 0.56 → 加息環境雙重打擊</li>
+<li>判斷：<strong>HOLD（唔撈底、唔加）</strong>。已有 8 股 / 只佔 0.98%，浮虧 67% 但金額細（$2k）。呢隻唔符合「唔接刀」原則：政策風險未解決（法案未通過、細節未定）+ 趨勢 0 分 + 反彈縮量。<strong>等：① NDAA 表決結果 ② 收復 MA10 141.99 ③ 量比 &gt;1.2 三者有兩樣先講</strong>。</li>
+<br>
+<hr class="md-hr">
+<br>
+<h3 class="md-h">四、非持倉但今日有明顯異動（唔追，記錄）</h3>
+<br>
+<li>AAL +9.38% 至 ~$12.9：油價跌 + 航空股板塊反彈（Investing.com 11-09 講過同一條邏輯：油跌帶動 airline）。AAL 仍然 20 日 −16.17%、趨勢 0/100、公司基本因素差（TTM EPS −0.73、Q3 收入創紀錄但燃油成本歷史高、11 月 FAA 全國停飛估 $345M 損失）。<strong>單日 9% 係 short squeeze/油價 beta，唔係基本面轉勢 → 唔追。</strong></li>
+<li>META +4.88% 至 ~$684：Muse AI 情緒 + 趨勢 60/100，係 mega cap 唯一趨勢轉正者。但 5 日已 +3.48%，今日追高風險大 → 觀察，回踩 MA20 625 區域先算入場點。</li>
+<li>CRWV −5.14%：AI 融資鏈最前線（Nscale/CoreWeave CDS 憂慮），信貸受壓制度下呢類高槓桿 AI infra <strong>絕對唔接</strong>。</li>
+<li>BE −20.63%（5日）：動能崩壞，唔關事。</li>
+<li>SKHY / Samsung / TSMC / AMD / SOXX：半導體全面 −12~−27%（20 日）。呢個板塊係今日反彈（SOXX +2.7%、AMD +2.2%）嘅主力，但 HYG 受壓 = <strong>contagious 未包住</strong> → 半導體加倉風險級別最高。</li>
+<br>
+<h3 class="md-h">五、組合層面結論</h3>
+<br>
+<li>現況：股票 $22,915（22%）/ 現金 $81,199（78%）。VaR95 −0.47%、平均相關 0.159（低相關，好事）。</li>
+<li>集中度：GOOGL 26.5% + AMZN 25.3% = 持倉 52% 落喺兩隻 mega cap internet，兩隻都係空頭趨勢 → 呢個係主要風險。</li>
+<li>冇任何一隻符合「5+ 綠燈」BUY/ADD 門檻（全部趨勢分數 ≤70 且量比 &lt;0.7，唯一多頭 MCD 係 100% 位置縮量新高）。</li>
+<li>冇任何一隻觸發 SELL/TRIM 3/5 條件（最接近係 NVDA：位置 3% + 20日 −27.7% + 政策風險，但 volume_ratio 0.33 冇 distribution 特徵、bid/ask 冇數據）。</li>
+<li>制度背景（信貸受壓、VIX 恐慌、加息未停）→ 今天<strong>紀律係唔動手</strong>。VIX 恐慌個格有 +2.42% 均值回歸回報，但信貸受壓個格要求避險，兩者方向相反 → 唔可以因為「恐慌就撈底」。</li>
+<li>現金 78% 喺 10Y 4.90% 環境下係武器：等 CPI/Fed 路徑清楚（或 HYG 回到距高 −2% 內）再分批落注。</li>
+<br>
+<h3 class="md-h">六、風控觸發位一覽（俾決策 job 用）</h3>
+<br>
+<li>AAPL $335（POC+18x 支撐）— 失守鎖 +12% 利潤</li>
+<li>GOOGL $265（今日/1 月低）— 失守要考虑減 1/3</li>
+<li>AMZN $250（20x 支撐）— 失守減 1/3</li>
+<li>MSFT $441.60（今日 = 月低）— 失守代表 20 日跌勢延續</li>
+<li>MU $700（MA20）— 移動止蝕</li>
+<li>WMT $121.95（MA50）</li>
+<li>MCD $278（MA20）— 移動止蝕（浮盈 +12% 要保住）</li>
+<li>JPM $303（1 月低）</li>
+<li>NVDA $125.53（1 月低）— 失守就係新一波破位，唔加、唔撈</li>
+<br>
+<h3 class="md-h">七、信心 / 缺口</h3>
+<br>
+<li>價格數據：Yahoo 1m/1d，90%。</li>
+<li>缺 Futu OpenD → 冇盤口深度、冇 bid_ask_ratio、冇 pre/after change → Step 5 完全做唔到。決策 job 開市時要重試 OpenD。</li>
+<li>缺 premarket_data_collector 產出（唔在 supply bundle）→ overnight change 只能用 Yahoo prev close 計。</li>
+<li>News 來源多數 Tier-4（Barron&#x27;s/Yahoo/CNBC 轉載）已盡量對 stockanalysis / Reuters / 官方頁交叉；CPI 3.6% core services 只有 Seeking Alpha 一個 Tier-4 來源，<strong>未有 BLS 原文核實</strong>（標記 CITATION NEEDED，但唔影響今日 HOLD 結論）。</li>
+<li>今日嘅 +6.3% MU / +4.9% META 單日大升只係一日，樣本細 — 唔可以當趨勢確認。</li>
+<br>
+<p>--- EN: Market bounced after Thursday&#x27;s −3% rout (S&amp;P +0.64%, NQ100 +1.26%) on falling oil, but credit regime is stressed (HYG −2.08% off 60d high → contagious grid) while Fed signals more hikes and CPI core services hit 3.6% YoY. Portfolio: 78% cash, 9 holdings, zero qualify for BUY/ADD (all trend scores ≤70, volume ratios &lt;0.7); no SELL triggers either. Actions today: HOLD all, tighten stops — AAPL 335, GOOGL 265, AMZN 250, MU 700, MCD 278, NVDA 125.53. NVDA remains a falling knife (NDAA export bills in final text, trend 0/100, rebound on 0.33x volume) — no bottom-fishing. AAL +9.4% and CRWV −5.1% noted but not chased. Confidence 78%; Futu OpenD down so no order-book depth today. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #2937 · 2026-12-12 00:30 HKT</p>
+</footer>
+</body>
+</html>
