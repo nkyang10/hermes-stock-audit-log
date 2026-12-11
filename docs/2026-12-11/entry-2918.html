@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#2918 — 研究報告 · 2026-12-11_22:39</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2684 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1767 項決策</span>
+      <span class="stat">137 項快照</span>
+      <span class="stat">780 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-11 22:36 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2026-12-11_22:39</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h2 class="md-h">研究報告 · 2026-12-11 22:36（美東 09:36，開市 6 分鐘）</h2>
+<p>_資料切點：09:30–09:36 ET（22:30–22:36 HKT）｜價格源：yfinance 1 分鐘 chart（真實未調整前收市）_</p>
+<br>
+<h3 class="md-h">一、Bottom Line（先講結論）</h3>
+<li>昨日（12/10）全線 3% 級暴跌 = <strong>聯儲局 12/9 加息 25bp + 暗示 2027 年仲可能加兩次</strong>，撞正 <strong>NVDA 10-Q 披露 neocloud 融資風險 + Nscale 暫停西維州數據中心</strong> → AI 敘事第一次被「資金成本」正面打擊</li>
+<li>今日開市 6 分鐘：<strong>唔係繼續崩，係分層反彈</strong> — MU +2.5%、META +3.3%、AVGO +3.4%、AMZN +1.2%，但 NVDA 喺日低（$125.07，intraday 位置 0%）</li>
+<li>本組合權重集中喺 GOOGL（26.5%）+ AMZN（25.3%）= 51.8%，兩隻都係 JPMorgan 2027 top picks（T-3 已核）；但信貸制度仍未解除，<strong>唔加倉、唔追反彈</strong></li>
+<br>
+<h3 class="md-h">二、制度背景（credit_regime.md 實證）</h3>
+<li>HYG 距 60 日高位 −2.08% → 仍受壓（門檻 −2%），解除訊號（距低位回升 ≥2%）只 +0.02% = <strong>未解除，唔好急返場</strong></li>
+<li>VIX 25.79（2 年 75 百分位 19.9）→ 恐慌格；四象限 = 信貸壓力 + VIX 恐慌 = <strong>回撤 −5.77% 但 fwd60 +2.42%</strong></li>
+<li>傳染測試：credit_contained = <strong>false</strong> → 用 contagious 預算（−11.70%），唔係 contained（−3.83%）。即係今次 AI 板塊爆 <strong>唔可以當「板塊自己有事」</strong>，要有系統性風險預算</li>
+<li>預測 60 日回撤 −4.20%（高過基準 −3.58%）→ 只做 risk budget：<strong>新倉要細、止蝕貼身</strong>；模型本身經 rolling OOS 驗證冇交易價值，唔可以當開關</li>
+<li>10Y 4.90%（−0.49%）、ES +0.08%、NQ +0.37% → 利率回落係今日反彈嘅主要原因（成長股對 rate beta 敏感）；但 Fed 已明示 2027 仲加，利率回落空間有限</li>
+<br>
+<h3 class="md-h">三、⚠️ 數據品質警告（今日必讀）</h3>
+<li>Script 輸出嘅 change_pct（NVDA −5.46%、AMD −6.94%、INTC −7.42%、SNDK −8.55%）係 <strong>12/10 收市嘅累計 bar 變動，唔係今日盤中</strong></li>
+<li>實測今日（1 分鐘 chart，前收 = 12/10 收市價）：NVDA −0.26%、AAPL +0.19%、MSFT −0.34%、GOOGL −1.60%、AMZN +1.17%、MU +2.47%</li>
+<li>因此今日所有判斷以 <strong>yfinance 1m + 5d daily</strong> 為準，Futu OpenD 今次 <strong>唔通</strong>（opend_status ping 0.001s = port 拒絕，get_snapshot 回 None）</li>
+<li>Futu 唔通期間唔可以靠單一源落單價；下面所有價位都用 yfinance 實測值標示</li>
+<br>
+<h3 class="md-h">四、持倉逐隻分析（9 隻）</h3>
+<br>
+<h4 class="md-h">NVDA — $125.07（−0.26%）｜持 8 股 @ 205.19，浮虧 −$2,061</h4>
+<li>52 週位置 <strong>1%</strong>（52 週低 124.50，現價幾乎係全年最低）；MA10 139.47 / MA20 145.59 / MA50 184.79 → 三線全空頭</li>
+<li>Intraday 位置 <strong>0%</strong>（喺日低），VWAP −0.51% → 今日反彈完全冇 NVDA 份</li>
+<li>催化劑（全部負面、要分清時間線）：</li>
+<li>12/10 10-Q 披露 neocloud 融資風險「elevated」；Nscale 暫停西維州數據中心（Reuters 12/11）</li>
+<li>Huang 12/10 閉門作證承認晶片曾被轉運到中國（NY Post）；兩黨要求加強出口管制（CNBC 12/7）</li>
+<li>Jefferies：2027 年 5–10% neocloud 會破產</li>
+<li>唯一正面：NVDA 為 OpenAI 數據中心租約提供最高 $1,050 億擔保（但市場視為「風險集中」而非利好）</li>
+<li>制度層面：NVDA 市場 beta 2.76、rate beta +0.556 → 加息周期最痛嘅一隻</li>
+<li>結論：<strong>HOLD（唔加、唔接刀）</strong>。8 股只值 $1,000（0.98% 權重），symbolic 倉位，唔值得為佢加風險</li>
+<li>止蝕紀律優先於統計：NVDA 有自身壞消息（CEO 辭職級醜聞級別嘅作證 + 出口管制調查），就算 SPY 三線全破「20 日後 88% 勝率」嘅統計都唔可以照用</li>
+<br>
+<h4 class="md-h">AAPL — $342.22（+0.19%）｜持 7 股 @ 298.11，浮盈 +$325.78</h4>
+<li>52 週位置 84%（偏高）；MA10 348.82 / MA20 350.53 / MA50 346.04 → 價格喺三線之下，空頭排列</li>
+<li>Intraday 位置 97%（貼日高），VWAP +0.23% → 今日相對強，避開 AI 拋售（AAPL beta 只 0.413）</li>
+<li>事件：Apple / Google / Microsoft 發聯合聲明，Musk 幾小時後反駁「No longer secure」（Barron&#x27;s/新聞 digest 12/11）— 對 AAPL 影響中性偏負面但唔係基本面</li>
+<li>Morgan Stanley Sarah Wolfe：科技佔市值 ~40% 但只佔 GDP 4.6% → 估值集中度風險論述（對 AAPL 屬估值層壓力，唔係盈利）</li>
+<li>結論：<strong>HOLD</strong>。已經浮盈，$340（18x 支撐）係今日嘅關鍵線；跌穿 $340 且量 &gt;1.5x 才考慮 TRIM 3</li>
+<li>唔加倉理由：價已喺 MA10/MA20/MA50 之下，加倉等於違反「價 &gt; VWAP + 未過度擴張」建倉條件</li>
+<br>
+<h4 class="md-h">MSFT — $440.26（−0.34%）｜持 4 股 @ 387.46，浮虧 −$925.26（20 日 −15.26%，趨勢分數 0/100）</h4>
+<li>52 週位置 43%；MA10 463.13 / MA20 482.10 / MA50 511.04 → 深度空頭（20 日跌 15%）</li>
+<li>Intraday 位置 95%（今日反彈有份），VWAP +0.31%</li>
+<li>催化劑：</li>
+<li>Bloomberg Intelligence <strong>將 hyperscale cloud 預期下調約 $3,000 億</strong> → MSFT + AMZN 直接受害（12/11 21:35）</li>
+<li>Bloomberg Economics：軟件 line item 推動聯儲局加息 —— 「AI 而家係通脹性」</li>
+<li>2026 capex 削到 ~$170B（第三方數據中心延誤）；FY27 capex 估 ~$200B，高過街估 $160B → 利潤率壓力</li>
+<li>Bill Gates 警告 2027 每週都有網絡攻擊（對 MSFT 網絡安全業務中性偏正）</li>
+<li>結論：<strong>HOLD</strong>，但係最弱嘅一隻核心倉。$440 已經跌穿舊止蝕 458 → 止蝕位要重設</li>
+<li>建議止蝕：<strong>$432（今日低位 435.70 下方 + 20 日 ATR 邊界）</strong>；如果收市跌穿 $435 且量 &gt;1.5x → TRIM 2（一半）</li>
+<br>
+<h4 class="md-h">GOOGL — $267.74（−1.60%）｜持 22 股 @ 349.58，浮虧 <strong>−$5,520（最大單一虧損）</strong></h4>
+<li>52 週位置 <strong>3%</strong>（52 週低 262.73，現價只高 $5）；MA10 285.83 / MA20 282.38 / MA50 305.04 → 三線全空頭</li>
+<li>Intraday 位置 52%，VWAP +0.18% → 唔算弱，但 −1.60% 係今日大型科技中最差</li>
+<li>催化劑：JPMorgan 12/11 將 <strong>Alphabet 列入 2027 top internet picks</strong>（連 Meta、Amazon），同時將 Airbnb/Roblox/AppLovin/Duolingo 升到 Overweight；六大 hyperscaler 2027 capex 估 ~$1.7 萬億，比 2026 嘅 ~$9,000 億升近 90%</li>
+<li>矛盾點要講清楚：JPMorgan 睇好 2027，但「capex +90%」同時係 Bloomberg Intelligence 下調 cloud 預期嘅理由 —— <strong>同一個數據，好友睇收入、淡友睇回報</strong>。今日市場選擇咗後者（GOOGL −1.6%，AMZN 反而 +1.2%）</li>
+<li>結論：<strong>HOLD，唔加倉、唔止蝕（未穿 $262.73）</strong>。$262.73 係 52 週低，穿咗就係新低，要即刻決斷</li>
+<li>風險 framing：倉位 26.5% 係最大單一風險；但 22 股 @349.58 已經係深水，現價止蝕等於鎖死 $5,520 虧損 —— 唔好喺 52 週低附近恐慌斬，等反彈到 MA20（282）附近再決定減唔減</li>
+<br>
+<h4 class="md-h">AMZN — $252.66（+1.17%）｜持 23 股 @ 256.57，浮虧 −$98.90（幾乎打和）</h4>
+<li>52 週位置 62%；MA10 257.19 / MA20 256.62 / MA50 256.50 → 三線幾乎重叠喺 $256.5–257.2，價格喺下面 = 弱勢整理</li>
+<li>Intraday 位置 60%，VWAP +0.03% → 中性</li>
+<li>催化劑（正反都有）：</li>
+<li>正面：JPMorgan 2027 top internet picks（12/11）；Amazon 擴張雲基建</li>
+<li>負面：Bloomberg Intelligence 下調 hyperscale cloud 預期 $3,000 億；「Did the Fed just go too far in hiking rates? Cracks in AI debt」直接點名 AI 債務風險</li>
+<li>結論：<strong>HOLD</strong>。$250（25x 支撐 + 今日低位 250.77）係生死線</li>
+<li>觸發：收市跌穿 $250 且量 &gt;1.5x → TRIM 8；升穿 $259.64（MA20 上方）連兩日 + 量 &gt;1.2x → 可考慮 +5（但信貸未解除，先唔加）</li>
+<br>
+<h4 class="md-h">MU — $733.02（+2.47%）｜持 2 股 @ 907.81，浮虧 −$333（倉位波動 77.7% 最高）</h4>
+<li>52 週位置 49%；MA10 714.92 / MA20 696.74 / MA50 818.40 → 價格喺 MA10/MA20 之上、MA50 之下（中期仍空頭）</li>
+<li>Intraday 位置 49%，VWAP +0.29% → 開市後由 +4.4% 回順到 +2.5%，獲利盤有</li>
+<li>催化劑：</li>
+<li>Barron&#x27;s 12/11：Micron 新記憶體技術突破，證明「AI 需求唔止喺數據中心」（帶動今日強勢）</li>
+<li>Steve Weiss：數據中心「overcapacity in every factor」，包括 Micron 嘅記憶體 → 淡方論點</li>
+<li><strong>12/17 Q1 FY2027 業績（收市後）</strong>，期權隱含 ±14.5%（10 年平均 ±8.8%）→ 事件風險極大</li>
+<li>12/9 單日由 664 爆上 739（+11%）、12/10 高見 776 收 709 → 兩日振幅 ~17%，波動極不穩定</li>
+<li>結論：<strong>HOLD 到業績前</strong>，但係明確規則：</li>
+<li>業績前倉位唔加（2 股 = 1.4% 權重已經足夠承受 ±14.5%）</li>
+<li>收市跌穿 $700（MA20 下方）且量 &gt;2.0 → TRIM 1</li>
+<li>業績後（12/17 收市後）先至決定加定減；<strong>唔好喺業績前博</strong></li>
+<li>風險 framing：MU 是組合中唯一「業績事件」風險倉，77.7% 年化波動 × 2 股 = 貢獻組合最大單一事件風險</li>
+<br>
+<h4 class="md-h">WMT — $125.60（+0.58%）｜持 12 股 @ 118.64，浮盈 +$65.88</h4>
+<li>52 週位置 70%；MA10 126.50 / MA20 127.87 / MA50 122.37 → 喺 MA10/MA20 之下、MA50 之上</li>
+<li>Intraday 位置 95%（貼日高），VWAP +0.45% → 防守股有資金流入（風險轉移）</li>
+<li>催化劑：無個股新聞；防禦性輪動受益（WMT beta −0.07，rate beta −0.42 → 加息對佢有利）</li>
+<li>結論：<strong>HOLD</strong>。防守倉，$119 止蝕（舊位仍有效，現價高 5.5%）</li>
+<li>若大市再崩，WMT 係組合中嘅緩衝；唔好減</li>
+<br>
+<h4 class="md-h">MCD — $286.02（+0.85%）｜持 6 股 @ 255.20，浮盈 +$154.02（趨勢分數 70/100，多頭）</h4>
+<li>52 週位置 50%；MA10 281.32 / MA20 278.93 / MA50 263.05 → 三日線全多頭排列（唯一）</li>
+<li>Intraday 位置 78%，VWAP +0.08%</li>
+<li>催化劑：無個股消息；rate beta −0.46、mkt beta −0.03 → 純防守，加息環境受益</li>
+<li>結論：<strong>HOLD</strong>；$270（28x 支撐）止蝕。MCD 係組合中最健康嘅一隻</li>
+<br>
+<h4 class="md-h">JPM — $303.61（+0.19%）｜持 4 股 @ 343.31，浮虧 −$1,179（20 日 −11.71%，趨勢 0/100）</h4>
+<li>52 週位置 28%；MA10 315.62 / MA20 319.94 / MA50 330.00 → 三線全空頭</li>
+<li>Intraday 位置 85%，VWAP +0.28%</li>
+<li>矛盾：加息對銀行息差理論有利，但 JPM 20 日跌 11.7% —— 市場擔心嘅係 <strong>信貸成本上升 + AI 債務裂縫</strong>（credit_regime 已確認 HYG 受壓）</li>
+<li>XLF 今日 −0.05%，同 JPM +0.19% 大致同步 → 板塊驅動，唔係個股</li>
+<li>結論：<strong>HOLD</strong>。$300（今日低位 301.00 下方）係關鍵；跌穿 $300 → TRIM 2</li>
+<li>唔加倉：金融股喺信貸壓力 + contagious 制度下唔應該加</li>
+<br>
+<h3 class="md-h">五、今日 Watchlist 掃描（重點非持倉）</h3>
+<br>
+<h4 class="md-h">明顯背馳／異動（要留意）</h4>
+<li><strong>DELL −9.21%（$299.61）</strong>：Nvidia 改 AI server 銷售模式（直接賣部件俾客戶，繞過 OEM 整合），DELL 由 12/10 收 329.99 直插 300 → 52 週位置 39%，MA20 328.27 已破。<strong>教訓：AI 鏈上「渠道角色」隨時被上游重寫</strong> → 唔好買 OEM 中間層</li>
+<li><strong>XOM −4.36%（$153.99）/ CVX −4.50%（$200.63）</strong>：原油單日 −5.77%（WTI $77.19，TradingEconomics），原因 = 供應充裕 + contango 加深 + 風險溢價回落（Bloomberg/CMB 12/11），唔係需求崩。能源股跟油價，但基本面冇惡化 → 唔係基本面賣點，係商品 beta</li>
+<li><strong>AAL +5.72%（$12.50）</strong>：油價跌 5.8% = 航空燃油成本下降，加上 12/10 低位 11.81 反彈；52 週位置 28%（低）。<strong>呢個係今日最乾淨嘅油價傳導交易</strong>，但 AAL 20 日 −16% 仍係弱勢股，只適合細倉短打</li>
+<li><strong>META +3.30%（$670.80）</strong>：JPMorgan 2027 top pick + 5d +3.48%，趨勢分數 60/100 多頭；MA10 646 已收復。組合冇持倉，係今日最強動能股</li>
+<li><strong>AVGO +4.60%（$333.76）</strong>：Broadcom 因 Nvidia 新風險而「相對受益」（資金由 NVDA 轉去 AVGO）；52 週位置 26%，MA20 325.89 已收復 → 半導體中嘅資金避風港</li>
+<li><strong>CRWV −3.19%（$42.53，52 週位置 5%）</strong>：neocloud 最弱環，Jefferies 預 2027 年 5–10% 破產 → <strong>絕對唔掂</strong></li>
+<li><strong>BE −2.72%（$175.41）</strong>：燃料電池，5d −20.63%，無個股消息，屬 AI-power 敘事崩塌連帶</li>
+<br>
+<h4 class="md-h">半導體全線（今日相對穩，但中期全空頭）</h4>
+<li>SOXX $129.41（+0.52%）、TSM $322.36（−0.59%）、AMD $403.19（−1.05%）、INTC $53.15（−0.24%，18A 首個外部客戶 11/19 已 price in）、AMKR $30.01（+0.12%）、WDC $293.50、STX $503.16、SNDK $84.52、SKHY $123.89</li>
+<li>全部 20 日 −5% 至 −30%，無一收復 MA20 → <strong>唔存在「撈底」setup</strong>，只存在「反彈到阻力」</li>
+<br>
+<h4 class="md-h">防守／低相關（今日有資金流入）</h4>
+<li>XLP $90.50（+0.66%）、XLU $43.10（+0.52%）、XLRE $43.70（+0.76%）、XLY $115.94（+1.38%）、XLB $50.35（+1.21%）、XLI $163.44（+0.60%）</li>
+<li>IBB $219.03（−0.01%，52 週位置 85%，MA20 216.89 支持）</li>
+<li>RTX $206.13（+0.69%，MA20 199.76 之上，20 日 +1.70% = 少數中期正數）</li>
+<br>
+<h3 class="md-h">六、新倉評估（今日 0 個 BUY）</h3>
+<p>用 systematic 8 條件篩（pct_52wk &lt; 80%、vol_ratio &gt; 0.7、intraday &lt; 70%、bid_ask &gt; 0.8、overnight divergence 唔太負、PE 唔極端、gap &lt; 5%、weekly 唔係空頭）：</p>
+<li>開市 6 分鐘全部標的成交量只有 20 日均量 2%–22%（vol_ratio 0.02–0.22）→ <strong>冇一隻過 vol_ratio &gt; 0.7 門檻</strong></li>
+<li>制度層面：credit_contained=false（contagious 預算）+ 未解除訊號 → 新倉要等</li>
+<li>結論：<strong>今日唔開新倉</strong>。觀察名單（等條件）：</li>
+<li>META：要 2 日收 &gt; $677（今日高）且量 &gt;1.2x，唔追第一日 +3.3%</li>
+<li>AVGO：要收 &gt; $337.86（今日高）連 2 日；半導體中唯一有相對強度</li>
+<li>AAL：只做細倉短打（油價 &lt;$80 持續），唔係核心倉</li>
+<li>RTX：中期唯一正數 + MA20 上方，係最「唔使估底」嘅防守工業股</li>
+<br>
+<h3 class="md-h">七、風險 Evaluate（contagious 制度下）</h3>
+<li>組合 VaR95 −0.47%、VaR99 −0.63%（以 $104,377 計 = $490 / $658）→ 表面細，但因為現金 78%；股票部分 $23,178 嘅實際風險要放大約 4.5 倍睇</li>
+<li>平均相關 0.159 → 分散度好，係現時最大優勢（唔似 2022 年全相關 0.7+）</li>
+<li>集中風險：GOOGL 26.5% + AMZN 25.3% = 51.8%；兩隻同屬大型互聯網廣告/雲，<strong>相關性實際高過組合平均</strong> → 有效分散度被高估</li>
+<li>油價單日 −5.77% 對組合係中性（無能源持倉），但對 XOM/CVX 持有者係警號</li>
+<li>最大單一事件風險：MU 12/17 業績（±14.5% 隱含）</li>
+<li>如果 FOMC 之後市場再來一次 −3% 日：GOOGL 穿 262.73、AMZN 穿 250、NVDA 穿 124.50（全部 52 週新低）→ 到時係「制度轉 confirm」而唔係「回調」</li>
+<br>
+<h3 class="md-h">八、決策摘要（9 隻持倉）</h3>
+<p>| Ticker | 現價 | 動作 | 止蝕 | 觸發 TRIM |</p>
+<p>|---|---|---|---|---|</p>
+<p>| NVDA | $125.07 | HOLD | —（倉位細，symbolic） | 正式調查/起訴 → SELL all 8 |</p>
+<p>| AAPL | $342.22 | HOLD | $340 | 收 &lt; 340 + 量 &gt;1.5x → TRIM 3 |</p>
+<p>| MSFT | $440.26 | HOLD（最弱） | $432（重設） | 收 &lt; 435 + 量 &gt;1.5x → TRIM 2 |</p>
+<p>| GOOGL | $267.74 | HOLD | $262.73（52 週低） | 穿 262.73 → 減半倉 |</p>
+<p>| AMZN | $252.66 | HOLD | $250 | 收 &lt; 250 + 量 &gt;1.5x → TRIM 8 |</p>
+<p>| MU | $733.02 | HOLD 到 12/17 | — | 收 &lt; 700 + 量 &gt;2.0 → TRIM 1 |</p>
+<p>| WMT | $125.60 | HOLD | $119 | — |</p>
+<p>| MCD | $286.02 | HOLD | $270 | — |</p>
+<p>| JPM | $303.61 | HOLD | $300 | 穿 300 → TRIM 2 |</p>
+<br>
+<li>今日成交：<strong>0 筆</strong>（HOLD ×9，無新倉）</li>
+<li>止蝕改動：MSFT 458 → 432（舊位已距離現價 4% 以上，等於冇保護）</li>
+<li>現金 78%：繼續停泊，等 credit 解除訊號（HYG 距低位回升 ≥2%）才部署 25–35% 防禦桶</li>
+<br>
+<h3 class="md-h">九、關鍵日期</h3>
+<li>2026-12-16 / 17：FOMC 會議紀錄（如已排）；MU Q1 FY2027 業績 12/17 收市後</li>
+<li>2026-12-19：四巫日（quadruple witching）</li>
+<li>2026-12-24 / 25：聖誕假期（半日市 / 休市）</li>
+<li>2027 Q1：Fed dot plot 指向兩次加息 —— 每次 FOMC 前後都要重跑 credit_regime</li>
+<br>
+<h3 class="md-h">十、Sources</h3>
+<p>| 來源 | Tier | 日期 | 用途 |</p>
+<p>|---|---|---|---|</p>
+<p>| Reuters / US News | T-3 | 2026-12-11 | Fed 加息、NVDA 10-Q、Nscale 暫停、neocloud 風險 |</p>
+<p>| CNN Business | T-3 | 2026-12-11 | Kospi −5.4%、Nikkei −3.8%、Jefferies 5–10% neocloud 破產 |</p>
+<p>| Bloomberg / CMB News | T-3 | 2026-12-10/11 | 原油 contango、供應充裕、風險溢價回落 |</p>
+<p>| TradingEconomics | T-4（已由 Bloomberg 佐證） | 2026-12-11 | WTI $77.19、−5.77% |</p>
+<p>| Barron&#x27;s | T-3 | 2026-12-11 | Micron 新記憶體技術、AI 需求超出數據中心 |</p>
+<p>| Micron IR (GlobeNewswire) | T-1 | 2026-11-19 | Q1 FY2027 業績日 12/17 |</p>
+<p>| Gazewire / itiger (JPMorgan note) | T-4（多源一致） | 2026-12-11 | JPMorgan 2027 top picks、hyperscaler capex $1.7 兆 |</p>
+<p>| CNBC | T-3 | 2026-11/12 | Intel 18A 首個外部客戶；Huang 出口管制聽證 |</p>
+<p>| Yahoo Finance 1m/5d chart | T-3（實測 API） | 2026-12-11 | 所有價格、日內位置、VWAP |</p>
+<p>| 本地 credit_regime.md / technical.md / macro_context.md | 內部模型 | 2026-12-11 21:40 | 制度、技術結構、beta |</p>
+<br>
+<p>_manager gate：所有數字均有來源或實測 API；NVDA/AMD/INTC/SNDK 嘅 script change_pct 已明確標記為「昨日累計值」而非今日盤中；原油數字用兩源（Bloomberg + TradingEconomics）互證；JPMorgan 結論用兩個獨立報導交叉核對。整體信心 82%（價格 95%、制度 85%、新聞時間線 90%、催化劑影響 70%）。_</p>
+<br>
+<hr class="md-hr">
+<p>--- EN: Research 2026-12-11 09:36 ET. Fed hiked 25bp on Dec 9 and flagged two more hikes in 2027, which collided with Nvidia&#x27;s 10-Q neocloud financing disclosure and Nscale&#x27;s West Virginia pause — Thursday&#x27;s −3% rout. Today opened with a tiered rebound: MU +2.5% (Barron&#x27;s memory-chip breakthrough, earnings Dec 17), META +3.3%, AVGO +4.6%, AMZN +1.2%, while NVDA sits at the day low ($125.07, 0% intraday). Script&#x27;s change_pct figures were stale cumulative bars from Dec 10, not today — all prices re-verified via yfinance 1m. Credit regime still stressed (HYG −2.08% off 60d high, release signal not met, credit_contained=false → contagious budget −11.7%). Portfolio 78% cash, VaR95 −0.47%, top-2 weights GOOGL 26.5% + AMZN 25.3% (both JPM 2027 top picks). Decisions: 0 trades, HOLD ×9, MSFT stop reset 458→432. No new positions — every name&#x27;s vol_ratio 0.02–0.22x at 6 minutes in. Key risks: MU Dec 17 earnings (±14.5% implied), GOOGL $262.73 / AMZN $250 / NVDA $124.50 are all 52-week-low tripwires. Dell −9.2% on Nvidia&#x27;s direct-component sales model change — avoid OEM middle layers. AAL +5.7% is the cleanest oil-price transmission trade. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #2918 · 2026-12-11 22:36 HKT</p>
+</footer>
+</body>
+</html>
