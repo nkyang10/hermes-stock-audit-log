@@ -1,0 +1,331 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股板塊新聞分析 · 24h</title>
+<style>
+:root{--paper:#f7f4ef;--ink:#1f2421;--muted:#6b6a63;--green:#3e7a52;--red:#b8462f;--amber:#9a7b3f;--neutral:#b9b6ad;--line:#ddd7cc;--card:#fffdf9}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:34px 20px 70px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:700}
+h1{font-family:"Noto Serif TC","Songti TC",Georgia,serif;font-size:34px;line-height:1.2;margin:8px 0 6px;font-weight:700}
+.sub{font-size:13.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:13px 16px}
+.stat .n{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat.g .n{color:var(--green)} .stat.r .n{color:var(--red)} .stat .l{font-size:11.5px;color:var(--muted)}
+.sent{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 18px;margin-bottom:20px}
+.sl{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:9px}
+.dbar{display:flex;width:100%;border-radius:3px;overflow:hidden;margin:0}
+.dg{background:var(--green)} .dr{background:var(--red)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.dot-g{background:var(--green)} .dot-r{background:var(--red)} .dot-n{background:var(--neutral)} .dot-m{background:linear-gradient(90deg,#3e7a52 50%,#b8462f 50%)}
+.nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+.nav a{font-size:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:3px 9px;border-radius:4px}
+.blk{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-left-style:solid;border-radius:9px;padding:17px 20px;margin-bottom:15px;scroll-margin-top:14px}
+.hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.ttl{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700}
+.pill{font-size:11.5px;font-weight:700;color:#fff;padding:2px 9px;border-radius:4px}
+.pg{background:var(--green)} .pr{background:var(--red)} .pn{background:#a9a69d} .pm{background:var(--amber)}
+.cnt{font-size:11.5px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.brrow{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.brrow .dbar{flex:1;max-width:320px}
+.brtxt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr{font-size:14.5px;margin:0 0 12px;color:#2c312d}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px}
+.chip{font-size:11px;color:#41503f;background:#eef2ea;border:1px solid #dde4d7;border-radius:3px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.nl{margin:0 0 13px;padding:0;list-style:none}
+.nl li{position:relative;padding-left:17px;margin-bottom:7px;font-size:14px}
+.nl li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:#b9b3a6}
+.nl li.pos::before{background:var(--green)} .nl li.neg::before{background:var(--red)}
+.nl .tm{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}
+.ent{font-weight:700;color:#0f1a13}
+.jd{background:#f6f3ec;border:1px solid #e4ddcf;border-radius:7px;padding:12px 14px}
+.jdhead{font-family:"Noto Serif TC",serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.jg-line{border-left:3px solid;padding-left:11px;margin-bottom:9px}
+.jg-line:last-child{margin-bottom:0}
+.jg-label{font-size:11px;font-weight:700;letter-spacing:.04em;margin-bottom:3px}
+.jl2{margin:0;padding-left:15px;font-size:13.5px;color:#3b403c}
+.jl2 li{margin-bottom:3px}
+.warn{background:#fbf1e6;border:1px solid #e8d3b8;border-left-width:4px;border-left-style:solid;border-left-color:var(--amber);border-radius:6px;padding:11px 14px;font-size:13px;color:#6a5738;margin-bottom:16px}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
+@media(max-width:600px){h1{font-size:26px}.stats{grid-template-columns:1fr}.cnt{margin-left:0}.brtxt{font-size:10.5px}.wrap{padding:24px 14px 60px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">美股 · 全市場 sector 新聞分析</div>
+<h1>美股板塊新聞摘要<br>綠色好消息 · 紅色壞消息</h1>
+<div class="sub">最近 24 小時 · 466 條相關新聞 → 11 個板塊 · 生成於 2026-12-11 18:49 HKT</div></header>
+<div class="stats">
+<div class="stat"><div class="n">466</div><div class="l">相關新聞條目</div></div>
+<div class="stat"><div class="n">11</div><div class="l">有新聞嘅板塊</div></div>
+<div class="stat g"><div class="n">115</div><div class="l">合併後重點條目</div></div></div>
+<div class="sent"><div class="sl">板塊方向</div>
+<div class="legend">
+<span><i class="dot dot-g"></i>利好 0 個</span>
+<span><i class="dot dot-r"></i>不利 3 個</span>
+<span><i class="dot dot-m"></i>分歧 7 個</span>
+<span><i class="dot dot-n"></i>中性 1 個</span></div></div>
+<div class="chips" style="margin-bottom:18px"><span class="chip">NVDA ×11</span><span class="chip">Meta ×5</span><span class="chip">Fed ×5</span><span class="chip">美光 ×3</span><span class="chip">Amazon ×3</span><span class="chip">中國 ×3</span><span class="chip">亞馬遜 ×3</span><span class="chip">Anthropic ×2</span><span class="chip">微軟 ×2</span><span class="chip">戴爾 ×2</span></div>
+<div class="nav"><a href="#s-0">半導體</a><a href="#s-1">人工智能</a><a href="#s-2">科技</a><a href="#s-3">宏觀</a><a href="#s-4">地緣政治</a><a href="#s-5">監管</a><a href="#s-6">消費</a><a href="#s-7">金融</a><a href="#s-8">工業</a><a href="#s-9">能源</a><a href="#s-10">其他</a></div>
+<section class="blk" id="s-0" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">半導體</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">188 篇 → 14 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:38.5%"></div><div class="dr" style="width:61.5%"></div></div><span class="brtxt">好消息 38% · 壞消息 62%</span></div>
+  <p class="tr">過去24小時半導體板塊遭遇系統性拋售，核心導火索為<b class="ent">NVDA</b>監管風險與AI資料中心融資疑慮同時發酵。<b class="ent">NVDA</b>揭露1,180億美元擔保（含1,050億美元OpenAI關聯企業租約背書）、延遲申報10-Q警告出口違規可能面臨「重大」罰款，黃仁勳三度赴眾院情報委員會作證並宣布改採「保留所有權、只出租AI系統」模式，股價幾乎回吐11月23日以來全部漲幅。亞洲晶片股同步重挫，台灣、韓國領跌，<b class="ent">AMD</b>、<b class="ent">SK Hynix</b>單日跌約7%，設備股因聯準會緊縮重挫6-7%。惟基本面上<b class="ent">台積電</b>11月營收年增63.5%、<b class="ent">NVDA</b>對供應商3,900億美元採購承諾、<b class="ent">博通</b>AI晶片年增270%並獲升評，顯示AI需求主線仍強，板塊呈多空拉鋸。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-11 00:52 HKT</span><b class="ent">NVDA</b> 10-Q揭露最高1,180億美元擔保，其中1,050億美元為OpenAI關聯企業資料中心租約背書。</li>
+<li class="neg"><span class="tm">12-11 03:19 HKT</span><b class="ent">NVDA</b> 於延遲申報10-Q警告，出口管制違規可能導致「重大」罰款，並揭露陪審團傳票與台系客戶出貨審查。</li>
+<li class=""><span class="tm">12-11 04:34 HKT</span><b class="ent">NVDA</b> 黃仁勳赴眾院情報委員會作證，擬保留最新AI系統所有權、改以出租給區域雲端業者以防中國走私（另有 4 篇同類報導）</li>
+<li class="neg"><span class="tm">12-11 05:23 HKT</span>黃仁勳為與疑似替中國從事間諜活動的Alice Huang婚外情一事向國會議員道歉，承認安全判斷失當。</li>
+<li class="pos"><span class="tm">12-11 00:25 HKT</span>分析師將<b class="ent">博通</b>升評並取代<b class="ent">NVDA</b>成為半導體首選，AI晶片銷售年增270%為主要動能。</li>
+<li class="neg"><span class="tm">12-11 05:41 HKT</span><b class="ent">SK Hynix</b> 美股跌7%，因AI融資疑慮及中國YMTC計畫新建四座記憶體廠。</li>
+<li class="neg"><span class="tm">12-11 05:40 HKT</span><b class="ent">AMD</b> 跌7%，因Nscale因融資問題暫停Anthropic 450億美元資料中心案。</li>
+<li class="neg"><span class="tm">12-11 04:21 HKT</span>聯準會升息加深晶片拋售，<b class="ent">應材</b>重挫7%、<b class="ent">科林</b>跌6%，<b class="ent">KLA</b> 同步走弱。</li>
+<li class="pos"><span class="tm">12-11 00:51 HKT</span><b class="ent">美光</b> 因CHIPS法案回購限制於12月9日到期，股價當日大漲11%，Melius估一年內可回購15%市值。</li>
+<li class="pos"><span class="tm">12-11 04:06 HKT</span><b class="ent">美光</b> 執行長稱中國記憶體廠因無法取得EUV而受限，公司DRAM與NAND市占持穩。</li>
+<li class="pos"><span class="tm">12-11 10:00 HKT</span><b class="ent">美光</b> 率先出貨車規級LPDDR6，搶攻自駕車與人形機器人的邊緣AI記憶體。</li>
+<li class="neg"><span class="tm">12-11 00:52 HKT</span><b class="ent">Sandisk</b> 因長江存儲擬建四座新廠報導重挫5%，SemiAnalysis指NAND價格將比DRAM更早見頂。</li>
+<li class="pos"><span class="tm">12-10 18:56 HKT</span><b class="ent">台積電</b> 11月營收年增63.5%，反映AI客戶需求持續強勁，並計畫新建約20座晶圓廠。</li>
+<li class="neg"><span class="tm">12-11 05:45 HKT</span><b class="ent">英特爾</b> 股價單日重挫7.42%至53.28美元，PC需求疲軟及<b class="ent">NVDA</b> AI攻勢引發新憂慮。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li><b class="ent">NVDA</b> 3,900億美元採購承諾與<b class="ent">台積電</b>營收年增63.5%、擴建20座廠，印證AI資本支出周期仍強勁。</li><li><b class="ent">博通</b> AI晶片年增270%並獲升評取代<b class="ent">NVDA</b>成首選，客製化AI晶片需求暢旺，為板塊提供第二成長引擎。</li><li><b class="ent">美光</b> 回購限制解除、車規LPDDR6率先出貨與EUV門檻護城河，記憶體族群具相對防禦性。</li><li>賣方分析師逆勢力挺：Cantor看<b class="ent">NVDA</b>有99%上行空間、Citi維持<b class="ent">AMD</b> 720美元目標價，顯示部分長線資金認為拋售過度。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li><b class="ent">NVDA</b> 1,050億美元OpenAI資料中心租約擔保曝光，市場擔憂AI建設融資鏈條風險擴散至晶片需求端。</li><li><b class="ent">NVDA</b> 出口管制重大罰款風險、國會調查與會計內控缺失，加上中國黑市與報復威脅，政策風險升高。</li><li>亞洲晶片股（台灣、韓國、<b class="ent">SK Hynix</b>）同步重挫，AI資本支出可持續性疑慮已成全球性賣壓。</li><li>聯準會緊縮與AI融資疑慮擴散至歐亞及馬股，<b class="ent">英特爾</b>、<b class="ent">SanDisk</b>基本面亦未見改善。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-1" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">人工智能</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">44 篇 → 18 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:35.3%"></div><div class="dr" style="width:64.7%"></div></div><span class="brtxt">好消息 35% · 壞消息 65%</span></div>
+  <p class="tr">過去24小時，人工智能板塊的核心矛盾由「需求」轉向「融資」：<b class="ent">NVDA</b>警告neocloud夥伴籌資與資料中心完工困難，<b class="ent">Nscale</b>因<b class="ent">NVDA</b>信用背書未到位而暫停西維吉尼亞州資料中心（牽動與<b class="ent">Anthropic</b>的446億美元協議），<b class="ent">CoreWeave</b>重挫，加上聯準會偏鷹、通膨黏性，Bloomberg Intelligence下調2030年AI與資料中心伺服器銷售預測21%，資金轉向公債避險，AI交易面臨重新定價壓力。不過應用端仍在推進：<b class="ent">Meta</b>模型以低價追平<b class="ent">OpenAI</b>、<b class="ent">Amazon</b>籌備可攜式Alexa AI裝置、<b class="ent">Instinct</b>擴展至Android、<b class="ent">Google</b> Gemini Notebook宣稱幻覺減少93%，顯示終端AI產品加速落地。整體而言，基礎設施融資緊縮與應用擴張並存，板塊短線波動加大。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-11 01:04 HKT</span>道瓊重挫逾1,200點，AI交易瓦解加上升息憂慮打擊市場情緒。</li>
+<li class="neg"><span class="tm">12-11 14:39 HKT</span>AI融資疑慮引發科技股拋售，全球公債因避險買盤而大漲。</li>
+<li class="neg"><span class="tm">12-11 16:42 HKT</span>那斯達克100期貨跌1.2%，AI建設融資疑慮使該指數前一日重挫逾3%。</li>
+<li class="neg"><span class="tm">12-11 08:12 HKT</span><b class="ent">Nscale</b>暫停與<b class="ent">Anthropic</b>相關的資料中心建設，AI融資風險升溫。</li>
+<li class="neg"><span class="tm">12-11 06:46 HKT</span>KPMG經濟學家Diane Swonk將2027年衰退機率升至30%，稱AI交易若瓦解<b class="ent">NVDA</b>將首當其衝。</li>
+<li class="neg"><span class="tm">12-11 05:42 HKT</span><b class="ent">NVDA</b>警告neocloud夥伴籌資與資料中心完工困難，<b class="ent">Vertiv</b>重挫8%、<b class="ent">Nebius</b>與<b class="ent">CoreWeave</b>同步走低。</li>
+<li class="neg"><span class="tm">12-11 03:06 HKT</span>Bloomberg Intelligence下調2030年AI與資料中心伺服器銷售預測21%，示警AI斷崖。</li>
+<li class=""><span class="tm">12-10 17:41 HKT</span>摩根大通私人銀行稱美國經濟成長仍有三分之一來自AI熱潮，但若<b class="ent">微軟</b>削減資本支出恐生變數。</li>
+<li class="pos"><span class="tm">12-11 11:30 HKT</span><b class="ent">戴爾</b>執行長Michael Dell稱2027年AI將從回答問題轉為完成工作，警告不採用者恐落後。</li>
+<li class="neg"><span class="tm">12-11 03:53 HKT</span>聯準會升息25個基點至4%-4.25%，AI與科技占標普500逾40%，黃仁勳影響力如「AI的聯準會主席」。</li>
+<li class="neg"><span class="tm">12-10 19:06 HKT</span>該案牽動與<b class="ent">Anthropic</b>的446億美元AI協議，交屋時程出現變數。</li>
+<li class="neg"><span class="tm">12-10 19:10 HKT</span>Apollo執行長警告，<b class="ent">NVDA</b>若退出AI基礎設施融資角色，衝擊恐大於晶片替代。</li>
+<li class="neg"><span class="tm">12-11 03:49 HKT</span>摩根資產管理指出，AI資本支出已出現股票與債券之間的信用壓力分歧。</li>
+<li class="pos"><span class="tm">12-11 02:35 HKT</span><b class="ent">Meta</b>的Muse Ember 1.1以81.2%追平<b class="ent">OpenAI</b> GPT-6.1 Sol，單次執行僅64美分。</li>
+<li class="pos"><span class="tm">12-10 13:16 HKT</span><b class="ent">微軟</b>Brad Smith稱日常用品安全規範多於最強AI模型，並促請國會2027上半年立法。</li>
+<li class="pos"><span class="tm">12-10 22:23 HKT</span><b class="ent">Amazon</b>正籌備新一波Alexa大擴張，計畫推出可攜式AI裝置，讓語音助理走入行動場景。</li>
+<li class="pos"><span class="tm">12-11 04:00 HKT</span>人氣AI助理<b class="ent">Instinct</b>從iMessage擴展至Android與獨立App，並新增支援DoorDash、Fandango等服務。</li>
+<li class="pos"><span class="tm">12-11 06:09 HKT</span><b class="ent">Palantir</b>執行長<b class="ent">Alex Karp</b>於AIPCon盛讚<b class="ent">NVDA</b>執行長<b class="ent">Jensen Huang</b>為AI產業巨擘。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li><b class="ent">戴爾</b>看好2027年AI由問答走向實際執行工作，長期採用需求仍在。</li><li>AI仍貢獻美國經濟成長約三分之一，顯示其宏觀支撐未完全消失。</li><li>模型效率與成本快速下降（<b class="ent">Meta</b>追平<b class="ent">OpenAI</b>），生成式AI伺服器需求長期成長趨勢未變。</li><li><b class="ent">微軟</b>主動推動AI安全立法，有助降低長期監管不確定性。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>AI基礎設施融資疑慮升溫，<b class="ent">NVDA</b>警告neocloud籌資與資料中心延宕，<b class="ent">Nscale</b>暫停專案。</li><li>聯準會偏鷹與通膨黏性壓抑評價，Bloomberg Intelligence下調AI伺服器銷售預測21%，資金轉向公債避險。</li><li><b class="ent">Nscale</b>停工與<b class="ent">CoreWeave</b>重挫顯示，AI資本支出愈來愈依賴<b class="ent">NVDA</b>信用背書與債務融資，利率偏鷹下槓桿風險升高。</li><li>融資疑慮已從個股擴散至AI股債市場的信用壓力，短線波動加大。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-2" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">科技</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">84 篇 → 16 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:43.8%"></div><div class="dr" style="width:56.2%"></div></div><span class="brtxt">好消息 44% · 壞消息 56%</span></div>
+  <p class="tr">過去24小時科技股在通膨升至3.7%與聯準會緊縮預期下全面承壓，標普500市值蒸發約1.5兆美元，<b class="ent">NVDA</b>、AI伺服器與儲存類股（<b class="ent">SMCI</b>、<b class="ent">DELL</b>、<b class="ent">WDC</b>、<b class="ent">SNDK</b>）跌幅明顯，<b class="ent">MSFT</b>因OpenAI營收停滯與Copilot疑慮遭華爾街質疑。資金並未全面撤離AI，而是轉向具現金流與變現路徑的個股：<b class="ent">META</b>獲看好Muse AI與AI眼鏡布局，<b class="ent">GOOGL</b>與三星推智慧眼鏡挑戰Ray-Bans，資安股走強。<b class="ent">AMZN</b>擴張Alexa行動裝置與衛星發射、<b class="ent">AAPL</b>獲摩根士丹利上調目標價，<b class="ent">GOOGL</b>量子合作與YouTube結帳拓展長期題材。惟監管與法律風險（<b class="ent">META</b>歐盟敗訴、英國調查、資料中心環評）及AI交易擁擠度風險升溫，多空拉鋸。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-11 13:52 HKT</span>AI熱潮可持續性疑慮與聯準會緊縮預期，引發亞洲科技股全面重挫。</li>
+<li class="neg"><span class="tm">12-11 01:52 HKT</span>通膨與<b class="ent">NVDA</b>動盪拖累，標普500近全數下跌，華爾街市值蒸發約1.5兆美元。</li>
+<li class="neg"><span class="tm">12-11 05:36 HKT</span>OpenAI營收停滯使<b class="ent">MSFT</b>風險升高，Altman警告投資人對AI過度興奮。</li>
+<li class="neg"><span class="tm">12-11 04:34 HKT</span>鷹派聯準會與AI融資憂慮打擊儲存股，<b class="ent">WDC</b>跌5%、<b class="ent">SNDK</b>跌7%。</li>
+<li class="neg"><span class="tm">12-11 04:40 HKT</span>升息賣壓衝擊AI伺服器股，<b class="ent">SMCI</b>跌4%、<b class="ent">DELL</b>跌6%。</li>
+<li class="pos"><span class="tm">12-10 22:00 HKT</span>Muse AI歐洲推進、AI眼鏡與299美元裝置計畫，華爾街看多<b class="ent">META</b>。</li>
+<li class="pos"><span class="tm">12-11 05:40 HKT</span><b class="ent">Google</b>與<b class="ent">Samsung</b>發表智慧眼鏡，為<b class="ent">Meta</b> Ray-Bans主導品類帶來可信競爭。</li>
+<li class="pos"><span class="tm">12-11 16:29 HKT</span>威脅環境空前嚴峻帶動資安股走強，但Burry質疑其上漲預測被高估。</li>
+<li class="neg"><span class="tm">12-10 19:18 HKT</span><b class="ent">MSFT</b>因Copilot、Azure與Microsoft 365疑慮升溫而股價下挫，華爾街示警生產力軟體業務。</li>
+<li class="pos"><span class="tm">12-10 19:00 HKT</span><b class="ent">AMZN</b>規劃自2027年起推出多款搭載代理式Alexa的移動裝置，打造住家以外的新硬體生態。</li>
+<li class="pos"><span class="tm">12-11 00:59 HKT</span><b class="ent">Alphabet</b>旗下YouTube推出有聲書專區，正式挑戰<b class="ent">Spotify</b>與<b class="ent">Amazon</b> Audible主導的數十億美元市場。</li>
+<li class="neg"><span class="tm">12-10 18:51 HKT</span>歐盟法院駁回<b class="ent">Meta</b>對兩項反壟斷調查資訊請求的挑戰，維持監管機構要求合法。</li>
+<li class="neg"><span class="tm">12-11 10:19 HKT</span>環團Sierra Club援引美國新法，要求路易斯安那監管機構重啟<b class="ent">Meta</b>資料中心燃氣電廠審查。</li>
+<li class="pos"><span class="tm">12-11 00:41 HKT</span><b class="ent">GOOGL</b> 等網路股獲德魯肯米勒旗下基金及另外46家大型基金第三季加倉，多數操作為買入（另有 2 篇同類報導）</li>
+<li class="pos"><span class="tm">12-10 22:40 HKT</span>TD Cowen將 <b class="ent">AMZN</b> 列為2027年大型網路股首選。</li>
+<li class="neg"><span class="tm">12-10 22:34 HKT</span><b class="ent">NVDA</b> 延遲申報揭露高層薪酬變動與持續中的監管調查，黃仁勳放棄1.89億美元股票。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li><b class="ent">META</b>獲看好Muse AI變現與AI眼鏡布局，成資金相對避風港</li><li><b class="ent">GOOGL</b>與三星推智慧眼鏡、量子商業化與YouTube直接結帳，拓展長期題材</li><li><b class="ent">AMZN</b>擴張Alexa行動硬體與衛星發射雙線布局，獲TD Cowen列為2027年首選</li><li>大型基金第三季加倉<b class="ent">GOOGL</b>等龍頭，並透過資料中心租約擔保擴張AI基建</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>通膨3.7%鞏固緊縮預期，高估值AI硬體與儲存股遭獲利了結</li><li>OpenAI營收停滯與AI融資疑慮，令<b class="ent">MSFT</b>及AI伺服器鏈承壓</li><li><b class="ent">META</b>在歐盟反壟斷訴訟敗訴、英國調查與資料中心環評受阻，監管風險累積</li><li><b class="ent">NVDA</b>延遲申報、監管調查與薪酬異動，加上被部分基金排除於2027年首選</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-3" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">宏觀</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">79 篇 → 15 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:35.7%"></div><div class="dr" style="width:64.3%"></div></div><span class="brtxt">好消息 36% · 壞消息 64%</span></div>
+  <p class="tr">過去24小時宏觀主線由通膨數據與聯準會政策主導。11月CPI年增3.7%、月減0.1%符合預期，能源價格回落為主要拖累，但核心CPI與服務、食品通膨仍黏著，市場解讀為Fed將維持緊縮立場。聯準會無視川普壓力年內第二度升息，並釋放後續仍有動作的訊號，惟白宮經濟顧問Hassett公開質疑升息時機，政策路徑分歧升高。美股三大期指出現劇烈拋售，道瓊暴跌近1,600點，賣壓蔓延至歐洲與英國股市；資金轉向避險，美債與日債走強，美元升至20個月新高。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-11 05:18 HKT</span><b class="ent">道瓊</b>暴跌近1,600點，升息預期與<b class="ent">AI</b>資料中心建設疑慮同時衝擊信心。</li>
+<li class="neg"><span class="tm">12-10 08:44 HKT</span><b class="ent">聯準會</b>如預期升息，明確表示通膨仍高、後續還有更多升息，無視川普呼籲。</li>
+<li class=""><span class="tm">12-11 13:30 HKT</span>11月<b class="ent">CPI</b>年增3.7%，物價壓力雖略降但仍廣泛存在。</li>
+<li class="pos"><span class="tm">12-11 00:28 HKT</span>11月CPI月減0.1%，為6月以來首度下滑，主因汽油價格下跌，但整體壓力未解。</li>
+<li class="neg"><span class="tm">12-11 00:30 HKT</span>食品與服務價格使通膨壓力維持高位，核心CPI仍顯黏著。</li>
+<li class="neg"><span class="tm">12-10 22:50 HKT</span>核心CPI偏熱為1月<b class="ent">Fed</b>再升息鋪路。</li>
+<li class="neg"><span class="tm">12-10 20:15 HKT</span><b class="ent">Fed</b>點陣圖顯示2027年還將再升息兩次，緊縮路徑延長（另有 3 篇同類報導）</li>
+<li class="neg"><span class="tm">12-10 23:36 HKT</span>CPI數據鞏固升息預期，美元兌主要貨幣大漲至20個月新高。</li>
+<li class="neg"><span class="tm">12-11 15:39 HKT</span>全球股市因<b class="ent">AI</b>融資疑慮與預期<b class="ent">Fed</b>續升息而擴大回檔，賣壓已從科技板塊外溢。</li>
+<li class="pos"><span class="tm">12-11 14:29 HKT</span>科技股虧損推動避險買盤，<b class="ent">美債</b>基準殖利率連續第三日走低、價格上漲。</li>
+<li class="pos"><span class="tm">12-11 12:03 HKT</span><b class="ent">日本公債</b>跟隨美債全面走揚，AI融資疑慮引發的科技股拋售推升避險需求。</li>
+<li class="neg"><span class="tm">12-11 07:35 HKT</span><b class="ent">黃金</b>在9月以來最大單日跌幅後持穩，頑固通膨鞏固<b class="ent">Fed</b>進一步升息押注。</li>
+<li class="pos"><span class="tm">12-11 01:13 HKT</span>白宮NEC主任<b class="ent">Hassett</b>稱供給衝擊近尾聲、現在不是升息時機，暗示再升息機率下降。</li>
+<li class="pos"><span class="tm">12-10 23:07 HKT</span><b class="ent">川普</b>釋出延長對中貿易休兵、擴大採購美國大豆訊號，同時表達對<b class="ent">Fed</b>不滿。</li>
+<li class="neg"><span class="tm">12-10 22:29 HKT</span><b class="ent">川普</b>稱Fed主席<b class="ent">Warsh</b>不願與理事會對抗，再度引發對央行獨立性討論。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>11月CPI降至3.7%，通膨方向略有改善，油價下滑提供部分緩解。</li><li>CPI月增轉負、能源降溫，為通膨見頂提供初步證據。</li><li>部分分析押注緊縮已見頂、下一步可能轉向降息。</li><li>避險資金持續流入美債與日債，殖利率回落有助緩解評價壓力。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>聯準會明確釋放續升息訊號，借貸成本上升壓抑估值與風險偏好。</li><li>AI資料中心融資與資本支出疑慮升溫，科技權值股承壓並拖累大盤。</li><li>賣壓已從美股擴散至歐洲與英國，全球風險趨避情緒明顯。</li><li>核心CPI與服務通膨黏著，支撐Fed續緊縮。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-4" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">地緣政治</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">31 篇 → 17 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:18.8%"></div><div class="dr" style="width:81.2%"></div></div><span class="brtxt">好消息 19% · 壞消息 81%</span></div>
+  <p class="tr">過去24小時地緣政治呈雙軌並行：美中一方面延長貿易休戰、安排邁阿密特習會，另一方面在軍事危機溝通與反衛星、太平洋導彈部署上持續升溫。俄烏戰事以導彈與無人機互擊平民設施升級，普京年終記者會誓言春季前完全控制頓涅茨克。中東方面胡塞武裝擊中利雅德、霍爾木茲封鎖令卡塔爾2027年赤字達54億美元，但海灣國家以「業務如常」重新校準預算顯現韌性。整體風險溢價上升，惟貿易休戰與眾院推進終止伊朗戰爭決議提供局部緩解。</p>
+<ul class="nl">
+<li class="pos"><span class="tm">12-10 23:44 HKT</span><b class="ent">特朗普</b>宣布延長對華貿易休戰至1月10日後，並將於邁阿密與習近平會晤。</li>
+<li class="neg"><span class="tm">12-11 06:00 HKT</span>消息指美中難在邁阿密就軍事危機溝通協議達成共識，軍方對話機制仍存缺口。</li>
+<li class="neg"><span class="tm">12-11 05:04 HKT</span>美國太空軍提名人指<b class="ent">中國</b>擴大並精進反衛星武器，威脅美軍在軌系統。</li>
+<li class="neg"><span class="tm">12-10 22:00 HKT</span><b class="ent">美國陸軍</b>將颱風導彈營集中至太平洋司令部，優先嚇阻中國而非支援歐洲。</li>
+<li class="neg"><span class="tm">12-11 12:49 HKT</span><b class="ent">中國</b>於珠海航展展示可抵禦美軍鑽地彈的加固戰機掩體，凸顯基地防護升級。</li>
+<li class="neg"><span class="tm">12-11 00:40 HKT</span><b class="ent">巴西</b>可能拒絕背書G20最終宣言，並在關稅議題上與中國、加拿大結盟。</li>
+<li class=""><span class="tm">12-11 15:00 HKT</span><b class="ent">中國</b>外長王毅促歐洲以談判解決貿易爭端，法國則警告對華逆差不可持續。</li>
+<li class="neg"><span class="tm">12-19 08:00 HKT</span><b class="ent">俄羅斯</b>普京年終記者會稱俄軍在頓涅茨克推進，並以春季前完全控制為目標。</li>
+<li class="neg"><span class="tm">12-19 08:00 HKT</span>普京誇稱俄羅斯戰場核武數量遠超北約，並宣稱在烏克蘭取得進展。</li>
+<li class="neg"><span class="tm">12-19 08:00 HKT</span><b class="ent">烏克蘭</b>對俄羅斯塔甘羅格發動攻擊造成14人死亡、9人失蹤。</li>
+<li class="neg"><span class="tm">12-19 08:00 HKT</span><b class="ent">俄羅斯</b>空襲切爾尼戈夫購物中心，至少1人死亡，平民設施再成目標。</li>
+<li class="neg"><span class="tm">12-19 08:00 HKT</span><b class="ent">魯比奧</b>稱澤倫斯基「不知感恩」，美烏就特朗普支持問題公開齟齬。</li>
+<li class="neg"><span class="tm">12-19 08:00 HKT</span><b class="ent">胡塞武裝</b>投射物擊中利雅德摩天大樓，至少13人受傷，事先揚言攻擊王國塔。</li>
+<li class="neg"><span class="tm">12-19 08:00 HKT</span><b class="ent">卡塔爾</b>因中東衝突與霍爾木茲海峽封鎖，預測2027年赤字達54億美元。</li>
+<li class="pos"><span class="tm">12-19 08:00 HKT</span>海灣國家面對美以伊戰爭與區域緊張，2027年預算不撤退而是重新校準。</li>
+<li class="neg"><span class="tm">12-19 08:00 HKT</span><b class="ent">CENTCOM</b>機密備忘錄顯示美方對伊朗戰爭規劃嚴重失誤，軍事優勢難保政治成果。</li>
+<li class="pos"><b class="ent">美國眾議院</b>再度表決終止對伊朗戰爭，四名共和黨人倒戈支持。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>特朗普延長貿易休戰並安排特習會，短期降低關稅升級尾部風險</li><li>眾院推進終止伊朗戰爭決議，或減輕中東地緣風險溢價</li><li>海灣國家以「業務如常」重新校準預算，顯示區域經濟對衝突具一定韌性</li><li>國防與能源安全需求上升，有利相關軍工與油氣板塊</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>中國反衛星武器與美軍太平洋導彈部署顯示大國軍事競爭升溫</li><li>美中軍事危機溝通協議難產，誤判風險上升</li><li>巴西可能在G20倒向中國，削弱美方主導的聯合聲明</li><li>俄烏戰事升級且普京誓言擴大攻勢，歐洲安全風險溢價持續</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-5" style="border-left-color:#b8462f">
+  <div class="hdr"><span class="ttl">監管</span>
+    <span class="pill pr">不利</span>
+    <span class="cnt">1 篇 → 1 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:0.0%"></div><div class="dr" style="width:100.0%"></div></div><span class="brtxt">好消息 0% · 壞消息 100%</span></div>
+  <p class="tr">過去24小時，監管領域的主要事件是歐洲最高法院維持監管機構在競爭調查中要求企業提供內部文件的權力，<b class="ent">Meta</b> 在這場與歐洲監管機構的較量中再遭挫折。此裁決強化了歐盟監管機構的調查工具，對大型科技公司構成持續的合規與法律風險。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-10 22:41 HKT</span>歐洲最高法院維持監管機構在競爭調查中要求企業提供內部文件的權力，<b class="ent">Meta</b> 抗爭再受挫。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>歐盟監管機構調查權獲司法背書，大型科技股面臨更高的合規與潛在罰款風險。</li><li><b class="ent">Meta</b> 等平台在歐洲的反壟斷與資料調查壓力上升，法律不確定性持續。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-6" style="border-left-color:#b8462f">
+  <div class="hdr"><span class="ttl">消費</span>
+    <span class="pill pr">不利</span>
+    <span class="cnt">7 篇 → 7 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:0.0%"></div><div class="dr" style="width:100.0%"></div></div><span class="brtxt">好消息 0% · 壞消息 100%</span></div>
+  <p class="tr">過去24小時消費板塊消息偏空。<b class="ent">好市多</b>雖以關稅退款調降牛排與咖啡價格，但紅利恐將耗盡；<b class="ent">亞馬遜</b>在紐約市面臨第三方配送勞工法案的監管壓力，恐推升配送成本；<b class="ent">麥當勞</b>則對加盟商提告並向顧客徵詢菜單與門市調整意見。此外，美銀警告投資人若躲進<b class="ent">沃爾瑪</b>、<b class="ent">蘋果</b>與<b class="ent">好市多</b>等防禦股，可能正踏入衰退陷阱。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-11 17:32 HKT</span>美銀警告，資金躲進<b class="ent">沃爾瑪</b>、<b class="ent">蘋果</b>、<b class="ent">好市多</b>等九檔防禦股恐是衰退陷阱，市場仍低估衰退風險。</li>
+<li class=""><span class="tm">12-11 07:32 HKT</span><b class="ent">好市多</b>稱已用4.89億美元關稅退款調降牛排與咖啡價格，但紅利恐近尾聲。</li>
+<li class="neg"><span class="tm">12-10 22:36 HKT</span><b class="ent">亞馬遜</b>配送業務面臨新立法挑戰，恐推升成本並迫使其調整承攬配送網絡。</li>
+<li class="neg"><span class="tm">12-11 02:38 HKT</span>紐約市修訂後的第三方配送勞工保護法案下週表決，<b class="ent">亞馬遜</b>恐居劣勢。</li>
+<li class="neg"><span class="tm">12-10 22:42 HKT</span>紐約市長Mamdani推動立法限制<b class="ent">亞馬遜</b>與第三方配送勞工關係，監管壓力升溫。</li>
+<li class="neg"><span class="tm">12-10 22:15 HKT</span><b class="ent">麥當勞</b>因加盟商欠租與服務費及營運疲弱，提告收回密蘇里州三家門市。</li>
+<li class=""><span class="tm">12-11 08:17 HKT</span><b class="ent">麥當勞</b>向顧客徵詢菜單與門市調整意見，此前類似做法曾促成Snack Wraps回歸。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li><b class="ent">好市多</b>以關稅退款降價，短期有助維持來客與價格形象。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li><b class="ent">亞馬遜</b>在紐約面臨配送勞工立法，成本與營運模式承壓。</li><li>美銀示警防禦型消費股恐成衰退陷阱，板塊資金面偏空。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-7" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">金融</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">20 篇 → 15 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:58.3%"></div><div class="dr" style="width:41.7%"></div></div><span class="brtxt">好消息 58% · 壞消息 42%</span></div>
+  <p class="tr">聯準會持續偏鷹並升息至4.00%至4.25%區間，即使通膨略降溫仍不足以動搖市場對進一步緊縮的押注，大型美國銀行股瀕臨熊市、殖利率曲線趨平引發衰退警訊。然而聯準會定案放寬銀行資本規則，銀行業視為放貸利多，批評者則憂系統性風險；亞洲金融股在升息訊號下反而守穩，顯示承受力優於預期。市場對政策路徑分歧明顯，摩根士丹利看好新一輪週期性多頭，貝萊德則認為債券具吸引力。鷹派政策同步打擊風險偏好，加密相關金融股重挫，比特幣跌破5萬美元。稅務優惠投資帳戶獲名人背書，成為金融通路與資產管理新話題。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-10 23:39 HKT</span>通膨僅略降溫仍不足以動搖升息押注，大型美國銀行股恐進入2025年4月以來首個熊市。</li>
+<li class="neg"><span class="tm">12-11 03:03 HKT</span>聯準會升息使殖利率曲線再度趨平，銀行股走弱可能預示曲線倒掛與衰退警訊。</li>
+<li class="pos"><span class="tm">12-11 01:44 HKT</span>聯準會定案放寬銀行資本規則，銀行稱將促進放貸，批評者則憂心系統性風險升高。</li>
+<li class="pos"><span class="tm">12-11 12:30 HKT</span>摩根士丹利<b class="ent">威爾遜</b>稱11月起新週期性多頭已展開，若市場提前預期聯準會轉向，標普500最快2027年6月達8,700點。</li>
+<li class="pos"><span class="tm">12-11 16:29 HKT</span>貝萊德<b class="ent">李薇</b>表示債券當前提供具吸引力收益，在成長可能受拖累的環境中可作為避險。</li>
+<li class="pos"><span class="tm">12-10 22:16 HKT</span>貝萊德<b class="ent">里德</b>認為本次聯準會升息不會在金融體系中造成壓力。</li>
+<li class=""><span class="tm">12-10 22:38 HKT</span>11月底融資市場壓力再現，華爾街對聯準會是否於本月重啟國庫券購買意見分歧。</li>
+<li class=""><span class="tm">12-11 03:25 HKT</span>RBC<b class="ent">斯基巴</b>與摩根資產管理<b class="ent">阿羅諾夫</b>解讀聯準會向市場與華府傳遞的訊息。</li>
+<li class="neg"><span class="tm">12-11 04:46 HKT</span>鷹派聯準會澆熄比特幣量子行情，<b class="ent">Strategy</b>重挫8%，<b class="ent">岡拉克</b>稱比特幣恐「歸零」。</li>
+<li class="neg"><span class="tm">12-11 04:46 HKT</span>比特幣跌破5萬美元後，<b class="ent">Riot</b>跌5%、<b class="ent">MARA</b>跌7%，<b class="ent">Coinbase</b>與<b class="ent">Strategy</b>同步走弱。</li>
+<li class="neg"><span class="tm">12-11 03:38 HKT</span>美國通膨數據壓抑加密貨幣，比特幣跌逾4%至約47,480美元，回吐近期大部分反彈。</li>
+<li class="pos"><span class="tm">12-10 22:15 HKT</span>若聯準會政策翻轉，兩檔高股息機器股值得布局。</li>
+<li class=""><span class="tm">12-11 01:52 HKT</span><b class="ent">Ghabour</b>建議賣出<b class="ent">Nvidia</b>、改抱6檔2027年標的，並在12月聯準會會議前持有30%現金。</li>
+<li class="pos"><span class="tm">12-11 02:11 HKT</span><b class="ent">聯準會</b>升息至4.00%至4.25%並預告繼續緊縮，亞洲銀行股仍守穩，零售投資人關注相關標的。</li>
+<li class="pos"><span class="tm">12-11 01:30 HKT</span><b class="ent">馬斯克</b>呼籲家長為子女登記Trump Accounts，呼應<b class="ent">戴爾</b>已投入62.5億美元的稅務優惠投資帳戶。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>放寬銀行資本規則可望釋放放貸動能，有利銀行業營運</li><li>摩根士丹利看好新週期性多頭，若聯準會轉向將帶動金融股評價回升</li><li>貝萊德認為債券收益具吸引力，資金面可望支撐金融資產</li><li>升息訊號下亞洲金融股抗跌，利差題材支撐銀行類股表現</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>升息預期與殖利率曲線趨平壓抑銀行股，大型銀行瀕臨熊市</li><li>融資市場壓力與資本規則鬆綁引發系統性風險疑慮</li><li>鷹派政策打擊風險偏好，加密相關金融股同步重挫</li><li>美國期貨與科技股走弱，風險偏好降溫可能壓抑金融股評價</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-8" style="border-left-color:#a9a69d">
+  <div class="hdr"><span class="ttl">工業</span>
+    <span class="pill pn">中性</span>
+    <span class="cnt">1 篇 → 1 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:100.0%"></div><div class="dr" style="width:0.0%"></div></div><span class="brtxt">好消息 100% · 壞消息 0%</span></div>
+  <p class="tr">過去24小時內，工業板塊的消息面主要集中於歐洲海事國防需求升溫。<b class="ent">Fincantieri</b> 執行長指出，隨著俄烏戰爭外溢至地中海，歐洲強化海上防禦的迫切性明顯上升，並再次呼籲加大投入。相關表態屬於國防工業需求面的中期利多訊號，但尚未涉及具體訂單、產能或財務指引，對板塊短線方向的指引有限。</p>
+<ul class="nl">
+<li class="pos"><span class="tm">12-11 16:30 HKT</span><b class="ent">Fincantieri</b> 執行長稱俄烏戰爭外溢至地中海，歐洲強化海上防禦更趨迫切，並再次呼籲加大投入。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>歐洲海事國防支出升溫，有利<b class="ent">Fincantieri</b> 等海軍造船與國防工業的中長期訂單能見度。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>目前僅屬政策呼籲與管理層表態，缺乏具體訂單與預算落地，短線對工業板塊的實質盈利拉動有限。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-9" style="border-left-color:#b8462f">
+  <div class="hdr"><span class="ttl">能源</span>
+    <span class="pill pr">不利</span>
+    <span class="cnt">5 篇 → 5 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:20.0%"></div><div class="dr" style="width:80.0%"></div></div><span class="brtxt">好消息 20% · 壞消息 80%</span></div>
+  <p class="tr">過去24小時能源板塊消息面偏空。油價因美國與以色列政局變化、市場對伊朗衝突降溫的期待而走低，且強勁供給前景壓過中東油輪遇襲的影響，油價料錄得週線下跌。同時，烏克蘭攻擊令俄羅斯煉油量降至後蘇聯時代低點，引發該國燃料短缺。利率敏感型核能與燃料電池股則因通膨升溫及聯準會升息而承壓。</p>
+<ul class="nl">
+<li class="neg"><span class="tm">12-11 12:27 HKT</span>美國與以色列政局變化令市場期待伊朗衝突降溫，油價隨之下滑。</li>
+<li class="neg"><span class="tm">12-11 07:04 HKT</span>強勁供給前景蓋過中東油輪遇襲疑慮，油價料錄得週線下跌。</li>
+<li class="pos"><span class="tm">12-11 17:00 HKT</span>國際能源署指烏克蘭攻擊令俄羅斯煉油量降至後蘇聯時代低點，並引發燃料短缺。</li>
+<li class="neg"><span class="tm">12-11 05:40 HKT</span>11月通膨達3.7%且聯準會升息，利率敏感的<b class="ent">Oklo</b>重挫7%，<b class="ent">NuScale Power</b>與<b class="ent">Fervo Energy</b>同步走弱。</li>
+<li class="neg"><span class="tm">12-11 01:53 HKT</span><b class="ent">Bloom Energy</b>因大盤走弱及投資人消化緊縮政策與通膨數據而下挫。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li>俄羅斯煉油受阻、燃料短缺，短期內可能支撐成品油裂解價差與油品價格。</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>伊朗衝突降溫預期加上供給強勁，油價短線偏弱。</li><li>通膨升溫與聯準會升息打壓利率敏感的核能與燃料電池類股。</li></ul></div>
+</div>
+</section>
+<section class="blk" id="s-10" style="border-left-color:#9a7b3f">
+  <div class="hdr"><span class="ttl">其他</span>
+    <span class="pill pm">分歧</span>
+    <span class="cnt">6 篇 → 6 條</span></div>
+  <div class="brrow"><div class="dbar" style="height:5px"><div class="dg" style="width:80.0%"></div><div class="dr" style="width:20.0%"></div></div><span class="brtxt">好消息 80% · 壞消息 20%</span></div>
+  <p class="tr">過去24小時「其他」類股消息以總體與政策面為主：美國11月通膨仍高達3.7%，壓抑消費類股評價；川普宣布延長對中貿易休戰，暫時移除關稅尾部風險；企業面則見<b class="ent">Costco</b>財報強勁並獲上調目標價、<b class="ent">Amazon</b>預告2027年推出行動AI裝置，為次產業帶來題材。</p>
+<ul class="nl">
+<li class="pos"><b class="ent">Costco</b>季報穩健、成功重拾成長動能，分析師上調目標價。</li>
+<li class="pos"><b class="ent">Costco</b>執行長稱10月底至11月初科技斷線引發恐慌性採購，帶動來客與銷售。</li>
+<li class="pos"><b class="ent">Amazon</b>預告2027年推出行動AI裝置，Panay暗示智慧眼鏡等多種形態。</li>
+<li class="neg">美國11月通膨維持3.7%高位，汽油價格回落但生活成本仍攀升。</li>
+<li class="pos">川普稱將延長對中貿易休戰，原定1月10日到期的協議暫獲緩解。</li>
+<li class="">白宮與<b class="ent">Lisa Cook</b>律師就證據分享僵持，聽證會前爭議升溫。</li>
+</ul>
+<div class="jd"><div class="jdhead">影響判斷</div>
+<div class="jg-line" style="border-left-color:var(--green)"><div class="jg-label" style="color:var(--green)">好消息</div><ul class="jl2"><li><b class="ent">Costco</b>財報與來客動能回溫，顯示倉儲會員制消費具韌性</li><li><b class="ent">Amazon</b>AI硬體藍圖為消費電子與穿戴題材提供中期想像空間</li><li>對中貿易休戰延長，短期降低關稅與供應鏈尾部風險</li></ul></div>
+<div class="jg-line" style="border-left-color:var(--red)"><div class="jg-label" style="color:var(--red)">壞消息</div><ul class="jl2"><li>通膨3.7%居高不下，實質購買力受壓，不利非必需消費</li><li>白宮與Fed理事人事爭議恐干擾政策預期與市場信心</li></ul></div>
+</div>
+</section>
+<footer>
+資料來源：Hermes news pipeline（Bloomberg / CNBC / MarketWatch / Seeking Alpha / Benzinga /
+SCMP / NYT / Fortune / Tom's Hardware 等 RSS）· 只計最近 24 小時、related=1、已去重嘅新聞。<br>
+公司名與好消息／壞消息判斷由 LLM 逐篇閱讀後產生，非死名單比對。數字為機器統計，投資判斷請自行覆核。
+<br>今日無相關新聞：醫療保健<br>
+生成於 2026-12-11 18:49 HKT · Hermes Agent</footer></div></body></html>
