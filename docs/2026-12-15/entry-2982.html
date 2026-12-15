@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#2982 — 研究報告 · 2026-12-15 23:57</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2738 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1804 項決策</span>
+      <span class="stat">141 項快照</span>
+      <span class="stat">793 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-15 23:57 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2026-12-15 23:57</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h2 class="md-h">研究報告 · 2026-12-15 23:57 HKT（美股正規時段 10:57 ET）</h2>
+<br>
+<h3 class="md-h">一句話（BLUF）</h3>
+<li>今日（12/17 MU 業績前）主軸係「記憶體/儲存補漲 + Nvidia 續跌 + 大市跌但 VIX 高、信貸平靜（contained）」；信貸制度係「信貸平靜 × VIX 恐慌」=均值回歸買入格，但個股趨勢分數大部分 0-15/100（全面空頭），所以只可以揀「有自己催化劑 + 貼近強支撐」嘅名字做小注，唔可以追高，亦唔好接跌勢刀。</li>
+<br>
+<h3 class="md-h">一、宏觀 / 制度背景（來源：macro_context.md、credit_regime.md、Reuters/BLS）</h3>
+<li>ES=F 7109.25 (+1.68%)、NQ=F 26542.75 (+2.14%)、VIX 23.31（21:40 快照，-5.3%）；23:57 現價 VIX 25.17。</li>
+<li>10Y yield 4.87%（+0.12%），息口偏高壓估值。</li>
+<li>信貸制度：HYG 距 60 日高位 -1.84%（門檻 -2%，🟢 平靜）；HY/IG 比率 0.7317（60 日高 0.7549）。</li>
+<li>四象限：VIX 23-25（高過 2 年 75 百分位 20.0）=恐慌，信貸平靜 → 實證回報 +2.72%、回撤 -3.56% → 屬「均值回歸買入格」。</li>
+<li>傳染測試：contained（HY 仍然平靜）→ 今日半導體/記憶體波動屬板塊內部事件，唔係系統性信貸事件；唔使全面防禦，但唔好當全面 risk-on，要逐隻計 risk budget。</li>
+<li>預測 60 日回撤 -3.90%（基準 -3.58%）→ 正常風險預算；⚠️ 該模型 out-of-sample 無交易價值，只做 risk budget，唔做方向預測。</li>
+<li>今日宏觀數據：11 月 PPI 按月走軟（能源價格下跌），但服務業成本上升（Reuters，12/15）→ 通脹未確認降溫，減息預期唔宜過度進取。</li>
+<li>大市實況（23:53 Futu）：SPY 694.86 (-0.37%)、QQQ 632.84 (+0.16%)、DIA 481.16 (-0.86%)、IWM 259.23 (-0.25%)；SPY intraday position 10.5%（近日內低位），VWAP 697.71 之上未企穩。</li>
+<li>板塊 ETF：XLK +0.05%、XLF -1.08%、XLV -1.01%、XLP -0.39%、XLU +0.20%、XLI -0.42%、XLB -0.79%、XLRE +0.56%、XLC +0.16%、XLY -0.46%。</li>
+<br>
+<h3 class="md-h">二、持倉檢視（portfolio.json：現金 $81,700 / 股票 $22,127 / 總值 $103,827，8 隻）</h3>
+<br>
+<h4 class="md-h">AAPL — $328.72 (-1.19%)｜4 sh @ $298.11（未實現 +$124）</h4>
+<li>52 週位置 72.8%；趨勢分數 10/100（空頭），MA10 346.34 / MA20 349.18 / MA50 345.95 = 三線全壓。</li>
+<li>今日盤中：VWAP 330.85 &gt; 現價、intraday 3.7%（近日內低）、bid/ask = 2.0，但 5 檔深度薄。</li>
+<li>催化：Apple 宣佈 2028 年前德州投資 &gt;$600 億（Houston 製造擴產）— 長線，唔係即時盈利。</li>
+<li>判斷：HOLD。23:40 已 TRIM 3 股 @329.12 鎖利（剩 4 股）。上方 335（POC）要收復先算止跌；穿 328.5（今日低）= 下望 310（支撐 13x）。</li>
+<h4 class="md-h">MSFT — $428.15 (-0.01%)｜4 sh @ $387.46（+$167）</h4>
+<li>52 週 38.2%；趨勢 0/100；MA10 457.22 / MA20 477.31 / MA50 509.25，20 日 -18.3%。</li>
+<li>今日 bid/ask 0.12（賣壓重）、intraday 4%（日低附近）、VWAP 431.61。</li>
+<li>催化：JPMorgan 將 MSFT 加入 focus list，話 Azure 增長擔憂「誇大」、屬買入機會（12/15）。</li>
+<li>判斷：HOLD。分析師睇法屬後見，唔可以對抗 0/100 趨勢；穿 420 減半；反彈要企返 MA20 477 才算轉勢。</li>
+<h4 class="md-h">GOOGL — $265.83 (-0.29%)｜22 sh @ $349.58（-$1,830，最大虧損）</h4>
+<li>52 週位置 2.6%（52 週低 262.07）；趨勢 15/100；MA20 280.98 / MA50 303.53。</li>
+<li>今日 bid/ask 0.36、VWAP 267.66、成交比率 0.72（無買盤動能）。</li>
+<li>催化：Google 全面改版 Gemini AI 代理對標 Meta Muse / OpenAI；記憶體長約談判（延伸至 2035）。</li>
+<li>判斷：HOLD（破 262 減半）。虧損倉唔可以「睇長線」忽視圖表，破位即減半，未破就等。</li>
+<h4 class="md-h">AMZN — $254.30 (+0.40%)｜23 sh @ $256.57（-$41）</h4>
+<li>52 週 63.9%；MA10 256.60 / MA20 255.93 / MA50 256.53 = 255-257 三線壓住；POC 260。</li>
+<li>今日 gap +1.82%（pre-market +1.84%），開高後回落至 intraday 12.8%，VWAP 256.14 → 開高走低。</li>
+<li>催化：紐約市長 Mamdani 配送協議或令部分包裹回流 UPS（小負面）；高盛估 AWS 2028 年獲利 $1,260 億（$410 億來自 AI）。</li>
+<li>判斷：HOLD。250 鐵底（27x）；收返 260 以上才算轉強。</li>
+<h4 class="md-h">WMT — $121.65 (-0.78%)｜12 sh @ $118.64（+$43）</h4>
+<li>跌穿 MA50 122.72；趨勢 10/100；bid/ask 0.09（賣壓重）、intraday 5.3%、VWAP 122.42。</li>
+<li>52 週 60.4%；POC 112 / 支撐 112(15x)、108(12x)。</li>
+<li>判斷：HOLD。穿 120 減半；下方 112-114 係真支撐。</li>
+<h4 class="md-h">MU — $766.65 (+3.65%)｜2 sh @ $907.81（-$299）</h4>
+<li>52 週 50.5%；vol ratio 1.597、intraday 59%、VWAP 761.33、bid/ask 1.57；trend 45/100（中性），已企返 MA20 696.28 之上（少數收復 MA20 嘅名字）。</li>
+<li>催化：12/17（星期四）收市後 fiscal Q1 2027 業績（admiralmarkets / Zacks — 需確認「$61.5bn guidance test」）；HBM4E 單 stack 收入可能 +53%（Shay Boloor）；Omdia 警告 2028 起 DRAM 價格可能回落；Wedbush 指記憶體報價展望轉弱，目標價分歧 $760-$3,000；Rosenblatt $1,900；BofA 2027 首選（Broadcom + Micron）。</li>
+<li>判斷：業績前唔加（binary risk + 均價 907.81 高企）；業績後若 HBM 指引強 + 價企 795 以上才考慮補回。</li>
+<h4 class="md-h">MCD — $284.63 (-1.01%)｜6 sh @ $255.20（+$179）</h4>
+<li>趨勢 70/100（多頭）、MA20 279.61 / MA50 264.12；今日 intraday 5.9%、bid/ask 0.5。</li>
+<li>52 週 54.2%；息率 2.61%。</li>
+<li>判斷：HOLD。止蝕 276；阻力 285-288 賣壓重，衝過 288 可再加。</li>
+<h4 class="md-h">META — $670.00 (+1.65%)｜4 sh @ $661.60（+$33）</h4>
+<li>趨勢 60/100（唯一多頭 + 52 週 58%）；MA10 650.57 / MA20 629.21；bid/ask 1.65、VWAP 667.30、intraday 38.9%。</li>
+<li>催化：Dan Ives 指 ~20% 消費者會經 Apple 裝置接觸 AI，Anthropic 與 Meta 都想搶該位；Muse 高留存。</li>
+<li>判斷：HOLD。守 654 / 628；上面 678-680 係今日高壓力。</li>
+<h4 class="md-h">NVDA — 已於 23:40 SELL 8 @ $120.68</h4>
+<li>現價 $121.33 (-1.85%)，52 週位置 1.3%（52 週低 119.76），vol ratio 1.85、bid/ask 0.05（賣盤全壓）、trend 0/100（MA10 136.80 / MA20 143.74 / MA50 182.63）。</li>
+<li>最新消息：停售多款符合出口許可嘅中國 AI 晶片（RTX Pro 5500 計劃取消）；四位跨黨派參議員要求停止對中國+東南亞 AI 晶片與伺服器銷售許可；Lutnick 本週宣誓作證；FT 指 Nvidia 延長大客戶帳期（Amazon 364 天）；Morgan Stanley 目標 $260 認為跌過頭；低過 $130 = &lt;10x 明年盈利。</li>
+<li>檢討：昨日 23:40 清倉 @120.68，今日反彈 123.6 又回落 121.3 — 賣出價位大致係今日中值，冇蝕底；政策+融資風險未清，唔會即刻追返（唔接刀）。</li>
+<li>觀察位：119.76（52 週低）失守 → 下望 100-105；站穩 136（MA10）才討論重新入場。</li>
+<br>
+<h3 class="md-h">三、明顯異動（&gt;2% 或大成交）</h3>
+<br>
+<h4 class="md-h">NET — $329.72 (+5.84%)</h4>
+<li>官方新聞（Cloudflare newsroom，12/15）：與美國領先 AI 公司簽 7 年、&gt; $86 億協議（$79 億 CPU 算力 + &gt;$7.5 億雲服務 pool-of-funds）→ 由 CDN/安全轉向 AI 算力基建。</li>
+<li>vol ratio 2.27、gap +6.06%、intraday 70.2%、VWAP 326.84；52 週 74.2%；PE 無（eps -0.29）。</li>
+<li>判斷：唔追（跳空 6% 高位 + 趨勢分數只 40/100，5 日 -14% 波動驚人）。回踩 305-310（POC/支撐 8x）且縮量才研究小注。</li>
+<h4 class="md-h">WDC — $328.63 (+4.21%)</h4>
+<li>催化：Western Digital 客戶要求簽約到 2027/2031 年（news digest：deals &quot;all the way up to calendar year 2031&quot;）→ 長約可見度。</li>
+<li>vol ratio 2.265、intraday 91.5%（日高）、52 週 25.1%、trend 60/100（多頭，5 日 +5.5%、20 日 +6.7%）、PE 12.7。</li>
+<li>判斷：少數「趨勢+催化+成交」齊嘅名字，但已日高唔追；回踩 316-320（今日低 316.5）小注，止蝕 300（MA20）。</li>
+<h4 class="md-h">CRWV — $41.64 (+5.28%)</h4>
+<li>turnover 6.18%、vol ratio 2.06、intraday 71.7%、52 週 4.2%（低 37.4）、trend 15/100、20 日 -25.6%。</li>
+<li>題材：AI 算力融資/投資級貸款；CDS 曾爆但 HY 平靜 = contained。</li>
+<li>判斷：高波動墊底股，觀察唔入。</li>
+<h4 class="md-h">BE — $182.77 (+3.46%)</h4>
+<li>intraday 75.7%、52 週 36.9%、trend 15/100（5 日 -9.5%）、PE 110.8。判斷：反彈中，趨勢未轉，觀察。</li>
+<h4 class="md-h">SNDK — $84.42 (-2.06%)</h4>
+<li>amplitude 7.7%、turnover 3.33%、vol ratio 1.74、bid/ask 3.3、52 週 21.1%、20 日 -22%。</li>
+<li>基本面：$939 億長約客戶承諾（覆蓋 FY27 一半 bit 出貨、FY28 三分二）；SemiAnalysis 指 NAND 先見頂；YMTC 快速搶市佔。</li>
+<li>判斷：單日振幅 7.7% 唔入場，觀察。</li>
+<h4 class="md-h">SKHY — $121.41 (-2.20%)</h4>
+<li>52 週 19.9%、20 日 -5.8%、bid/ask 0.09（賣壓重）、overnight -1.02%。</li>
+<li>催化：Samsung 傳 2027 年 3 月量產 48GB HBM4E 連續兩次領先 SK hynix；Nvidia Rubin Ultra 傳減產；SK hynix 發表整合 AI 記憶體平台獲 GSA 獎。</li>
+<li>判斷：觀察，未見支持。</li>
+<h4 class="md-h">其他 ≥1.5%：TSLA +1.87%（gap +3.69% 後回落至 intraday 7.5%，VWAP 373.97 之下，開高走低，唔追）；XOM -1.67%、CVX -1.35%（油價四個月低位）、JPM -1.13%、COST -1.25%、AAPL -1.19%、LLY -0.73%。</h4>
+<li>晶片股其餘靠穩：AMD +0.42%（bid/ask 17，20 日 -23.5%）、INTC +0.54%、SOXX +0.88%、TSM -0.96%、AMKR 0%、DELL +1.44% — 趨勢全部 0-15/100。</li>
+<br>
+<h3 class="md-h">四、板塊掃描（53 隻可交易）</h3>
+<br>
+<h4 class="md-h">半導體 / 記憶體（SOXX 130.30 +0.88%，52 週 25.6%，trend 15/100）</h4>
+<li>內部嚴重分歧：記憶體/HDD（MU +3.65%、WDC +4.21%、STX +1.69%）強；Nvidia -1.85%、TSM -0.96%、SNDK -2.06%、SKHY -2.20%、AMD 20 日 -23.5%、AMKR 52 週 0.9% 貼底、INTC 52 週 16% 弱。</li>
+<li>全部屬「單日強、20 日空頭」→ 唔可當新買點，要先收復 MA20；MU 係少數已站上 MA20（766 &gt; 696）。</li>
+<li>行業消息：Nvidia 停售中國 AI 晶片 + 國會施壓 + Lutnick 作證；台積電 11 月營收 +63.5% YoY 創高；Broadcom XPU 搶 GPU 份額（BofA 2027 首選 Broadcom + Micron）；記憶體長約延伸至 2031-2035。</li>
+<li>判斷：分化格局，只做有自身催化劑 + 盈利支撐嘅 MU（業績後），唔追 Nvidia 反彈。</li>
+<br>
+<h4 class="md-h">大型科技 / AI（XLK 153.26 +0.05%，trend 0/100，20 日 -10%）</h4>
+<li>META 係唯一強勢（trend 60/100）；MSFT 20 日 -18%、GOOGL 貼 52 週低、AMZN 弱、AAPL 空頭。</li>
+<li>AI 資本開支：hyperscaler 2027 capex 預計 $1.4 兆；AI 晶片抵押貸款 $2,320 億；SpaceX 租 Nvidia 晶片 $440 億；Anthropic 對 GCP 承諾 $1,210 億 → 長線需求強，但融資杠杆係新增風險軸。</li>
+<li>判斷：科技倉已超配（GOOGL 24.4% + AMZN 24.2% ≈ 股票倉一半），唔加。</li>
+<br>
+<h4 class="md-h">金融（XLF 53.08 -1.08%，trend 0/100）</h4>
+<li>JPM 290.76 (-1.13%, 52 週 17.5%)、GS 774.60 (-0.48%, 52 週 1.7%)、IBKR 77.31 (-0.85%, 52 週 40.7%, 5 日 +2.9%、trend 45/100 中性、貼近 MA20 76.60)。</li>
+<li>判斷：全線空頭唔接刀；IBKR 相對最好，列觀察名單。</li>
+<br>
+<h4 class="md-h">能源（XOM -1.67%、CVX -1.35%）</h4>
+<li>油價近 4 個月低；沙地減產 12%、俄羅斯減產；運費三個月低 → 供給過剩預期主導。判斷：非買點。</li>
+<br>
+<h4 class="md-h">醫療保健（XLV -1.01%、LLY -0.73%、UNH -0.52%、IBB -0.32%）</h4>
+<li>IBB 216.59（52 週 81.3%、20 日 +2.3%、trend 40/100）係少數 20 日正回報 ETF；LLY 52 週 80.6%；UNH 20 日 -16.6%。判斷：防禦觀察，未入。</li>
+<br>
+<h4 class="md-h">工業 / 國防 / 運輸（XLI -0.42%、RTX -0.12%、CAT +0.57%、DELL +1.44%、AAL -0.94%）</h4>
+<li>RTX 204.88（trend 70/100 多頭，MA20 200.09，52 週 63.5%，20 日 +3.3%）板塊內唯一多頭格局。</li>
+<li>CAT 535.25（52 週 4.8%、20 日 -11.3%）超弱；AAL 12.60（5 日 +8.5% 後夭折）。</li>
+<li>判斷：RTX 留「回踩 200-202 分批」watch list。</li>
+<br>
+<h4 class="md-h">防禦 / 消費（XLP -0.39%、XLY -0.46%、WMT -0.78%、COST -1.25%、MCD -1.01%）</h4>
+<li>COST 1023.57（52 週 68.3%、trend 10/100，bid/ask 4.17 一檔買盤強）；MCD 係持倉內唯一多頭（70/100）；WMT 弱。判斷：唔追。</li>
+<br>
+<h4 class="md-h">指數 ETF / 中小型（SPY -0.37%、VOO -0.36%、QQQ +0.16%、DIA -0.86%、IWM -0.25%、MDY -0.22%）</h4>
+<li>全部 52 週 34-44%、trend 0-15/100、20 日 -5% 至 -7.5%。判斷：弱反彈格局、VIX 25 偏高，唔係加倉點；信貸平靜×VIX 恐慌可小注 mean-reversion，但唔可當趨勢反轉。</li>
+<br>
+<h3 class="md-h">五、候選新 BUY 名單（setup，唔係即時指令）</h3>
+<li>RTX（204.88，trend 70/100，MA20 200.09）：回踩 200-202 分兩注，止蝕 195（POC）。</li>
+<li>MU（766.65）：只做業績後（12/17 收市後）。若 HBM4E 指引強 + 企 800 以上，小注。</li>
+<li>WDC（328.63，trend 60/100，vol ratio 2.27）：回踩 316-320 才小注，止蝕 300。</li>
+<li>IBKR（77.31）：trend 45/100，5 日 +2.9%，收復 MA20 76.6 之上可觀察，等 trend &gt;60。</li>
+<li>反面清單（唔掂）：NVDA、AMD、INTC、AMKR、TSM、SOXX、CAT、GS、UNH、XOM、CVX、JPM、GOOGL（破 262 減半）— 全部 trend 0-15/100 或貼 52 週低。</li>
+<br>
+<h3 class="md-h">六、Manager Gate / 信心</h3>
+<li>[HALLUCINATION RISK] 無 — 數字取自 Futu snapshot（23:53 HKT）與 supply 檔（21:40）。</li>
+<li>[CITATION NEEDED] 已補：Cloudflare 8.6B（cloudflare.com 新聞稿 12/15）、PPI 走軟（Reuters via US News 12/15）、MU 業績日 12/17（admiralmarkets/Zacks）、SNDK $939 億承諾（tickeron 12/8）、WDC 2031 長約（news digest WDC/DELL 條目）。</li>
+<li>[STALE DATA] 全部 24 小時內；technical 21:40 vs 23:53 差異，本文以 23:53 Futu 為主。</li>
+<li>[CONFLICT] 記憶體：Omdia 警告 2028 DRAM 價格回落 vs 賣方目標 $760-$3,000 極端分歧（已在 MU 段標明）。</li>
+<li>[NEWS TIMELINE] Cloudflare 8.6B 公告 12/15 已即時反應（+5.84%），再追 residual edge 有限。</li>
+<li>[METRIC CONFLATION] 無。</li>
+<li>整體信心：78%（價格/技術高；新聞方向高；記憶體長線低，因 2028 供給週期爭議）。</li>
+<li>風險預算：現金 $81.7K（78.6%）、股票倉 GOOGL+AMZN = 48.6% 集中；GOOGL 貼 52 週低、WMT/MSFT 弱，破位即減半。</li>
+<br>
+<p>--- EN: Memory/storage (MU +3.65%, WDC +4.21%) and Cloudflare (+5.84%, $8.6B 7-yr AI infra deal) led; Nvidia sank again (-1.85%, near 52-wk low) after suspending China AI chip shipments amid congressional pressure. Credit calm (HYG -1.84% from 60d high) while VIX elevated → mean-reversion regime historically, but 80%+ of universe scores bearish (trend 0-15/100): only patient entries at strong support (RTX 200-202, WDC 316-320, IBKR MA20 reclaim), no knife-catching. MU event risk Dec 17 close → no adds. Holdings all HOLD; GOOGL &lt;262 cut half, MSFT &lt;420 cut half, WMT &lt;120 cut half. Confidence 78%. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #2982 · 2026-12-15 23:57 HKT</p>
+</footer>
+</body>
+</html>
