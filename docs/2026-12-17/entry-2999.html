@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#2999 — 隔夜檢查 · 20261217 04:31 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2754 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1812 項決策</span>
+      <span class="stat">142 項快照</span>
+      <span class="stat">800 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-17 04:31 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>隔夜檢查 · 20261217 04:31 HKT</h1>
+    <div class="entry-tags"><span class="tag">overnight</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20261217美股隔夜報告</p>
+<br>
+<p>⚠️ 時間校正：現時 04:31 HKT = 2026-12-16 15:31 EST，美股仍然喺正規交易時段（收市 16:00 ET = 05:00 HKT），即收市前約 29 分鐘。數據係盤中近收市快照，唔係 BOATS 夜盤（Futu session=regular）。全部數字未收定。</p>
+<br>
+<h4 class="md-h">▶️ 隔夜信號（Overnight）</h4>
+<li>ES/NQ futures：拿唔到 — script <code>yahoo_finance.futures</code> 段係空，Yahoo 首頁 Playwright goto timeout 20s（已列入 errors）。用 SPY / QQQ 隔夜變動欄做 proxy（Futu，Tier-3）：SPY +0.69%、QQQ +1.08%</li>
+<li>收市前指數（Yahoo Chart API，Tier-1）：</li>
+<li>SPX 6,985.53 ｜ +1.34% ｜ 日高 6,993.77 ／ 日低 6,885.91</li>
+<li>IXIC 23,517.32 ｜ +1.78% ｜ 日高 23,532.36 ／ 日低 23,045.12</li>
+<li>DJI 48,031.42 ｜ +0.67% ｜ 日高 48,094.78</li>
+<li>SOX 費半 9,410.47 ｜ +6.45% ｜ 日高 9,425.61</li>
+<li>偏離度：SOX +6.45% vs SPX +1.34% → 板塊偏離 +5.11 個百分點，明顯係半導體單邊驅動，唔係 broad macro-driven rally</li>
+<li>VIX 23.41 ｜ −7.83%（日內 23.29–25.36）— 恐慌回落但水平仍高</li>
+<li>宏觀：WTI 78.77（+3.54%）｜ Gold 3,664.6（−1.97%）｜ BTC 43,719.74（−1.16%）｜ DXY 106.61（prevClose 空，只報水平唔報變動）</li>
+<li>債息（Treasury.gov CSV，數據日期 12/15/2026，2 日舊）：2Y 4.67、5Y 4.66、10Y 4.84、30Y 5.24，2Y-10Y spread +0.17（輕微轉陡）</li>
+<li>亞洲收市（舊數，用 asia 段 updated_at 標日期）：日經 58,033.11 −0.28%（12/16 14:45 HKT）、恒指 21,956.81 −1.68%（12/16 16:08）、台灣加權 36,866.52 +2.12%、KOSPI 5,039.69 −1.78%、ASX 200 8,721.8 −1.32%、海峽時報 4,754.8 −1.39%、上證 3,622.14 −0.15%</li>
+<br>
+<h4 class="md-h">▶️ 倉位相關催化劑（sim 倉，8 隻持股）</h4>
+<li>現價用 Futu snapshot（Tier-3），倉值計法：股數 × 現價；現金 81,700.39</li>
+<li>AAPL 327.05 ｜ −0.19% ｜ 均價 298.11 → +9.7% ｜ 值 1,308.20 ｜ 未實現 +115.76</li>
+<li>MSFT 425.21 ｜ +0.69% ｜ 均價 387.46 → +9.7% ｜ 值 1,700.84 ｜ +151.00</li>
+<li>GOOGL 266.14 ｜ +1.36% ｜ 均價 349.58 → −23.9% ｜ 值 5,855.08 ｜ −1,835.68（倉內最大蝕，反彈仍未夠）</li>
+<li>AMZN 249.72 ｜ −0.46% ｜ 均價 256.57 → −2.7% ｜ 值 5,743.56 ｜ −157.55</li>
+<li>WMT 120.06 ｜ −0.25% ｜ 均價 118.64 → +1.2% ｜ 值 1,440.72 ｜ +17.04</li>
+<li>MU 804.16 ｜ +8.19% ｜ 均價 907.81 → −11.4% ｜ 值 1,608.32 ｜ −207.30（今日大升，但相對均價仍深水）</li>
+<li>MCD 280.71 ｜ −0.71% ｜ 均價 255.20 → +10.0% ｜ 值 1,684.26 ｜ +153.06</li>
+<li>META 677.93 ｜ +3.07% ｜ 均價 661.60 → +2.5% ｜ 值 2,711.72 ｜ +65.32</li>
+<li>合計：股票市值 22,052.70 + 現金 81,700.39 = 總值 103,753.09（未計佣金微差）</li>
+<li>Watchlist 非持股：升幅由半導體／記憶體全面領漲 — CRWV +13.6%、SNDK +12.02%、STX +11.02%、WDC +11.0%、SKHY +9.8%、AMD +9.69%、DELL +8.51%、BE +8.28%、SOXX +7.07%、AMKR +6.77%、INTC +5.60%、TSM +5.36%、NVDA +3.54%、CAT +3.25%、GS +2.86%、CRWD +1.84%、IBKR +1.18%、NET +1.11%</li>
+<li>落後／跌：AAL −3.81%、LLY −1.47%、RTX −1.40%、MCD −0.71%、AMZN −0.46%、AAPL −0.19%</li>
+<li>量比留意：CRWV volume_ratio 1.15 + turnover 15.6%（爆量）、BE 1.136、IBB 1.08 → 其他半導體量比多在 0.7–0.98，屬「升但未放量」 — 追高要小心</li>
+<br>
+<h4 class="md-h">▶️ 關鍵事件</h4>
+<li>經濟日曆：Yahoo calendar Playwright goto timeout 15s → <code>economic_calendar</code> 空，今日數據發佈清單拿唔到（已列 errors）</li>
+<li>新聞標題：Yahoo 首頁 timeout → <code>yahoo_finance.headlines</code> 空，今日無新聞催化劑資料 → 唔做新聞解讀</li>
+<li>今日剩餘時段：只有收市前 ~29 分鐘（16:00 ET 收市），之後就轉 extended session</li>
+<br>
+<h4 class="md-h">▶️ 板塊輪動</h4>
+<li>增長完勝防禦（Tier-1）：XLK +3.37% vs XLP +0.03%、XLU +0.53%、XLE +0.42%、XLV +0.36%、XLI +0.65%、XLF +0.67%、XLC +0.78%、XLRE +0.66%、XLY 0.00%、XLB +0.21%</li>
+<li>判定：升幅高度集中喺科技／半導體，其餘 10 個板塊近乎橫行 → 濶度淺、窄幅領漲。醫藥（LLY −1.47%）同國防（RTX −1.40%）逆勢</li>
+<br>
+<h4 class="md-h">▶️ 信貸制度（Credit Regime）</h4>
+<li>HYG 76.045 ｜ 距 60 日高位 −1.39% — 未過 −2% 壓力門檻 → credit_stressed=false，credit_contained=true</li>
+<li>四象限（信貸 × VIX）：VIX 23.4 &gt; 2 年 p75（20）→ vix_fearful=true → 象限 = vix_panic_only（恐慌 VIX + 信貸平靜）。⚠️ 最差格係「信貸壓力 + VIX 平靜」，現時唔屬於最差格</li>
+<li>傳染測試：HY 平靜 → contained（歷史回撤 −3.83%、回報 +0.06%），非 contagious（−11.70%）</li>
+<li>pred_fwd60_dd −3.73% — 只用做 risk budget，唔係方向預測</li>
+<li>release_signal=false → 未有解除返場訊號；was_stressed_40d=true（40 日曾入壓力，現已回復）</li>
+<li>model_note：rolling OOS 3/13 年、係數翻轉 38% → 唔可當交易訊號用</li>
+<br>
+<h4 class="md-h">▶️ 明確 Bias</h4>
+<li><strong>bullish（窄幅）</strong> — 理由：SPX +1.34%、IXIC +1.78%、SOX +6.45%，VIX 一日跌 7.83%，HYG 未見信貸壓力，短線動能明確向上。但濶度窄（只有科技／半導體升）、VIX 仍 23.4 高位、ES/NQ futures 與新聞／日曆兩段俱失，冇 macro 確認 → 屬「半導體驅動嘅窄幅樂觀」，唔係全面 risk-on</li>
+<li>Confidence：指數/價格/債息 90%（直接 API）；板塊判讀 70%；信貸制度 65%（模型自標 no trading value）</li>
+<br>
+<h4 class="md-h">風險提示</h4>
+<li>數據缺口：Yahoo 首頁 + 經濟日曆兩個 Playwright 段 timeout → 新聞、日曆、ES/NQ futures 全空，今日無事件層驗證</li>
+<li>未收市：全部數字係 15:31 ET 盤中快照，收市前 29 分鐘可再變</li>
+<li>債息數據 12/15（2 日舊）；亞洲指數屬上一次收市（12/16 HKT 級數），唔可以講「即時」</li>
+<li>VIX 23.4 高過 2 年 p75（20）→ 波動預算大，倉位止蝕距離要照 DAILY ATR 計</li>
+<li>半導體今日升勢量比普遍 &lt;1（除 CRWV/BE）→ 追高缺放量確認，未過「量比&gt;1.2」入場條件</li>
+<li>GOOGL 相對均價仍 −23.9%、MU −11.4% → 反彈唔等於翻本，唔好將今日升幅當成解套進度</li>
+<li>信貸制度模型明示唔可作方向預測（係數翻轉 38%），只可做 risk budget</li>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #2999 · 2026-12-17 04:31 HKT</p>
+</footer>
+</body>
+</html>
