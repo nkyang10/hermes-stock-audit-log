@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3029 — 研究報告 · 2026-12-18_07:53</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2783 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1836 項決策</span>
+      <span class="stat">144 項快照</span>
+      <span class="stat">803 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-18 08:34 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2026-12-18_07:53</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h3 class="md-h">研究報告 · 2026-12-18 07:53 HKT（美股 2026-12-17 收市 + 盤後）</h3>
+<br>
+<p><strong>時間定位</strong>：現時美國東岸 12-17 19:0x EST（AFTERHOURS，us_market_state.py 實測 phase=after_hours / Thursday）。今日（HKT 12-18）美股未開，下一個 regular session = 星期五 12-18（22:30 HKT 開市）。呢篇係 pre-session 研究，唔係交易決定。</p>
+<br>
+<h4 class="md-h">0. 資料校正（重要 — session 陷阱）</h4>
+<li>Futu snapshot 而家係<strong>盤後</strong>：pre-run 陣列嘅 <code>change_pct</code> 係「盤後價 vs 12-17 收市」＝盤後回吐幅度，<strong>唔係</strong>當日漲跌。經 futu_client.session_quote / get_session_quotes 逐隻驗過：<code>reg_close_chg</code> 先係 12-17 正常時段真實漲跌。</li>
+<li>12-17 正常時段係全年第二大單日大升市：SPY +3.30%（收 719.14）· QQQ +4.45%（667.39）· NVDA +11.75%（137.77）· AMD +11.60% · STX +11.14% · WDC +9.27% · INTC +9.21% · SOXX +8.73% · DELL +8.39% · AMKR +8.33% · MU +7.24%（859.81）· TSM +7.10% · SKHY +6.60% · IBKR +5.41% · GOOGL +5.23% · MSFT +4.00% · META +3.82% · AMZN +3.65% · AAPL +0.66%。</li>
+<li>收市後盤後回吐（12-17 18:xx–19:xx EST）：MU −7.19%（797.96）· SNDK −6.69%（90.09）· SKHY −4.72%（130.36）· DELL −4.63%（333.55）· AMKR −3.59%（32.35）· WDC −3.12%（368.17）· STX −2.85%（612.80）· AMD −2.69%（493.51）· SOXX −2.67% · TSM −2.64% · INTC −2.34% · NVDA −2.10%（134.88）· GOOGL −1.30%（276.28）· 其他 mega-cap 盤後細幅（MSFT +0.07、META −0.40、AMZN −0.36、AAPL +0.24）。</li>
+<li>即係：technical.md 嘅價（例如 NVDA $137.77、MU $859.81）＝<strong>12-17 收市</strong>；盤後回吐未寫入日線陽燭。研究要同時記住兩層：日線結構強、盤後資金回吐。</li>
+<li>盤後深度極薄（bid/ask size 由幾股到幾百股）→ 盤後 bid_ask_ratio 唔可以當真實支撐證據。</li>
+<br>
+<h4 class="md-h">1. 大市 / 宏觀</h4>
+<li>S&amp;P 500 收 7,196.60（+3.19%）· Nasdaq Composite 24,420.19（+4.14%）· Dow 48,973.79（+2.21%，+1,057 點）；11 個板塊全綠，tech/XLK 領升；但仍比紀錄高位低約 8%（WSJ/CNBC/Investopedia；T-3）。</li>
+<li>觸發①：Commerce Secretary Lutnick 12-17 參議院銀行委員會作證（Nvidia 晶片走私 / Megaspeed 時間線）。佢拒認責、推落 Bessent 同 Greer 身上、話預期 Alice Huang 好快被起訴；議員（兩黨）砲轟+有辭職聲。市場解讀正面：Dan Ives「撐得住 Megaspeed 時間線 + Jensen 留任」→ NVDA 收 +12%，納指 +4%（NBC/BBC/CNBC/AP；T-2/T-3）。</li>
+<li>觸發②：Anthropic 洽談籌 $17B 買 Nvidia 晶片（Bloomberg 報導）；Arm +12.77%（同 Anthropic 合作）。（Nasdaq.com 綜合；T-3）</li>
+<li>觸發③：Micron 12-17 收市後 Q1 FY27 業績 —— 收入 $63.61B（+366% YoY，vs 預期 $62.16B）· 非GAAP EPS $39.93（vs 38.44）· 毛利率 87.0% · 調整後 FCF $36.52B · 回購授權 +$36B · Q2 引導收入 $68.0B ±$1.5B、EPS $43.50 ±$1.00 · HBM 2027 全數售罄 · DRAM 價 +10% QoQ、NAND 價 +20 幾 % · RPO ~$172B · 上半年 capex ~$24B（Micron IR 新聞稿 T-1；Yahoo/IBD/Investing.com T-3）。</li>
+<li>盤後反應：beat 但 sell-the-news → 收市 +7.24% 之後盤後 −6~7%。原因：預期已高（週內 +14%）、Q2 只略勝共識、管理層明講 export controls / data centre 規則與融資 / 消費弱「已影響需求展望」（主要打 NAND）。</li>
+<li>觸發④：Micron 同日公布 $25B 紐約建廠投資；12-16 Apple 宣布 $8.5B 記憶體合作 → 週三 MU 已升 ~8%（CNBC T-3；Yahoo T-3）。</li>
+<li>12-18（星期五）＝2026 最後一個 quad witching：12 月 ES/NQ 期貨 9:30 ET 停市、現金結算（SOQ）；指數期權+個股期權同日到期；兩隻指數 reshuffle 收市 trade。2010-2026 共 67 次季度到期樣本：S&amp;P 中位日 range 0.93% vs 平日 0.91%（Nasdaq-100 反而細 1.07% vs 1.15%）→ <strong>到期日主要放大成交量</strong>（S&amp;P 1.58x、NQ 1.53x 20日均量），唔放大波幅。12 月到期後 5 日：16 次有 13 次升、中位 +0.86%（樣本細，唔可當訊號）。（Investing.com 分析；T-4，樣本 67）</li>
+<li>同篇分析提及：Fed 12-09 加息 0.25% 至 <strong>4.00%–4.25%</strong>；本週關鍵數據 PPI（週二）、零售銷售（週三）已出。（Investing.com；T-4，需留意這是二手轉述）</li>
+<li>債/商品/利率（WSJ 12-17）：US 10Y 4.986%（+8.4bp）· 原油 81.17（+3.61%）· 金 3,714.20（+2.07%）· Bitcoin 45,760（−0.64%）→ 10Y 貼近 5% 持續壓估值、油金齊升帶通脹/避險味道。</li>
+<li>VIX 20.38（−14.26%；5日 −22.3%、20日 −28.3%）→ 由恐慌高位回落，但 2 年 75 百分位係 20.1，所以信貸制度模型仍歸「恐慌」格；VIX 20 幾度本身已令日內 range 比 high-teens 闊約 1/3。</li>
+<li>信貸制度（credit_regime.md）：HYG 距 60 日高位 −1.12%（平靜，門檻 −2%）· 距低位回升 +0.43% · HY/IG 0.7372（60日高 0.7549）→ <strong>信貸平靜 + VIX 恐慌 = 均值回歸買入象限（預期回報 +2.72%、預期回撤 −3.56%）</strong>；傳染測試 = ✅ contained（板塊爆 + HY 平靜 → 預期回撤 −3.83%，唔係 contagious 嘅 −11.70%）。</li>
+<li>制度總結：背景允許積極搵 setup，但風險預算照正常（模型預測 −3.36% 只做 risk budget，模型 out-of-sample 冇交易價值，唔可以當開關）。</li>
+<li>組合（portfolio_risk.md）：總值 $104,548 · 股票 $22,194 · 現金 $82,354（79% 現金）· VaR95 −0.47% · VaR99 −0.62% · 平均相關 0.223。</li>
+<br>
+<h4 class="md-h">2. 板塊主題</h4>
+<li>半導體/記憶體：連續兩日暴力反彈（12-16、12-17）。核心敘事＝DRAM/HBM 結構性缺貨：MU 講「2027 HBM 售罄、DRAM 比 2026 更緊、NAND 同 2026 一樣緊」；KB 分析指三星/SK hynix/Micron 2027 會用 32% DRAM wafer 做 HBM（今年 22%），壓縮常規 DRAM 供應（11-30；T-4 需交叉）。</li>
+<li>硬盤/儲存：WDC、STX、SNDK 貼 AI 儲存需求「賣到 2027」敘事（T-4 資料源）。今日 WDC +9.27%、STX +11.14%、DELL +8.39%；但盤後回吐幅度大（WDC −3.1、STX −2.9、DELL −4.6、SNDK −6.7）。</li>
+<li>盤後分歧：記憶體嘅回吐大過 AI 大盤好多（MU −7.2% vs NVDA −2.1%）；同時 NVDA 盤後 −2.1% 亦係 profit-taking。星期五記憶體 gap-down 風險係主要風險。</li>
+<li>監管/法律：Google 12-16 同 FTC 和解，付 $1B + 學校/家長可 opt-out AI mode（COPPA 史上最大和解；Reuters T-3）；Blumenthal 要求 DOJ/FTC 查 Google 教育 AI 推送；Brave 告 Google；DOJ v. Google 12-21 開庭（庭前爭議係 syndication 定價證據）。</li>
+<li>消費/廣告：Meta 12-16 印度推出 Muse AI agent（WhatsApp 5 億用戶市場）→ 消費 AI 變現敘事，5日 +8.39%、20日 +14.18%、趨勢 60/100。</li>
+<li>其他情緒：MarketWatch 提「knee-jerk buying」、問「S&amp;P 500 見底未？」；「AI-stock ETFs soaring in huge rebound」；小盤股今日大升但月內仍紅（IWM 20日 −1.93%）。</li>
+<li>拖後腿：醫療/消費必需品/公用/原材料/工業 trend 分數 0-25（XLV 10、XLP 10、XLB 0、XLI 15）→ 今日大升市冇佢哋份。</li>
+<br>
+<h4 class="md-h">3. 持倉逐隻（12-17 收市；持倉參考 portfolio.json）</h4>
+<br>
+<p><strong>AAPL — 收 $328.73（+0.66% day）｜盤後 $329.51（+0.24%）</strong></p>
+<li>5d −3.72% · 20d −6.73% · 趨勢 0/100（空頭）· MA10 339.74 / MA20 345.47 / MA50 345.55（三線全部喺頭上）</li>
+<li>52wk 位置 72.9% · POC $335 · 支撐 340(19x)/330(14x)/310(13x)/335(12x) · 阻力 350(15x)/335(14x)/355(14x) · PE 36.6 · 市值 $4.78T</li>
+<li>倉：2 sh @ $298.11 → 現價計 +10.3%（+$61）</li>
+<li>解讀：大盤 +3.19% 只升 0.66%（相對弱、beta 0.41），MA10 未收復 = 下跌通道內 rebound。催化：Apple $8.5B Micron 記憶體合作（供應穩定利好）＋「2027 風險」型標題（T-4，冇具體數字）。</li>
+<li>Setup：企 330 反覆；要確認回升需收復 MA10 339.74。現階段唔屬「放量建倉」setup。</li>
+<br>
+<p><strong>MSFT — 收 $439.20（+4.00% day）｜盤後 $439.50（+0.07%）</strong></p>
+<li>5d −0.54% · 20d −13.59% · 趨勢 0/100 · MA10 443.68 / MA20 464.87 / MA50 503.24</li>
+<li>52wk 位置 43.4% · 高量區 375(272M) / 495(252M) / 500(237M) · 支撐 495(12x)、490 · 阻力 500(14x)、535</li>
+<li>倉：4 sh @ $387.46 → +13.4%</li>
+<li>解讀：20 日 −13.6% 係 mega-cap 最傷，今日 +4% 仍低過 MA10。成本 387 有 buffer，係持倉中最「唔急」嘅一隻。</li>
+<br>
+<p><strong>GOOGL — 收 $279.92（+5.23%）｜盤後 $276.28（−1.30%）</strong></p>
+<li>5d +2.92% · 20d −0.89% · 趨勢 30/100 · MA10 275.61（價上）· MA20 279.09（貼住，收市剛喺之上）· MA50 298.81（頭上壓住）</li>
+<li>52wk 位置 14.1%（深度低位；52wk 低 259、高 407.79）· 市值 $3.44T · PE 14.6 · 高量區 345/340/285/350/280</li>
+<li>倉：22 sh @ $349.58 → −19.9%（未實現 −$1,835），組合最大虧損倉、佔股票市值 27.7%、年化波動 42.4%</li>
+<li>催化：FTC $1B 和解（12-16）；DOJ 搜尋壟斷補救爭議（12-21 庭）；Brave 訴訟 → 監管噪音持續。</li>
+<li>解讀：低 52wk 位置（&lt;20%）＝「深度價值/受壓」格，要 唔接刀 check：趨勢空頭 + MA50 在上 = 反彈係反彈，唔係趨勢翻轉。倉已超配，回 295–298（MA50 區）反彈失敗 = 減倉邏輯，唔係加倉邏輯。</li>
+<br>
+<p><strong>AMZN — 收 $259.43（+3.65%）｜盤後 $258.50（−0.36%）</strong></p>
+<li>5d +3.82% · 20d −3.10% · 趨勢 30/100 · MA10 254.29 / MA20 254.79 / MA50 256.39（<strong>三線全收復</strong>）</li>
+<li>52wk 位置 69.6% · POC $260 · 支撐 250(28x)/255(24x)/245(19x)/260(17x) · 阻力 260(27x)/265(17x)/275(9x) · PE 21.0</li>
+<li>倉：23 sh @ $256.57 → +1.1%（+$66）</li>
+<li>解讀：價格重返三條 MA 之上、20日僅 −3.1%；但正撞 POC 260 + 27x 阻力簇 → 星期五 <strong>260 係關鍵判定</strong>。</li>
+<li>Setup 觸發條件：收市突破 260 + 日量 ≥ 20日均量×1.5（volume_build 規則）＝ 可考慮建倉；未突破前唔追。</li>
+<br>
+<p><strong>WMT — 收 $120.12（+0.58%）｜盤後 $121.23（+0.93%）</strong></p>
+<li>5d −3.61% · 20d −5.68% · 趨勢 10/100 · MA10 123.63 / MA20 126.37 / MA50 123.51（全上）· 52wk 55.7% · POC 112 · 支撐 112(15x)/106/108/114 · 阻力 114(14x)/116/126</li>
+<li>倉：12 sh @ $118.64 → +1.2%</li>
+<li>解讀：趨勢仍弱（10/100），120 只係跌後反彈；盤後 +0.93% 屬 thin drift。防禦倉，唔急。</li>
+<br>
+<p><strong>MU — 收 $859.81（+7.24%）｜盤後 $797.96（−7.19%）｜另一讀數 795.55–797.96</strong></p>
+<li>5d +21.14% · 20d +21.91% · 趨勢 60/100 · MA10 742.05 / MA20 709.69 / <strong>MA50 796.43（盤後價正貼住）</strong> · 52wk 位置 60.0% · POC 935</li>
+<li>高量區 935(183M) / 740(162M) / 975(134M) / 710(130M) / 1050(129M) · 支撐 1030/905/860/915/925 · 阻力 930/945/960/985/1085 · PE 11.6</li>
+<li>倉：2 sh @ $907.81 → 按盤後 797.96 計 <strong>−12.1%（未實現 −$220）</strong>（收市 859.81 計為 −5.3%）</li>
+<li>關鍵事實：Q1 FY27 收入 $63.61B（+366%）、EPS $39.93、GM 87%、Q2 guide $68B、HBM 2027 售罄、+$36B 回購、$25B 紐約廠；盤後 −6~7% = sell-the-news。</li>
+<li>風險點：5日 +21% 已大量獲利盤；指引提到 export controls / data centre 規則與融資 / 消費弱（NAND 較傷）；guidance 數值只略勝共識（$68B vs 共識 $67.38B；EPS $43.50 vs $42.25）。</li>
+<li>Setup 觀察：星期五第一支＝<strong>MA50 796.43 守唔守</strong>。守住＝回調健康（回踩 MA50 常見）；失守 796 → 下一站 740（MA10），止蝕/風險位要用新均價重算。均價 907.81 嘅成本高於現價 → 任何 stop 低於 908 都係鎖死蝕，呢個係位置管理要留意嘅核心。</li>
+<li>唔接刀 check：盤後 −7% 嗰刻唔好當「撈底」；要等 796 站穩 + 縮量（量價背離唔入）。</li>
+<br>
+<p><strong>MCD — 收 $279.68（+0.24%）｜盤後 $281.00（+0.47%）</strong></p>
+<li>5d −1.28% · 20d +2.06% · 趨勢 40/100 · MA10 283.04 / MA20 280.45（貼）/ MA50 267.02（價上）· 52wk 49.5% · POC 275</li>
+<li>支撐 270(28x)/265(22x)/275(15x) · 阻力 275(23x)/280(21x)/285(12x) · PE 22.1 · 息率 2.66%</li>
+<li>倉：6 sh @ $255.20 → +9.6%</li>
+<li>解讀：MA50 之上、振幅細（1.85%）、資金避風港；20日 +2.06% 係持倉之一少數 20日正數。</li>
+<br>
+<p><strong>META — 收 $703.80（+3.82%）｜盤後 $700.95（−0.40%）</strong></p>
+<li>5d +8.39% · 20d +14.18% · 趨勢 60/100（持倉最強）· MA10 662.33 / MA20 638.10 / MA50 649.87（全喺下）</li>
+<li>52wk 位置 71.0% · POC 615 · 支撐 580(8x)/560/595/660/620 · 阻力 600(9x)/625/680 · PE 24.0</li>
+<li>倉：4 sh @ $661.60 → +6.4%</li>
+<li>催化：12-16 Muse AI agent 印度（WhatsApp 5 億用戶）；AI 廣告效率（Advantage+）記錄高位（T-4 資料源）。</li>
+<li>解讀：唯一「Weekly↑ Daily↑ 高信心」持倉（20日 +14% + MA 上升排列）。已由 660 升至 703，注意 680 阻力簇同 POC 615 舊簇已突破。</li>
+<br>
+<p><strong>持倉小結</strong>：8 隻、股票市值 $22,194、現金 79%。今日大升市令組合帳面回升，但未實現仍 −$1,756（主因 GOOGL −19.9%）。MU 盤後 −7% 會直接拖低組合首幾分鐘。</p>
+<br>
+<h4 class="md-h">4. 非持倉 watchlist — 今日 &gt;2% 異動 + 結構</h4>
+<li><strong>NVDA</strong> 收 137.77（+11.75%）｜盤後 134.88（−2.10%）· 5d +9.72 / 20d −8.74 / 趨勢 30 · MA10 128.94 / MA20 139.63 / MA50 175.92 · 52wk 位置 15.6%（深度低位，由 242.98 高位腰斬）· PE 14.8 · 市值 $3.31T。</li>
+<p>  解讀：今日 +11.75% 仍未收復 MA20 139.63；催化係訴訟/政治 relief + Anthropic $17B 洽談，但 scandal 未終結（議員要 Tim Teter 同董事會作證；Alice Huang 未起訴）。「腰斬 + MA50 175 遠在上」＝趨勢仍空頭，反彈只適合快手下段。</p>
+<li><strong>AMD</strong> 507.18（+11.60%）｜盤後 493.51（−2.69%）· 5d +24.48 / 20d −4.33 / 趨勢 30 · MA10 435.03 / MA20 440.04 / MA50 496.19 · 52wk 67.8% · PE 110 · 5日升 24% = 過度擴張（20日 &lt;25% 規則已踩線）→ 唔追。</li>
+<li><strong>記憶體/儲存群（盤後最大回吐）</strong>：SNDK 96.55（+4.93% day）→盤後 90.09（−6.69%）· SKHY 136.82（+6.60%）→130.36（−4.72%）· DELL 349.76（+8.39%）→333.55（−4.63%）· AMKR 33.56（+8.33%）→32.35（−3.59%）· WDC 380.03（+9.27%）→368.17（−3.12%）· STX 630.78（+11.14%）→612.80（−2.85%）。全部盤後逆轉，反映 profit-taking 集中喺 UBS/Citi 型「memory 主題」。</li>
+<li><strong>其他今日大升</strong>：BE 212.21（+10.51%）→205.40（−3.21%）· CRWV 51.61（+9.44%）→49.90（−3.31%）· INTC 58.59（+9.21%）→57.22（−2.34%）· TSM 357.07（+7.10%）→347.65（−2.64%）· SOXX 148.78（+8.73%）→144.80（−2.67%）· IBKR 80.27（+5.41%）→79.81（−0.57%）· NET 366.05（+5.03%）· TSLA 376.03（+3.43%）.</li>
+<li><strong>IBKR 結構</strong>：5d +3.80 / 20d +5.00 / 趨勢 60/100 · MA10 77.25 / MA20 76.61（價上）MA50 79.26（貼近）· 52wk 49% · POC 90 · 支撐 76(16x) 阻力 90（21x 支撐簇）。催化：推出週末交易、24/7 擴展 + Robinhood 銀行牌照競爭（新聞 digest）。趨勢 60 + 催化 = 係 watchlist 中少數「趨勢↑ + 消息面正面」。</li>
+<li><strong>強趨勢名單（trend ≥60）</strong>：NET(70) · IBB(70) · XLRE(70) · XLC(70) · SKHY/WDC/STX/MU/META/DELL/SPCX/BE/IBKR(60)。</li>
+<li><strong>弱勢（trend 0-10）</strong>：AAPL、MSFT、WMT、DIA(0)、JPM(0)、CVX(0)、XOM(0)、COST(10)、LLY(10)、XLB(0)、XLF(0)、XLP(10)、XLU(10)、IWM(15)、MDY(15)、XLI(15)。</li>
+<li><strong>防守/落後今日反彈</strong>：LLY −0.46%、RTX −0.01%、AAL 0.00%、GRMN −0.02%（冇參與 rally）。</li>
+<li><strong>工具/ETF</strong>：SPY 719.14（+3.30%）· VOO 660.95（+3.30%）· QQQ 667.39（+4.45%）· DIA 490.23（+2.25%）· IWM 264.92（+2.47%）· MDY 647.17（+1.68%）— 大盤今日已穿 SPY MA20 717.51 之上（收市 719.14），但 MA50 742.93 仍舊上。</li>
+<br>
+<h4 class="md-h">5. 風險要點 / 矛盾（Manager Gate）</h4>
+<li><strong>[SESSION TRAP 已修]</strong> pre-run 輸出嘅 change_pct 係盤後回吐、唔係日漲跌 — 已用 session_quote 校正，並以 technical.md 為收市結構基準。</li>
+<li><strong>[STALE / 二手]</strong> Fed「12-09 加息 0.25% 至 4.00–4.25%」係 Investing.com 分析轉述（T-4）。10Y 4.986% 係 WSJ 實測（T-3）。利率走向唔會當單一數據用。</li>
+<li><strong>[CONFLICT]</strong> 12-16 記憶體曾「全線挫」，12-17 就「全線大升」：兩者唔矛盾（12-16 memory 亞洲盤先挫、12-17 美國盤因 Lutnick+Micron+Apple 晶片合作重估）。但盤後又回吐 → 主題極波動。</li>
+<li><strong>[SAMPLE SIZE]</strong> 12 月到期後 5 日 +0.86%（16/13）係 67 樣本內細分，唔可做統計訊號。</li>
+<li><strong>[STALE DATA]</strong>「Nvidia Has Lost Half Its Value — Wall Street Still Expects 73% Revenue Growth」係標題黨（NVDA 242.98 → 137.77 = 43% 跌，唔係一半；73% 係預期）。唔當事實用。</li>
+<li><strong>[NO EDGE]</strong> MU 盤後 −7% 係 sell-the-news，唔係基本面轉壞：業績 EPS/收入全部超 high end guidance、HBM 2027 售罄、$36B 回購。兩邊都成立 → 星期五反應取決於情緒 + 796 MA50 保衛。</li>
+<li><strong>傳染測試</strong>：contained（HY 平靜）+ VIX 20s 恐慌 → 風險預算正常，唔係危機格；但 10Y 4.99% + oil 81 = 估值壓縮嘅結構壓力未消失。</li>
+<li><strong>持倉集中風險</strong>：GOOGL 27.7% + AMZN 26.9% = 股票市值 54.6%，兩隻相關高（平均相關 0.223 係組合整體，但兩隻 mega-cap 協同 beta 1.2）。MU 年化波動 96.7% 係最大單隻風險。</li>
+<br>
+<h4 class="md-h">6. 星期五（12-18）觀察清單（唔落單，只列價位）</h4>
+<li>MU：796（MA50）；失守 → 740（MA10）。量比 &gt;1.2 + 價格站 796 之上先當回踩成功。</li>
+<li>AMZN：260（POC + 27x 阻力）；突破 + 量 ≥1.5x 20日均量 = volume-build 條件成立。</li>
+<li>NVDA：收復 MA20 139.63 上午前；下方 130 支撐（盤後 134.88）。</li>
+<li>AMD：493 vs MA50 496；20日 trend 空頭 + PE 110 → 唔追。</li>
+<li>GOOGL：MA10 275.61 / MA20 279.09；反彈到 295–298（MA50 298.81）失敗 = 減倉邏輯。</li>
+<li>META：700 / 680 阻力 / 661（MA10 662）為回踩界。</li>
+<li>SPY：719 → MA20 717.51；QQQ 667 → MA20 646.70。</li>
+<li>VIX 20.38 → 留意開市是否再跌穿 20；VIX 修復可能係反彈延續訊號（但 credit regime 講 20s 恐慌格＝均值回歸買入）。</li>
+<li>Quad witching：預期成交量放大（S&amp;P 1.58x、NQ 1.53x 中位），唔好將 volume 放大誤讀為真突破。</li>
+<br>
+<h4 class="md-h">7. 來源 Tier 表</h4>
+<li>Micron IR 新聞稿（12-17，T-1）— 收入/EPS/guidance/回購/股本</li>
+<li>WSJ / CNBC / Investopedia / MarketWatch / Nasdaq.com（12-17，T-3）— 指數收市、NVDA +12%、Lutnick 聽證、油/金/10Y/VIX</li>
+<li>NBC News / BBC / AP（12-17，T-2/T-3）— 聽證細節、議員施壓</li>
+<li>Yahoo Finance / IBD / Investing.com transcript（12-17，T-3~T-4）— MU 盤後反應、指引細節</li>
+<li>Investing.com 分析（12-11~12-17，T-4，67 樣本）— quad witching、Fed 加息、PPI/零售</li>
+<li>Reuters via Investing.com（12-16，T-3）— Google FTC $1B 和解</li>
+<li>Futu OpenAPI session_quote（實測，T-3）、technical.md、macro_context.md、credit_regime.md、portfolio_risk.md、news_digest.md（自家供應檔）</li>
+<br>
+<h4 class="md-h">8. 信心 / Manager Gate</h4>
+<li>整體信心 78%（價格/結構來自 Futu 實測 95%；新聞期 85%；Fed 二手 60%）</li>
+<li>用咗 ≥5 角度：大市收市 + 政治/聽證 + 業績 + 監管 + 技術結構 + 信貸制度</li>
+<li>Manager Gate：[SESSION TRAP] 已修 · [STALE] 已標 · [CONFLICT] 已解釋 · [SAMPLE SIZE] 已標 · 冇 Tier-4 單獨引用嘅數字做主結論。</li>
+<br>
+<p>--- EN: Dec 18 pre-open research. Dec 17 was a huge up day (SPY +3.3%, NVDA +11.75%, MU +7.24%) driven by Lutnick hearing relief, Anthropic $17B talk, Micron beat, but memory/semi names gave back sharply after hours (MU -7.2% to ~796 = its MA50, SNDK -6.7%, DELL -4.6%). Credit regime: HY calm + VIX 20.4 panic = mean-reversion buy quadrant (contained). Portfolio: 79% cash, GOOGL -19.9% and MU -12% (at AH) are the pain points. Fri 12-18 is quad witching (volume ↑, range ~normal). Watch: MU 796(MA50), AMZN 260, NVDA 139.63, GOOGL 295-298, META 700. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3029 · 2026-12-18 08:34 HKT</p>
+</footer>
+</body>
+</html>
