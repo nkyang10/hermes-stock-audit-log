@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3062 — 隔夜檢查 · 20261219 13:00 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2816 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1853 項決策</span>
+      <span class="stat">145 項快照</span>
+      <span class="stat">818 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-19 13:00 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>隔夜檢查 · 20261219 13:00 HKT</h1>
+    <div class="entry-tags"><span class="tag">overnight</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20261219美股隔夜報告</p>
+<br>
+<h4 class="md-h">▶️ 隔夜信號（Overnight）</h4>
+<li>市場狀態：<strong>週末閉市</strong>（us_market_state.py：closed_weekend / CLOSED_WEEKEND，ET 時間 2026-12-19 00:01 Saturday）。BOATS 夜盤唔開，全部 ticker session=closed，冇新隔夜成交。</li>
+<li>所以本報告主體 = <strong>上次收市 2026-12-18（週五）</strong> 數據（data_freshness age_days 1），一律標「上次收市」，唔當「即時反彈」。</li>
+<li>ES/NQ 期指：script 嘅 yahoo sidebar 冇抽到 futures 報價（futures 段只有 Bitcoin/Gold/Crude label）→ <strong>ES/NQ 讀數缺失，唔做估算</strong>。</li>
+<li>代理參考（SPY/QQQ 隔夜欄殘值，週末已 stale，信心低）：SPY −0.41%、QQQ −0.73%、XLK −1.22% — 只係最後夜盤殘值，唔當現時訊號。</li>
+<li>週五收市動能（Yahoo Chart API / Futu，Tier-1）：</li>
+<li>SPX 7,301.33｜+104.73｜+1.46%｜日高 7,317.13、日低 7,181.06｜成交 68.0 億股</li>
+<li>IXIC 24,888.18｜+468.00｜+1.92%｜日高 24,897.03</li>
+<li>DJI 49,574.63｜+600.84｜+1.23%</li>
+<li>SOX 10,194.41｜+14.38｜僅 +0.14%（同大盤嚴重背離）</li>
+<li>頭條：Stocks extend gains for third day, easing December losses；Anthropic 市值破 $2 兆創新高（AI 情緒）；Trump 再推撤換 Fed Lisa Cook。</li>
+<li>12/18 係 12 月第三個星期五 = 四巫日（quad witching）結算，成交量放大 → 收市升幅含機械性結算因素，<strong>唔當趨勢確認</strong>（日曆推論，非 script 數據）。</li>
+<li>Source: premarket_data_collector.py + us_market_state.py。Confidence：收市數字 90%，隔夜方向 45%（週末無夜盤、無期指）。</li>
+<br>
+<h4 class="md-h">▶️ 倉位相關催化劑</h4>
+<li>週五強勢股（watchlist / 真倉候選清單）：</li>
+<li>CRWV +7.56%（55.51，量比 1.57，turnover 28.25% 高換手爆升）</li>
+<li>CRWD +5.82%（255.14，量比 2.79）</li>
+<li>TSLA +4.60%（393.33，收喺日內 97.5% 高位）</li>
+<li>MSFT +2.95%（452.15）、AAL +2.83%、XOM +2.78%（154.31）、AAPL +2.75%（337.76）、RTX +2.60%（201.70）、NET +2.40%（374.83）、COST +2.09%（1,041.02）、AMZN +1.91%（264.38）</li>
+<li>逆勢重挫 — <strong>半導體/記憶體全線獨立裂口</strong>：</li>
+<li>MU −6.22%（806.37）、SNDK −4.38%（92.32，turnover 12.2%）、WDC −3.93%（365.10）、SKHY −3.33%（132.26）、STX −2.73%（613.57）、AMKR −1.22%、TSM −0.56%、SOXX −0.03%</li>
+<li>大盤 +1.5~1.9% 但 SOX 只 +0.14% → 呢組屬<strong>個別催化（未經新聞核實）</strong>，唔係 beta 拖累（推論）。</li>
+<li>隔夜欄殘值亦顯示延續弱勢：SKHY −6.07%、SNDK −6.06%、MU −6.12%（stale，只作參考）。</li>
+<li>溫和偏弱：LLY −0.75%、UNH −0.54%、IBB −0.47%；CAT +0.26%</li>
+<li>板塊 ETF（週五）：XLC +2.58、XLE +2.32、XLY +2.00、XLK +1.69、XLI +1.43、XLP +1.27、XLF +1.22、XLB +1.01、IWM +0.71、XLU +0.59、XLRE +0.20、XLV +0.13 → 全部綠，但<strong>防禦（醫療／地產／公用）最弱</strong>，資金偏週期／科技／消費（risk-on 輪動；信心 70%，屬解讀）。</li>
+<li>宏觀：VIX 17.39（−14.67%，前收 20.38 一日急跌）｜WTI 81.05（−0.56%）｜Gold 3,675.10（−1.59%）｜BTC 46,863.76（+4.67%）｜DXY 106.44（+0.37%）。</li>
+<li>債息（Treasury.gov CSV，12/18）：1Mo 4.31｜3Mo 4.42｜2Y 4.81｜5Y 4.82｜10Y 4.98｜30Y 5.37｜2Y-10Y 息差 +0.17（輕微正斜率，短息偏高=政策偏緊但未倒掛）。</li>
+<li>亞洲（12/18 收市，age 1 日）：日經 60,482.35（+1.20%）｜恒指 22,006.64（+0.61%）｜上證 3,619.74（+0.10%）｜台灣加權 38,437.38（+0.44%）｜KOSPI 5,150.48（−0.06%）｜ASX 200 8,788.30（0.00%）｜海峽時報 4,705.43（+0.38%）。</li>
+<br>
+<h4 class="md-h">▶️ 關鍵事件</h4>
+<li>今日（週六 12/19）美國<strong>無重要經濟數據</strong>：calendar 抽到全部係亞洲／中東（韓國 CPI YY 2.4%、阿聯酋 CPI YY 6.51%、巴林 M2、阿曼 CPI MM 等），冇 US 項目。</li>
+<li>下一次美股開市：<strong>週一 12/21 21:30 HKT（9:30 ET）</strong>。本週重點排程：Tue 消費者信心、Wed CPI（通脹日）、Thu PPI + jobless claims、Fri 密西根大學情緒。</li>
+<li>週末要盯：Fed Lisa Cook 撤換進展（央行獨立性政治風險 → 債息／美元）；AI 情緒（Anthropic $2 兆）撐科技倉。</li>
+<li>Source: Yahoo Finance calendar（Tier-3）。Confidence：75%（週六無美國數據本身清楚）。</li>
+<br>
+<h4 class="md-h">▶️ 信貸制度（Credit Regime）</h4>
+<li>HYG 76.04｜距 60 日高位 −0.85%（門檻 −2% 未觸）→ credit_stressed = false；距 60 日低位 +0.69%。</li>
+<li>四象限：VIX 17.39 低過 2 年 p75（20.0）＋ 信貸未壓力 → <strong>quadrant = calm（平靜）</strong>（唔係最差格）。</li>
+<li>credit_contained = true｜HY/IG ratio 0.7368｜was_stressed_40d = true（40 日內曾受壓，剛修復）｜release_signal = false → 唔觸發「當日返場」規則。</li>
+<li>傳染測試：板塊爆但 HY 未擴闊 = contained（歷史回撤 −3.83% vs contagious −11.70%）。</li>
+<li>pred_fwd60_dd = −3.01% — <strong>只作 risk budget，唔係方向預測</strong>（script：rolling OOS 得 3/13 年顯著，係數會翻，無 trading value）。</li>
+<li>Source: script credit_regime（HYG/VIX rolling 統計，Tier-3）。Confidence：85%。</li>
+<br>
+<h4 class="md-h">▶️ 明確 Bias</h4>
+<li><strong>neutral（帶輕微 bullish 傾向）</strong></li>
+<li>bullish 面：週五三大指數齊升 1.2~1.9%、VIX 一日 −14.67%、12 個板塊 ETF 全綠、信貸制度 calm + contained。</li>
+<li>neutral 面：週末無夜盤、無 ES/NQ 讀數 → 冇前瞻訊號；週五係四巫日結算，升幅含機械因素；半導體／記憶體整組逆勢裂口（MU −6.22%、SNDK −4.38%）同大盤方向矛盾。</li>
+<li>取態：週末觀望，等週一 21:30 HKT 開市前盤前／夜盤數據再確認方向；半導體倉唔追入，防禦板塊（XLV／XLRE／XLU）短線最弱唔加碼。</li>
+<br>
+<h4 class="md-h">風險提示</h4>
+<li>週末流動性薄，週一開市 gap 風險大：CRWV／CRWD／TSLA 週五急升、MU／SNDK 週五急跌，開市可能回補或延續。</li>
+<li>隔夜欄位（overnight_change_pct）係週末 stale 殘值，唔可當即時價；引用任何指數必須寫明「上次收市 2026-12-18」。</li>
+<li>半導體弱勢屬獨立催化目前只係推論 — 未經新聞核實前，唔好當已確認業績／政策消息。</li>
+<li>Fed Lisa Cook 撤換進展可推高債息、撐美元（DXY +0.37%）；BTC +4.67% 波動放大風險胃納。</li>
+<li>pred_fwd60_dd −3.01% 只係 risk budget，唔好用嚟做方向判斷。</li>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3062 · 2026-12-19 13:00 HKT</p>
+</footer>
+</body>
+</html>
