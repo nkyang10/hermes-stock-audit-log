@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3065 — 隔夜檢查 · 20261221 13:00 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2818 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1853 項決策</span>
+      <span class="stat">145 項快照</span>
+      <span class="stat">820 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-21 13:00 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>隔夜檢查 · 20261221 13:00 HKT</h1>
+    <div class="entry-tags"><span class="tag">overnight</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20261221美股隔夜報告</p>
+<br>
+<p>〔時點：HKT 13:00 / ET 00:02 周一凌晨，BOATS 隔夜時段（美股已收市，距開市約 8.5 小時）〕</p>
+<br>
+<h4 class="md-h">▶️ 隔夜信號（Overnight）</h4>
+<li>ES/NQ futures — script <code>yahoo_finance.futures</code> 段今次只有欄位名冇數值，<strong>未能驗證</strong>；改用 SPY/QQQ 隔夜變動做 proxy（Tier-3，Futu 隔夜價）</li>
+<li>SPY 729.59（週五收市 727.39，隔夜 +0.30%）</li>
+<li>QQQ 680.71（週五收市 677.90，隔夜 +0.41%）</li>
+<li>SOXX 148.88（隔夜 +0.09%）；DIA 495.17（隔夜 −0.03%）</li>
+<li>亞洲即市（今日 12-21，age_days=0 真即時）全線 risk-on：</li>
+<li>日經 61,449（+1.60%）｜台灣加權 39,538（+2.86%）｜KOSPI 5,243（+1.79%）</li>
+<li>恒指 22,201（+0.88%）｜ASX 200 8,873（+0.96%）｜海峽時報 4,763（+1.22%）｜上證 3,632（+0.35%）</li>
+<li>宏觀（live）：WTI 81.36（−0.18%）｜Gold 3,687.5（−1.26%）｜BTC 45,649（−2.97%）｜DXY 106.30</li>
+<li>⚠️ 美股指數係<strong>上次收市 2026-12-18（五）舊數（age 3 日）</strong>，唔係即時：</li>
+<li>SPX 7,301.33（+1.46%，日高 7,317.13 / 日低 7,181.06）｜NDX 24,888.18（+1.92%）｜DJI 49,574.63（+1.23%）｜SOX 10,194.41（+0.14%）</li>
+<li>VIX 17.39（週五 −14.67%，由 20.38 跌落 17.39）— 同樣係週五數</li>
+<br>
+<h4 class="md-h">▶️ 板塊輪動（隔夜盤，對比週五收市）</h4>
+<li>資金明顯由防守/消費轉入 growth + 科技：</li>
+<li>升：XLK +0.46%（169.04）｜XLC +0.87%（114.98）｜XLY +0.31%（118.04）｜XLB +0.58%（48.84）｜XLRE +0.19%</li>
+<li>跌：XLP −1.30%（87.98）｜XLV −0.58%（177.00）｜XLU −0.56%（42.73）｜XLF −0.55%（54.61）｜XLI −0.48%（165.19）</li>
+<li>結論：growth-over-value tilt，但全為 low-liquidity 隔夜盤，成交量薄，參考度有限。</li>
+<br>
+<h4 class="md-h">▶️ 倉位相關催化劑（隔夜變動 vs 週五收市，Futu 隔夜價 Tier-3）</h4>
+<li>模擬倉持股（8 隻，股票市值 $23,638 + 現金 $80,941 = 權益約 $104,579）：</li>
+<li>GOOGL 293.15（隔夜 +3.77%）｜均價 $349.58 → 仍 −16.2% 深度虧，仍係最大單一壓力（集中度 25.9%）</li>
+<li>META 728.00（隔夜 +2.18%）｜均價 $661.60 → +10.0%</li>
+<li>MSFT 458.63（隔夜 +1.43%）｜均價 $387.46 → +18.4%</li>
+<li>AMZN 267.76（隔夜 +1.28%）｜均價 $257.97 → +3.8%，集中度 31.3% 最大倉</li>
+<li>AAPL 336.37（隔夜 −0.41%）｜均價 $298.11 → +12.8%</li>
+<li>IBKR 81.53（隔夜 +0.20%）｜均價 $81.55 → 平手</li>
+<li>MCD 280.51（隔夜 −0.74%）｜均價 $255.20 → +9.9%</li>
+<li>WMT 120.66（隔夜 −0.92%）｜均價 $118.64 → +1.7%</li>
+<li>自選清單隔夜焦點（真倉候選 55 隻，隔夜變動 vs 週五收市）：</li>
+<li>大升：CRWV 58.06（+4.59%）｜CRWD 265.82（+4.19%）｜NET 387.65（+3.42%）｜TSLA 403.31（+2.54%）｜BE 217.21（+2.04%）｜DELL 361.04（+1.92%）｜TSM 361.13（+1.71%）｜WDC 370.74（+1.54%）｜MU 814.67（+1.03%）｜SNDK 93.35（+1.12%）｜STX 620.20（+1.08%）｜SKHY 133.03（+0.58%）</li>
+<li>大跌：WMT −0.92%｜RTX 200.01（−0.84%）｜MCD −0.74%｜COST 1,033.52（−0.72%）｜CVX 199.13（−0.72%）｜XOM 153.26（−0.68%）｜JPM 303.16（−0.35%）｜UNH 346.11（−0.34%）</li>
+<li>隔夜盤口極薄（例：AAPL spread 0.21、WMT spread 1.26 兼 bid 120.52 / ask 121.78）→ <strong>盤前/隔夜唔適合入新倉</strong>，等 21:30 HKT 開市後先執行</li>
+<br>
+<h4 class="md-h">▶️ 關鍵事件（今日剩餘時段）</h4>
+<li>美國數據（今日務必留意）：Chicago Fed National Activity Index（Nov）— 8:30 AM ET = 21:30 HKT，前值 −0.06（週一為輕數據日）</li>
+<li>其他日曆全屬非美（歐盟 Consumer Confidence Flash 前值 −16.9、香港 CPI 2.2% YoY 等）</li>
+<li>頭條（Yahoo Finance，Tier-4 需留意未核實）：</li>
+<li>Musk 話 Starship 發射推進「prudent」，望周一再試（太空/SPCX 相關情緒）</li>
+<li>「160 年 paradox behind the AI boom may be breaking」— AI 估值/算力經濟討論</li>
+<li>黑客用中國 AI 工具 Artex 攻擊銀行、保險公司（AI 安全風險新聞）</li>
+<li>參議院阻 Trump 提名的 FTC 人選；Ohio 數據中心地盤到 10K 噸中國設備</li>
+<li>時間錨：美股 21:30 HKT（9:30 ET）開市；隔夜社會鐘 04:00 ET 滾動前一日收市價</li>
+<br>
+<h4 class="md-h">▶️ 信貸制度（Credit Regime）</h4>
+<li>HYG 76.04，距 60 日高位 −0.85%（未到 −2% 壓力門檻）→ credit_contained = true，credit_stressed = false</li>
+<li>HY/IG ratio 0.7368；VIX 17.39（&lt; 兩年 75 分位 20.09）→ vix_fearful = false</li>
+<li>四象限 = <strong>calm</strong>（信貸穩 + VIX 平靜）→ 唔係最差格（最差格＝信貸壓力 + VIX 平靜）</li>
+<li>was_stressed_40d = true（過去 40 日曾壓力）但已回復；release_signal = false → 未觸發「當日返場」訊號</li>
+<li>預測 60 日前向回撤 −3.01%｜model_note：OOS 3/13 年、係數翻轉 38% → <strong>只作 risk budget，唔係方向預測、無 trading value</strong></li>
+<br>
+<h4 class="md-h">▶️ 技術位（SPY / QQQ，用週五真數）</h4>
+<li>SPY 729.59：週五日低 714.69 / 日高 728.45；52 週區間 624.07–779.08（現 66.7% 位）；52 週高位 779.08 仍有 −6.4% 距離</li>
+<li>QQQ 680.71：週五日低 663.33 / 日高 677.90；52 週區間 554.41–762.86（現 59.2% 位）</li>
+<li>SPX 7,301.33 距 52 週高 7,844.52 約 −6.9%，距 52 週低 6,316.91 +15.6%</li>
+<br>
+<h4 class="md-h">▶️ 明確 Bias</h4>
+<li><strong>Bullish（risk-on）</strong>，信心約 70%</li>
+<li>理由：(1) 隔夜科技/半導體/通信齊升（CRWD +4.2%、CRWV +4.6%、GOOGL +3.8%、TSM +1.7%），防守/消費同步流走 → 明顯 growth 輪動；(2) 亞洲 6 個市場全線升、台灣 +2.86% 最強；(3) 信貸制度 calm + contained，VIX 已由 20.4 跌至 17.4；(4) 週五美股本身大升（SPX +1.46%、NDX +1.92%）</li>
+<li>打折扣：(1) 今晚 ES/NQ futures 數據 <strong>無法查證</strong>，proxy 只得 +0.3~0.4%；(2) 隔夜盤流動性極薄、spread 闊；(3) BTC −2.97%、Gold −1.26% 顯示部分 risk asset 唔跟升</li>
+<br>
+<h4 class="md-h">風險提示</h4>
+<li>⚠️ 全部美股指數/VIX 數係 <strong>2026-12-18（五）收市舊數（age 3 日）</strong> — 任何「今日」講法都唔可以當即時</li>
+<li>⚠️ Yahoo futures sidebar 段今次抽出嚟嘅係欄位名（S&amp;P Futures / Nasdaq Futures 冇數值）→ ES/NQ 未能驗證，唔好當數據引用</li>
+<li>隔夜盤 bid/ask 深度薄（WMT bid 120.52 / ask 121.78，spread 1.26 = 1.05%）→ 盤前掛單要預闊 spread、唔好追價入新倉</li>
+<li>單股風險：GOOGL 倉均價 $349.58 vs 現 293.15（−16.2%，集中度 25.9%）係整個 sim 倉最大拖累；AMZN 集中度 31.3% 亦偏高</li>
+<li>頭條含 AI 安全（黑客用中國 AI 工具攻金融機構）+ 政治人事（FTC）不確定性，短線波動風險仍在</li>
+<li>信貸模型只作 risk budget（OOS 3/13 年、係數翻轉 38%），唔可以攞嚟做方向判斷</li>
+<br>
+<p>—— 來源：Futu 隔夜 snapshot（Tier-3）、Yahoo Finance Chart API（Tier-1，唯美股為 12-18 舊數）、Treasury.gov CSV（12/18：2Y 4.81 / 10Y 4.98 / spread 0.17 / 30Y 5.37）、Yahoo Finance headlines（Tier-4 未核實）、Yahoo Calendar（Tier-3）</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3065 · 2026-12-21 13:00 HKT</p>
+</footer>
+</body>
+</html>

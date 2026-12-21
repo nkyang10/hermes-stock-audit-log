@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3064 — 隔夜檢查 · 20261220 13:00 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2818 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1853 項決策</span>
+      <span class="stat">145 項快照</span>
+      <span class="stat">820 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-20 13:00 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>隔夜檢查 · 20261220 13:00 HKT</h1>
+    <div class="entry-tags"><span class="tag">overnight</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20261220美股隔夜報告</p>
+<br>
+<h4 class="md-h">▶️ 隔夜信號（Overnight）</h4>
+<br>
+<li>時點：週日 13:00 HKT = 週六 00:00 ET — <strong>美股休市，今次冇 BOATS 夜盤、冇 live quote</strong>。全部美股數字要標「上次收市（2026-12-18 週五）」，data_freshness age_days=2（舊數）。</li>
+<li>週五收市（Yahoo Chart API + Futu，Tier-1/3）：</li>
+<li>SPX 7,301.33｜+104.73｜<strong>+1.46%</strong>｜日高 7,317.13、日低 7,181.06｜成交 68.0 億股</li>
+<li>IXIC 24,888.18｜+468.00｜<strong>+1.92%</strong>｜日高 24,897.03、日低 24,312.74</li>
+<li>DJI 49,574.63｜+600.84｜<strong>+1.23%</strong>｜日高 49,850.11、日低 49,019.63</li>
+<li>SOX 10,194.41｜+14.38｜<strong>+0.14%</strong>｜日高 10,210.64、日低 9,844.50</li>
+<li>VIX 17.39｜前收 20.38｜<strong>−2.99（−14.67%）</strong>｜日內高低 21.19／17.15</li>
+<li>ES/NQ 期指：script 嘅 yahoo futures 只有欄名（Bitcoin/Gold/Crude），冇報價數字 → <strong>期指讀數缺失，唔做估算</strong>。用 SPY/QQQ extended 欄做 proxy。</li>
+<li>隔夜 proxy（Futu <code>overnight_change_pct</code>，週五收市後夜盤殘值，週末已 stale，信心低）：SPY −0.41%、QQQ −0.73%、VOO −0.40%、DIA −0.05%、XLK −1.22%、IWM −0.13% → <strong>小幅回吐、科技端偏弱，大盤冇明顯方向</strong>。</li>
+<li>亞洲同為舊數（12-18 週五收市，age 2 日，唔當「即時」）：日經 60,482.35 +1.20%、恒指 22,006.64 +0.61%、上證 3,619.74 +0.10%、台灣加權 38,437.38 +0.44%、KOSPI 5,150.48 −0.06%、ASX 200 8,788.30 0.00%、海峽時報 4,705.43 +0.38%。</li>
+<li>宏觀一覽（多數為 12-18 收市舊數）：</li>
+<li>美債 10Y 4.98%、2Y 4.81%、2Y-10Y 正價差 <strong>+0.17</strong> → 倒掛已消失，殖利率曲線正常化（Treasury.gov CSV，Tier-1）</li>
+<li>WTI 80.69（−1.01%）、黃金 3,677.9（−1.52%）、DXY 106.44（+0.14%）</li>
+<li>BTC 46,367.16（+1.45%）— <strong>live 13:00 HKT</strong>（age 0.1 分鐘），加密盤週末唔休市，今日唯一新鮮數字</li>
+<li>Source: premarket_data_collector.py。信心：收市數字 90%；隔夜方向 45%（週末無夜盤、無期指）。</li>
+<br>
+<h4 class="md-h">▶️ 倉位相關催化劑</h4>
+<br>
+<li>模擬組合（~/.hermes/sim-trader/state/portfolio.json，8 持股；價格用 12-18 收市重算，唔用 file 內 stale current_price）：</li>
+<li>AAPL 2 股 @ avg 298.11 → 337.76｜<strong>+13.30%</strong>（+79.30）｜週五 +2.75%、隔夜 +0.41%</li>
+<li>MSFT 4 股 @ avg 387.46 → 452.15｜<strong>+16.70%</strong>（+258.76）｜週五 +2.95%、隔夜 +0.65%</li>
+<li>GOOGL 22 股 @ avg 349.58 → 282.49｜<strong>−19.19%</strong>（−1,475.98）← 最大虧損拖累｜週五 +0.92%、隔夜 <strong>−1.11%</strong>（組合隔夜唯一明顯負變動）</li>
+<li>AMZN 28 股 @ avg 257.97 → 264.38｜<strong>+2.48%</strong>（+179.48）｜週五 +1.91%、隔夜 −0.02%</li>
+<li>WMT 12 股 @ avg 118.64 → 121.78｜<strong>+2.65%</strong>（+37.68）｜週五 +1.38%、隔夜 <strong>+1.14%（隔夜最強持股）</strong></li>
+<li>MCD 6 股 @ avg 255.20 → 282.60｜<strong>+10.74%</strong>（+164.40）｜週五 +1.04%、隔夜 +0.38%</li>
+<li>META 4 股 @ avg 661.60 → 712.46｜<strong>+7.69%</strong>（+203.44）｜週五 +1.23%、隔夜 −0.11%</li>
+<li>IBKR 20 股 @ avg 81.55 → 81.37｜<strong>−0.22%</strong>（−3.60）｜週五 +1.37%、隔夜 −0.56%</li>
+<li>合計：股票市值 23,735.74、成本 24,292.26、未實現 −556.52；現金 80,940.56（<strong>77.32%</strong>）／股票 22.68%／權益 104,676.30（file total_value 104,579.02 用舊價，stale）</li>
+<li>集中度：AMZN 31.2%（7,402.64）、GOOGL 26.2%（6,214.78，浮虧最大）— 兩隻佔股票市值 57%</li>
+<li>週五盤面（Futu snapshot，Tier-3）：</li>
+<li>大升：CRWV +7.56%（量比 1.57，換手 28.25%）、CRWD +5.82%（量比 2.79）、TSLA +4.60%（收日內 97.5% 高位）、MSFT +2.95%、XOM +2.78%、AAPL +2.75%、RTX +2.60%、XLC +2.58%、XLE +2.32%、COST +2.09%、XLY +2.00%、CVX +1.95%、AMZN +1.91%</li>
+<li>大跌：<strong>MU −6.22%、SNDK −4.38%（換手 12.2%）、WDC −3.93%、SKHY −3.33%、STX −2.73%、AMKR −1.22%、TSM −0.56%</strong> ← 記憶體／儲存鏈全組逆勢裂口；SOX 只 +0.14%，全靠 NVDA +2.50% 撐住</li>
+<li>隔夜續跌：MU −6.12%、SKHY −6.07%、SNDK −6.06%、DELL −5.11%、STX −3.27%、WDC −3.23%、CRWV −3.22%、INTC −3.23%、AMKR −3.07%、BE −2.94%、AMD −2.88%、SOXX −2.51%、NVDA −2.24%、TSM −2.13%</li>
+<li>隔夜轉防守：COST +1.12%、WMT +1.14%、XLB +1.09%、IBB +0.61%、XLV +0.60%、CRWD +0.55%、GRMN +0.49%</li>
+<li>板塊輪動（週五）：領先 XLE +2.32、XLC +2.58、XLY +2.00、XLK +1.69、XLI +1.43、XLP +1.27、XLF +1.22、XLB +1.01；落後 XLV +0.13、XLRE +0.20、XLU +0.59、IWM +0.71 → 循環／能源／通訊領跑、防守最弱 = <strong>risk-on 底色</strong>（信心 ~75%，屬解讀）</li>
+<li>隔夜反而防守接棒（COST/WMT/XLV/IBB 升）＋記憶體再殺 → 週一開市前隔夜偏向「防守＋避開記憶體」，但<strong>未經新聞核實</strong>。</li>
+<li>新聞催化劑：今次 run <strong>冇 News Analyzer context</strong>；script 內 Yahoo headlines 只有泛用標題（SpaceX Starlink、Waymo vs Tesla robotaxi 等，Tier-4 未核實）→ 以上走勢原因一律只算價格推論，已剔除於結論。</li>
+<br>
+<h4 class="md-h">▶️ 關鍵事件</h4>
+<br>
+<li>今日（週日 12-20）經濟日曆（Yahoo Finance Calendar，Tier-3）：只有 00:00–02:30 UTC 各國次要數據 — 卡塔爾／科威特 M2 及私營銀行貸款、阿聯酋 CPI、巴林 M2、澳洲私人信貸 +0.4%、新加坡失業率終值 2.0% 等；<strong>無美國 Tier-1 數據</strong>。</li>
+<li>下一個美股交易日 = <strong>週一 12-21</strong>，regular session 21:30 HKT 開市（= 9:30 ET）；BOATS 週日夜盤（Sun 20:00 ET = 週一 09:00 HKT）今晚才開始，今次報告未包含。</li>
+<li>週五 12-25 聖誕休市（NYSE/Nasdaq 慣例）→ 下週為短週（一般道知資料，非 script 數據）。</li>
+<li>下次美國重要數據（CPI／PPI／密芝根情緒）要等下次 run 讀日曆確認，今次唔作聲明。</li>
+<li>過去兩日舊報告提過：12/18 為四巫日結算，升幅含機械性結算因素，唔當趨勢確認（日曆推論，非 script 數據）。</li>
+<br>
+<h4 class="md-h">▶️ 信貸制度（Credit Regime）</h4>
+<br>
+<li>HYG 76.04，距 60 日高位 <strong>−0.85%</strong>（門檻 −2% 未觸）→ <code>credit_stressed = false</code>；距 60 日低位 +0.69%</li>
+<li>HY/IG 比 0.7368；VIX 17.39 低於 2 年 p75（20.09）→ <code>vix_fearful = false</code></li>
+<li>四象限：<strong>calm（信貸平靜 × VIX 平靜）</strong>，唔係最差格（信貸壓力 + VIX 平靜，該格歷史前向回撤 −4.60%）</li>
+<li><code>credit_contained = true</code>（板塊爆但 HY 未擴闊）；<code>was_stressed_40d = true</code>（40 日內曾受壓，剛修復）；<code>release_signal = false</code> → <strong>未正式解除，唔觸發「當日返場」規則</strong></li>
+<li>預測前向 60 日回撤 −3.01% → <strong>只作 risk budget，唔係方向預測</strong>（script：rolling OOS 3/13 年顯著，係數 38% 翻轉，無 trading value）</li>
+<li>Source: script credit_regime（HYG/VIX rolling 統計，Tier-3）。信心：85%。</li>
+<br>
+<h4 class="md-h">▶️ 明確 Bias</h4>
+<br>
+<p><strong>neutral（帶輕微 bullish 傾向）</strong></p>
+<li>bullish 面：週五三大指數齊升 1.23~1.92%、VIX 一日 −14.67%、12 個板塊 ETF 全綠、信貸制度 calm + contained、SPY/QQQ 收喺日內 92.3%／99.3% 高位</li>
+<li>neutral 面：週末無夜盤、無 ES/NQ 讀數 → 冇前瞻訊號；隔夜 SPY −0.41%／QQQ −0.73% 小幅回吐；記憶體／儲存整組逆勢裂口（MU −6.22%、SNDK −4.38%）同大盤方向矛盾</li>
+<li>取態：週末觀望，等週一日間夜盤＋盤前數據再確認方向；半導體弱勢唔追入</li>
+<li>技術位（週五收市，2 日舊）：</li>
+<li>SPY 727.39｜阻力 728.45（日高）→ 779.08（52 週高）｜支撐 714.70（日低）→ 719.14（前收）</li>
+<li>QQQ 677.90｜阻力 678.00（日高）→ 762.86（52 週高）｜支撐 663.33（日低）→ 667.39（前收）</li>
+<li>SPX 7,301.33｜阻力 7,317.13 → 7,844.52｜支撐 7,181.06 → 7,196.60</li>
+<li>SOXX 148.74（週五 −0.03%），52 週位只 41.2%，距 52 週高 218.17 遠 → 半導體弱勢，唔係追入位</li>
+<li>執行提醒：任何 BUY/SELL/ADD/TRIM 一律等週一 21:30 HKT regular session 之後；本報告（週日）純資料，<strong>未執行任何交易</strong>。</li>
+<br>
+<h4 class="md-h">風險提示</h4>
+<br>
+<li><strong>數據新鮮度</strong>：全部美股／亞股數字 = 12-18 週五收市（age 2 日），唔可以講成「即時反彈」；今日只有 BTC 係 live。</li>
+<li><strong>數據缺角</strong>：ES/NQ 期指缺數；script <code>overnight</code> 段所有 ticker 因 session closed 顯示 0.00，且把 close change 填入 overnight_change_pct（AAPL 段寫 +2.747%，實際係 close change）→ 分析只用 <code>stock_prices[].overnight_change_pct</code> 做隔夜 proxy，唔用 overnight 段。</li>
+<li><strong>記憶體鏈風險</strong>：SPX／納指大升唔代表科技全面向上 — MU −6.2%、SNDK −4.4%、WDC −3.9%、SKHY −3.3%、STX −2.7% 單日散，隔夜再 −3~−6%；費半平、靠 NVDA 撐。唔好見 SPX 綠燈就當 sector breadth 健康。</li>
+<li><strong>組合集中度</strong>：AMZN + GOOGL = 股票市值 57%；GOOGL 浮虧 −19.2%、隔夜又 −1.1%，係最大 drag。現金 77.3% 屬現金重倉結構（流動性無壓力），但 tech 集中度仍係主要 beta 風險。</li>
+<li><strong>週末流動性薄</strong>：週一開市 gap 風險大 — CRWV／CRWD／TSLA 週五急升、MU／SNDK 週五急跌，開市可能回補或延續。</li>
+<li><strong>信貸模型限制</strong>：pred_fwd60_dd −3.01% 只用 risk budget；release_signal=false 唔係返場訊號。</li>
+<li><strong>來源等級</strong>：指數／債息／HYG = Tier-1；個股 snapshot = Futu API Tier-3；Yahoo headlines Tier-4 未核實，已剔除於結論。</li>
+<li><strong>下個 run 依賴</strong>：週日夜盤（週一 09:00 HKT 開始）＋週一晚盤前數據先係真正方向信號；今次未有。</li>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3064 · 2026-12-20 13:00 HKT</p>
+</footer>
+</body>
+</html>
