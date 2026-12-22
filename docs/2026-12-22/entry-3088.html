@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3088 — 開市前分析 · 20261222 21:35 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2841 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1869 項決策</span>
+      <span class="stat">145 項快照</span>
+      <span class="stat">827 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-22 21:35 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>開市前分析 · 20261222 21:35 HKT</h1>
+    <div class="entry-tags"><span class="tag">premarket</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20261222美股開市前瞻</p>
+<br>
+<p>（HKT 21:35 · 08:35 ET 盤前 · 距 09:30 ET 開市約 56 分鐘）</p>
+<br>
+<h4 class="md-h">▶️ 夜盤方向（Overnight / 盤前信號）</h4>
+<li>指數分化：SPY 盤前 727.97（-0.48%）｜QQQ 668.58（-1.39%）｜DIA 497.38（≈0.0%）｜IWM 266.55（-0.39%）｜VOO 669.30（-0.47%）｜XLK 164.43（-2.47%）</li>
+<li>半導體係今日主角，偏離全部 &gt;1%（gap flag）：NVDA 134.14（-5.16%）｜MU 755.71（-5.54%）｜AMD 476.45（-5.64%）｜TSM 342.06（-4.46%）｜STX 577.20（-5.64%）｜WDC 346.00（-5.58%）｜SNDK 85.30（-7.13%）｜SKHY 123.17（-6.24%）｜AMKR 30.34（-6.39%）｜DELL 337.94（-4.99%）｜INTC 56.87（-3.94%）｜SOXX 139.80（-5.23%）｜CRWV 52.74（-3.86%）｜BE 199.06（-5.53%）</li>
+<li>資金輪動去避風港：XLP 88.46（+1.38%）｜XLV 180.29（+1.25%）｜WMT 123.50（+1.51%）｜COST 1,045.00（+1.40%）｜MCD 284.50（+1.05%）｜LLY 1,334.00（+1.49%）｜CVX 208.06（+1.84%）｜XOM 158.90（+1.92%）｜XLU 43.02（+0.41%）｜XLF 55.24（+0.53%）｜RTX 206.90（+0.72%）｜UNH 350.30（+0.45%）｜IBB 222.20（+0.55%）</li>
+<li>判定：<strong>唔係純 macro-driven</strong> — VIX 只 18.05（+6.18%）、大盤跌 0.5%，但半導體跌 4~7% → 屬「政策＋事件」驅動嘅板塊輪動（晶片出口法案過眾議院、中國揚言反制、AI capex 見頂論），唔係系統性避險。</li>
+<li>數據品質註：Futu 延長時段 <code>prev_close</code> 欄 stale（係兩日前收市），所以一律用 <code>change_pct</code>／<code>pre_change_pct</code>（對 12-21 收市）計變化，冇用 prev_close 做基準。Source Futu snapshot（Tier-3，85%）。</li>
+<br>
+<h4 class="md-h">▶️ 歐股收市表現（12-22 收市）</h4>
+<li>STOXX 50 6,161.34（+0.02%）｜DAX 25,873.59（+0.34%）｜FTSE 100 10,776.22（+0.21%）｜CAC 40 8,265.14（+0.53%）</li>
+<li>歐股收市早於美盤前下殺，未反映晶片消息，全線微升。</li>
+<li>Source Yahoo Finance Chart API（Tier-1），21:20 HKT，age 15 分鐘。</li>
+<br>
+<h4 class="md-h">▶️ 美期方向 + 今日 Bias</h4>
+<li>ES/NQ 期指：Yahoo sidebar 期指欄解析失敗，未能直接驗證 → 用 ETF proxy：ES proxy SPY -0.48%｜NQ proxy QQQ -1.39%。（report_context 嘅 ES=F 7,416.00／NQ=F 28,171.00 係 06:30 HKT 舊 snapshot，+0.00% 無變化欄，只作上限參考。）</li>
+<li>VIX 18.05（+6.18%，日高 18.14／日低 17.46），未到 2 年 75 百分位 19.99（fearful 門檻）→ 避險升溫但未恐慌。</li>
+<li>信貸制度：HYG 距 60 日高位 -0.70%、距低位 +0.85%、HY/IG 0.7396 → <strong>calm / contained</strong>，無制度警示（唔係傳染型）。</li>
+<li><strong>Bias：bearish（短線，科技／半導體主導）</strong>，屬「指數分化」唔係全線崩：QQQ 領跌、Dow 持平、必需消費／醫療／能源造好。confidence 75%。</li>
+<br>
+<h4 class="md-h">▶️ 今日關鍵事件</h4>
+<li>🚨 政策：晶片出口法案獲眾議院通過（「Chip export bill clears House, Nvidia stock falls」）；中國斥美方管制「frenzy」並揚言反制（Yahoo headlines，Tier-3）。</li>
+<li>🚨 NVDA：黃仁勳向員工發備忘錄道歉、稱「all in」，市場讀成治理雜音；NVDA 盤前 -5.16%。</li>
+<li>MU 基本面：首季營收約 636.1 億美元創紀錄、本季指引 680 億；但毛利率持平 87% 未擴張、手機＋PC 只 +3%（低於預期 5%）；CEO 稱 2027 日曆年 HBM 已售罄、中國佔 2027 營收 &lt;10%、無中國客戶策略協議；$250 億紐約 HBM 封裝廠計劃。分析師分裂：Barclays $2,000 vs Freedom Broker 降至 $1,250。</li>
+<li>AI 主軸：高盛指 AI 資本支出增長 2027「見頂後減速」、對 NVDA 衝擊大於整體經濟；HSBC 稱 AI 情緒「從未如此負面」；Bloomberg 指 AI 借貸潮再 +1 兆美元並推高利率（Tier-3）。</li>
+<li>AI 需求側：OpenAI 11 月只增長 1%（Bloomberg）；Nvidia 客戶自研替代（數十億美元）成為最大競爭者。</li>
+<li>INTC 局部傳聞：報導指 Intel 取得中國科技巨頭逾 200 億美元 AI 晶片承諾（Tier-4，公司未確認，唔可當已成立利好）。</li>
+<li>能源／核電：Amazon 與 Vistra 簽 20 年、1,872 MW 核電協議（＋960 MW 項目、Beaver Valley 12 座反應堆研究）→ VST +6%、X-Energy 造好、AMZN 造好（Tier-3）。</li>
+<li>監管：印度查 Meta 禁競爭對手 AI agent 入 WhatsApp；NLRB 認定 Amazon 為 DSP 司機僱主、須與 Teamsters 談判；意大利查 Spotify/Google/TikTok VAT（Tier-3/4）。</li>
+<li>分析師：Citi 降 MSFT 目標至 $650 維持買入；Scott Galloway 認為數據中心反對聲有利 MSFT/META 多過 OpenAI/Anthropic。</li>
+<li>亞洲今日收市（同向偏空基調）：日經 61,013.6（-0.69%）｜台灣加權 38,667.49（-2.16%）｜KOSPI 5,173.41（-2.21%）｜上證 3,603.06（-0.58%）｜恒指 22,230.68（+0.07%）｜ASX 200 8,890.6（+0.17%）｜海峽 4,784.02（+0.20%）</li>
+<li>節慶觀點：多篇提「Santa Claus rally 隔 3 年可能回歸」（Tier-4 觀點，非數據）。</li>
+<br>
+<h4 class="md-h">▶️ 今晚經濟數據</h4>
+<li><strong>今日冇美國重磅數據</strong>：Yahoo 日曆今日只列歐洲／亞洲（芬蘭 PPI、瑞典 Consumer Confidence 91.2、英國 GDP Q3 QQ +0.6%、台灣出口訂單 +79.4%、意大利生產者價格等）。Source Yahoo calendar（Tier-3）。</li>
+<li>註：本週係 CPI→PPI→Michigan 通脹週模式；今日唔係數據日，今晚開市由「晶片法案＋AI capex 見頂」敘事主導。</li>
+<li>宏觀一覽（Tier-1）：10Y 5.02%｜2Y 4.86%（12-21 財政部 CSV，2Y-10Y 息差 +16bp）｜TNX 5.01%｜DXY 106.10｜WTI 84.32（+2.90%）｜金 3,597.9（-1.05%）｜BTC 45,168.14（+0.41%）</li>
+<br>
+<h4 class="md-h">▶️ 關鍵技術位</h4>
+<li><strong>SPX</strong>（12-21）：收 7,349.16（+0.66%）；當日區間 7,316.62–7,366.67；52 週高 7,844.52／低 6,316.91。</li>
+<li><strong>SPY</strong>：12-21 收 731.48（+0.56%），區間 728.35–733.45；盤前 727.97 → <strong>已跌穿當日低 728.35</strong>。下方支撐 724 一帶（<strong>推論</strong>，無當日數據支撑）→ 再下 52 週位 69.3%；阻力 733.45 → 742（前期重區，推論）。</li>
+<li><strong>QQQ</strong>：12-21 收 677.99（+0.01%），區間 672.93–681.60；盤前 668.58 → <strong>跌穿當日低 672.93</strong>，開市 gap 約 -0.65%（對上日低）。52 週高 761.53／低 553.45（52 週位 59.9%）；阻力 672.93（前低轉阻力）→ 681.60。</li>
+<li><strong>SOXX</strong> 盤前 139.80｜52 週高 218.17／低 100.04（52 週位 40.2%）；<strong>XLK</strong> 164.43｜當日區間 167.08–169.67。</li>
+<li>半導體個股 52 週位置：NVDA 18.6%｜AMD 67.3%｜MU 53.4%｜TSM 32.9%｜INTC 21.9%｜STX 38.9%｜WDC 31.1%｜SNDK 23.6%｜AMKR 5.2%｜SKHY 30.1%。</li>
+<li>⚠️ 註：技術位全部基於 12-21 收市區間（Tier-3）；盤前未形成正式區間，所以「支撐／阻力」＝上日區間＋推論，非實測。</li>
+<br>
+<h4 class="md-h">▶️ 模擬組合相關催化劑</h4>
+<p>sim 倉（12-22 盤前基準）：現金 $80,940.56｜股票市值約 $24,120｜總值約 $105,061｜未實現 -$171.80（現金佔 77%）</p>
+<br>
+<li><strong>NVDA</strong>（非 sim 持倉，watchlist）134.14 -5.16%：四重逆風（晶片法案＋中國反制＋黃仁勳道歉備忘錄＋客戶自研＋高盛 capex 見頂）。已跌穿 12-21 日低 140.19，價 134 遠低於均價 142.05 → 價 &lt; VWAP（Wyckoff 派發方向）。<strong>唔接刀</strong>。52 週低 118.25。</li>
+<li><strong>MU</strong> 755.71 -5.54%：基本面強（營收紀錄、HBM 2027 售罄、$250 億建廠）vs 毛利率持平 87%、手機/PC 只 +3%、目標價分裂。價低於 VWAP 796.12。屬預期分歧，非基本面瓦解。</li>
+<li><strong>AMD -5.64%｜INTC -3.94%｜TSM -4.46%｜SKHY -6.24%</strong>：隨半導體板塊同步，無個股獨立催化（INTC 200 億傳聞 Tier-4 未確認）。<strong>SOXX -5.23%、XLK -2.47%。</strong></li>
+<li><strong>WDC -5.58%｜STX -5.64%｜SNDK -7.13%</strong>：記憶體／HDD 群組；SNDK 幅度最大＋換手率 8.58%（投機籌碼最重），最易爆量。富國 $100 目標壓 SanDisk、NAND 價下滑。</li>
+<li><strong>DELL -4.99%｜AMKR -6.39%｜CRWV -3.86%｜BE -5.53%</strong>：AI 供應／neocloud 拼單跟跌（CRWV 係 neocloud 融資壓力主角；BE 無直接消息，屬拼單拉跌）。</li>
+<li><strong>AAPL</strong>（sim 2 股 @ 298.11）盤前 344.74 +0.80%｜未實現 +$93｜52 週位 84.1%｜量比 0.54（縮量）→ 未受半導體拖累；344.5–345 係留意回踩區（推論，用你 336–340 區間交易習慣對照）。</li>
+<li><strong>MSFT</strong>（sim 4 股 @ 387.46）460.21 +0.32%｜未實現 +$291｜今日 Citi 降目標 $650 維持買入；開市前價貼近均價 460.89（VWAP 線）。</li>
+<li><strong>GOOGL</strong>（sim 22 股 @ 349.58）287.86 -0.79%｜未實現 -$1,358（最大拖累）｜Gemini Helium 低成本好評係利好但唔救盤前；價仍低於均價 18%。</li>
+<li><strong>AMZN</strong>（sim 28 股 @ 257.97）268.75 -0.32%｜未實現 +$302｜核電協議＋Instinct AI agent 購物為結構性利好；NLRB 工會認定為監管壓力。</li>
+<li><strong>META</strong>（sim 4 股 @ 661.60）724.62 +0.29%｜+$252｜印度反壟斷調查為新聞風險；量比 0.89。</li>
+<li><strong>WMT</strong>（sim 12 股 @ 118.64）123.50 +1.51%｜+$58｜<strong>量比 0.62 縮量</strong> → 避風港輪動，唔係放量突破（唔符量比&gt;1.2 建倉條件）。</li>
+<li><strong>MCD</strong>（sim 6 股 @ 255.20）284.50 +1.05%｜+$176｜防守倉穩，量比 0.84。</li>
+<li><strong>IBKR</strong>（sim 20 股 @ 81.55）82.24 -0.95%｜+$14｜盤前跟金融類；量比 0.69。</li>
+<li><strong>防守性整體</strong>：XLP / XLV / XLU / XLF / CVX / XOM / RTX / UNH / LLY / COST 造好，但量比全線 0.5–0.9 → <strong>係縮量避風港，唔係建倉訊號</strong>。</li>
+<li><strong>倉位結構</strong>：77% 現金、股票倉僅 23% → 縮短交易週＋gap 未補，唔需要開市搶入場，等開市 30 分鐘睇 VWAP 同 gap 有冇回補。</li>
+<br>
+<h4 class="md-h">風險提示</h4>
+<li class="num">1. 指數「SPX +0.66%」係 12-21 舊數（age 1 日）；今日真信號係盤前 SPY -0.48%、QQQ -1.39%。</li>
+<li class="num">2. 晶片出口法案＋中國反制係今日最大 headline 風險，半導體／AI intraday 波動會放大；VIX 18.05 唔算恐慌，一旦消息爆波動擴張快。</li>
+<li class="num">3. 半導體已跌穿 12-21 區間低：屬 gap down ＋ 延續下跌風險，唔可當反彈機會（「唔接刀」規則）。MU 基本面強但市場質疑毛利率；INTC 200 億傳聞 Tier-4 未確認。</li>
+<li class="num">4. 假日縮短週：流動性薄、gap 易回補；盤前深度薄，唔好盤前落新倉單。</li>
+<li class="num">5. 數據品質：ES/NQ 期指今日解析失敗（只可用 ETF proxy，confidence 70%）；Futu prev_close stale（已改用 change_pct）；技術支撐屬上日區間＋推論。</li>
+<li class="num">6. 宏觀：10Y 5.02%、2Y-10Y 息差 +16bp（未倒掛）→ 利率仍高，估值敏感股唔加槓桿；VIX 升溫但信貸 contained，風險預算正常。</li>
+<li class="num">7. 來源：Tier-1 Yahoo Chart API / Treasury CSV；Tier-3 Futu snapshot / Yahoo headlines / 經濟日曆；Tier-4 Seeking Alpha、Benzinga 類（需交叉）。整體 confidence 75%。</li>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3088 · 2026-12-22 21:35 HKT</p>
+</footer>
+</body>
+</html>
