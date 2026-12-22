@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3089 — 研究報告 · 2026-12-22_22:43</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2842 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1869 項決策</span>
+      <span class="stat">145 項快照</span>
+      <span class="stat">828 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-22 22:43 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2026-12-22_22:43</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h2 class="md-h">研究報告 · 2026-12-22 22:33 HKT（美股正規時段已開市 ~6 分鐘）</h2>
+<br>
+<h3 class="md-h">0. 資料時效聲明（重要）</h3>
+<li>呢份報價 snapshot 係開市後只有 ~6 分鐘（ET 09:36）→ <code>volume_ratio</code>（今日顯示 16-32x）同 <code>intraday_position</code> <strong>唔係全日成交量訊號</strong>，只係開市極早段樣本，唔可以當「放量」用；全日量要等下晝／收市再覆核。</li>
+<li>以下分析重權重放喺：噚日收市結構（5d/20d、MA、支撐阻力、Volume POC）、overnight/gap 方向、bid/ask 一檔深度、VWAP 位置、同新聞催化劑。</li>
+<li>VIX 兩來源有小差異：macro_context 21:40 報 18.11（+6.53%）｜yfinance snapshot 17.56（+3.35%）→ 方向一致向上，水平仍遠低於 20（2年75百分位）。</li>
+<li>交易時段確認：<code>us_market_state.py</code> → REGULAR（美股已開市），09:36 ET。</li>
+<br>
+<h3 class="md-h">1. 制度背景（信貸制度 × VIX × 宏觀）</h3>
+<li><strong>信貸水平</strong>：HYG 距 60 日高位 −0.70%（門檻 −2%）→ 🟢 平靜；HYG 距 60 日低位回升 +0.85%（未達 2% 解除訊號）；HY/IG 比率 0.7396（60日高 0.7541）。</li>
+<li><strong>四象限</strong>：信貸平靜 × VIX 平靜（18.11 &lt; 20）→ <strong>正常格</strong>（預期回撤 −2.93%、回報 +0.82%）→ <strong>無制度警示，用正常風險預算</strong>。</li>
+<li><strong>傳染測試</strong>：今日半導體板塊爆（SOXX −5.4%、AMD −6.9%、SNDK −8.0%）但 HY 仍然平靜 → <strong>contained（包住）</strong> ✅ → 制度預期回撤用 −3.83%，<strong>唔係</strong> contagious 嘅 −11.70%（3倍）。解讀：呢個係<strong>板塊事件唔係信貸事件</strong>，唔好當系統性風險；但同一時間唔應該用「信貸平靜」做接刀理由。</li>
+<li><strong>預測未來 60 日回撤 −3.00%</strong>（模型無交易價值，只做 risk budget，唔可以做方向預測）。</li>
+<li><strong>宏觀</strong>：ES=F 7373（−0.56%）｜NQ=F 27751（−1.51%）｜VIX +6.5%｜10Y 殖利率 <strong>5.02%（+0.24%）</strong>。</li>
+<li>5.02% 十年息 → 高 PE 增長股嘅估值壓縮壓力最大：TSLA PE 427、BE 121、AMD 102 最敏感；PE 6-15 嘅 MU/NVDA/SKHY/GOOGL/JPM 相對耐壓。</li>
+<li>利率敏感度 beta：WMT rate −0.43、MCD −0.48、AAPL −0.20（高息對必需消費係順風）；MSFT +0.28、AMZN +0.35（AI 資本開支股逆風）。</li>
+<br>
+<h3 class="md-h">2. 今日催化劑（已核實來源）</h3>
+<li><strong>【核心】</strong> 美國參議院 12-20 一致通過限制中國取得先進 AI 晶片及設備嘅法案（Reuters / Bloomberg / CNBC / The Hill，Tier-3）；眾議院 12-21 一致通過 <strong>Export Controls Modernization Act</strong>（Guardian，Tier-3）。CNBC 明言：「Chip stocks fell in extended trading after the vote, with Nvidia and AMD both down more than 4%」→ <strong>今日半導體全線 −4~8% = 呢個法案嘅定價，唔係基本面突變</strong>。</li>
+<li><strong>板塊前置漲幅放大咗回吐幅度</strong>（20日）：NET +44.8%、BE +48.0%、CRWV +38.9%、WDC +40.3%、STX +33.8%、MU +34.6%、AMD +19.0%、SNDK +15.9% → 已跑咗一大段，法案係藉口做獲利回吐；呢啲名字屬「過度擴張」風險最高。</li>
+<li><strong>美光 Q1 FY27（12-17 公佈）</strong>：收入 $63.61B（上季 $54.23B，去年同期 $13.64B）→ 創紀錄；本季指引 $68B 高於預期；HBM 2027 年已售罄（CEO）；2027 供應 &gt;80% 已鎖；紐約 $25B HBM 封裝廠；中國占 2027 營收 &lt;10%、無中國策略協議。</li>
+<li>但：調整後毛利率 87% <strong>持平未擴張</strong>；手機/PC 只 +3%（低於預期 5%）、消費者對記憶體加價有反彈；Bloomberg Intelligence「唔會見到 multiple expansion，要靠回購」；目標價分歧極大（Barclays $2,000 vs Freedom Broker $1,250；Argus 減 $300 但仍睇 50% upside）。</li>
+<li>PE 6.8（TTM）→ 市場用「週期股」而唔係「成長股」定價，明顯唔信 87% 毛利率可持續。</li>
+<li><strong>NVDA 多重逆風</strong>：Goldman「AI capex growth 2027 見頂後減速，對 Nvidia 嘅衝擊大於經濟本體」；Michael Burry 已退出 NVDA 空倉、重押空 PLTR（$500B 估值）；黃仁勳為數週風波向員工致歉；大型 AI 客戶自研替代方案；neocloud 融資壓力；Trump 持股審查新聞（政治雜音）。利好反面：Nebius $778M 以色列 AI 運算單、Aptiv Jetson 合作、Ibiden 稱 2035 只剩少量產能。</li>
+<li><strong>Intel 潛在轉機</strong>：中國科技巨頭 AI 晶片承諾超 200 億美元（「China AI Chip Pledges Top 2 Million」）；但股價今日仍 −4.56%、Jim Cramer 已清倉（$95 認購新股 → $58.8，−38% 自稱最差失誤）。</li>
+<li><strong>AMD</strong>：Seeking Alpha 指 AMD 屬「AI 資產負債表危機」另一受害者、OpenAI 貸款條件趨嚴；同日 HCLTech 開 AMD AI Factory Hub（中性）；Broadcom 一週 +15%（Anthropic 槓桿）屬行業輪動對比。</li>
+<li><strong>Amazon</strong>：與 Vistra 簽 20 年、1,872MW 核電協議（X-Energy 亦受惠，Vistra +5~6%、Amazon 造好）；AWS $1B AI 投資；Amazon-Instinct 代理式商務（結帳要走 Alexa）→ 利好主線扎實。</li>
+<li><strong>Alphabet</strong>：Gemini Helium 每 token 成本「遠低於 Anthropic Opus」→ 12-21 股價跳漲；Opera 續簽搜尋分發協議；LG 汽車軟件合作。逆風：意大利 VAT 調查、AI 出口規則風險。</li>
+<li><strong>Meta</strong>：印度監管就 WhatsApp 封鎖競爭對手 AI 代理展開審查；無投票權股票治理質疑；「AI 資本開支同時推高利率」論述（建廠成本上升）。</li>
+<li><strong>Microsoft</strong>：GitHub 行 20+ frontier models（開發者業務唔靠 OpenAI）；7 大基金買 Akamai（非微軟關聯）報導。</li>
+<li><strong>CRWD</strong>：前 Cisco CEO Chambers「AI 網絡安全係我 top pick」（指 Palo Alto 受惠最多）→ 題材情緒偏正；今日 −1.41% 屬跟大市。</li>
+<li><strong>防禦面</strong>：今日轉綠嘅係 XLP(+1.04%)、XLV(+1.21%)、XLU(+0.32%)、XLF(+0.33%)、COST(+1.47%)、CVX(+1.47%)、XOM(+1.61%)、MCD(+1.30%)、LLY(+1.30%)、WMT(+0.82%)、RTX(+0.61%)、UNH(+0.31%) → <strong>一根好清晰嘅防禦輪動日</strong>。</li>
+<br>
+<h3 class="md-h">3. 板塊輪動判讀</h3>
+<li>紅：XLK −2.53%、SOXX −5.38%、QQQ −1.39%、XLI −0.27%、XLB −0.04% → 增長/晶片被斬。</li>
+<li>綠：XLV +1.21%、XLP +1.04%、XLRE +0.38%、XLF +0.33%、XLU +0.32%、XLC +0.26%、XLY +0.21%。</li>
+<li>指數：SPY −0.54%（727.53，intraday 0.7% 近低位、bid/ask 2.12 買方較厚）、DIA −0.02%（抗跌）、IWM −0.31%、MDY −0.34%、VOO −0.54%。</li>
+<li>判斷：SPY 只跌半個百分比但 QQQ 跌 1.39%、SOXX 跌 5.4% → <strong>跌幅集中喺 AI/晶片，屬輪動唔係全面避險</strong>；VIX 只 17.5-18（+3~6%）唔算恐慌。</li>
+<li>傳染結論：<strong>contained</strong>（HY 平靜），預期回撤 −3.83% budget；唔應噹傳染（−11.70%）處理。</li>
+<li>資金方向：DIA 幾乎平、防禦股綠 → 資金「班師回朝」去價值/防禦，同三桶現金框架「防禦性分散 25-35%」一致。</li>
+<br>
+<h3 class="md-h">4. 持倉逐隻（8 隻，按倉位權重；portfolio.json avg_cost + 現價計）</h3>
+<li><strong>AMZN 28sh @ 均價 $257.97 → 現 $269.91（+4.6%），倉位權重 31.3% 股票部分 / 7.14% 總資產</strong></li>
+<li>52wk 位置 81.0%｜5d +6.45%｜20d +9.24%｜趨勢 60/100（多頭）｜MA10 $256.71、MA20 $256.28（價喺線上）、MA50 $256.74</li>
+<li>今日 +0.11%（gap +0.42%、intraday 1.7%、VWAP 270.35 價微低於 VWAP、bid_ask 0.16 早期深度薄）</li>
+<li>催化：Amazon–Vistra 20年 1,872MW 核電 + AWS $1B AI + 代理式商務 → 基本面完好</li>
+<li>結論：<strong>HOLD</strong>。距 52wk high 287.2 尚有 6%；加倉唔追（52wk 81%）；防守錨：$250 支撐 28x、$245 19x；MA20 256 失守即減倉。</li>
+<li><strong>GOOGL 22sh @ 均價 $349.58 → 現 $287.43（position −17.8%），權重 26.4% 股票 / 6.06% 總資產 — 全倉最大虧損（未實現約 −$1,320）</strong></li>
+<li>52wk 19.1%（深度低位）｜PE 15.0（便宜）｜5d +8.84%、20d +9.37%｜趨勢 45/100 中性｜MA10 275.57、MA20 280.82 &lt; 價、MA50 296.26 &gt; 價</li>
+<li>今日 −0.94%（gap −1.02%、VWAP 288.12 價低位、intraday 24.1%、<strong>bid_ask 6.57：bid 46 手 vs ask 7 手，買盤支撐厚</strong>）</li>
+<li>催化：Gemini Helium 成本優勢、Opera 續約、LG 汽車；逆風：意大利 VAT 調查、AI 出口規則</li>
+<li>結論：<strong>HOLD</strong>。已由低位反彈約 9%；MA50 296.26 係第一道真實阻力（技術阻力表 $295 9x）；到 295-300 區可考慮減 1/3 降集中度（低於均價 → 唔急，等反彈到 MA50 再算）。跌穿 275（MA10）風險升。</li>
+<li><strong>META 4sh @ 均價 $661.60 → 現 $726.53（+9.8%），權重 12.0% 股票 / 2.77% 總資產</strong></li>
+<li>52wk 79.8%｜20d <strong>+28.82%</strong>（&gt;25% 過度擴張）｜5d +9.61%｜趨勢 70/100</li>
+<li>MA10 678.20（價高過 MA10 7%）→ 離線遠、回調風險高｜今日 +0.56%、gap +1.04%、intraday 15.2%、bid_ask 1.12 平衡</li>
+<li>逆風：印度 WhatsApp AI 代理反壟斷審查、無投票權股治理、AI capex 碰上 5% 利率</li>
+<li>結論：<strong>HOLD 唔加</strong>。20d +29% + 價離 MA10 7% → 唔應新加；如要控集中度，可等回調到 MA10 678 區間再 TRIM 1 股。止蝕錨：$660 支撐 6x。</li>
+<li><strong>MSFT 4sh @ 均價 $387.46 → 現 $457.28（+18.0%），權重 7.6% 股票</strong></li>
+<li>52wk 52.0%｜20d −5.32%（弱）｜趨勢 30/100（空頭）｜MA10 443.92 &lt; 價、MA20 461.27 &gt; 價、MA50 500.31 &gt;&gt; 價</li>
+<li>今日 −0.32%、VWAP 459.74 價低 −0.54%、bid_ask 0.59（賣方稍重）</li>
+<li>結論：<strong>HOLD</strong>（趨勢修復未完；MA50 500 前唔加）。近價支撐睇 MA10 444。</li>
+<li><strong>MCD 6sh @ 均價 $255.20 → 現 $285.20（+11.7%），權重 7.0% 股票</strong></li>
+<li>52wk 54.7%｜PE 22.6｜息率 2.61%｜趨勢 40/100｜MA10 282.58、MA20 281.38（今日 +1.3% 已收服兩條線）</li>
+<li>今日 +1.30%、gap +1.42%、intraday 3.2%、bid_ask 0.5（bid 100 vs ask 200）</li>
+<li>防守輪動受益；支撐 $270（28x）、$265（22x）</li>
+<li>結論：<strong>HOLD／防守桶核心</strong>。收市企 281 之上就係修復；跌穿 270 減倉。</li>
+<li><strong>IBKR 20sh @ 均價 $81.55 → 現 $82.54（+1.2%），權重 6.9% 股票</strong></li>
+<li>52wk 55.3%｜20d +16.63%｜趨勢 60/100｜MA10 78.61、MA20 77.49（價企線上）</li>
+<li>今日 −0.60%｜intraday 97.3%（近高位）｜bid_ask 44.0 但 <strong>bid 220 vs ask 5 → 單邊極薄，深度數字唔可信</strong></li>
+<li>順風：5% 利率＋高波動 = 利息收入/成交量升；逆風：年化波動 46.7%（全倉最高）</li>
+<li>結論：<strong>HOLD</strong>。跌穿 MA10 78.6 收緊止蝕。</li>
+<li><strong>WMT 12sh @ 均價 $118.64 → 現 $122.66（+3.4%），權重 6.0% 股票</strong></li>
+<li>52wk 63.5%｜20d −4.92%｜趨勢 10/100（空頭，全倉最差）｜MA10 122.73、MA20 125.84 &gt; 價｜今日 +0.82% 防守反彈</li>
+<li>VWAP 123.31（價低於）｜bid_ask 0.18（賣方重）</li>
+<li>結論：<strong>HOLD</strong>。支撐 $112（15x）、$106（13x）；企返 MA20 125.8 之前唔加。</li>
+<li><strong>AAPL 2sh @ 均價 $298.11 → 現 $343.84（+15.3%），權重 2.8% 股票（細倉）</strong></li>
+<li>52wk 85.6%（近一年高位）｜PE 38.3｜趨勢 30/100｜MA10 338.18 &lt; 價、MA20 344.87 &gt; 價、MA50 345.60 &gt; 價</li>
+<li>今日 +0.53%、gap +0.89%、VWAP 344.79（價 −0.28%）、intraday 14.7%、bid_ask 0.22（bid 20 vs ask 93 賣方重）</li>
+<li>弱項：Vision Pro「nobody really buying」、wearables 缺新 hit</li>
+<li>結論：<strong>HOLD</strong>。守住 $340（19x，POC $340）；要收服 344.9 MA20 + 345 MA50 先講突破；止蝕錨 340。</li>
+<li><strong>組合層面</strong>：現金 $80,940.56（總值 $105,048 → 現金 77.1%）、股票 $24,108。未實現 PnL −$184、已實現 +$5,890。VaR95 −0.49%、VaR99 −0.64%、平均相關 0.28。集中度：AMZN+GOOGL = 57.7% 股票倉 → 係主要風險點。今日 AI 回調對持倉直接損傷細（持倉只有 META/MSFT 沾 AI capex，AMZN 有核電利好支撐）→ <strong>今日主要係機會成本而唔係持倉虧損</strong>。</li>
+<br>
+<h3 class="md-h">5. 今日 &gt;2% 波動股逐隻判讀（研究，唔係執行）</h3>
+<li><strong>AMD −6.91%（$470.07）</strong>｜52wk 59.9%｜PE 102｜gap −5.14%｜intraday 18.6%｜VWAP 477.01 價低 −1.45%｜bid_ask 4.0（bid 100 vs ask 25）｜20d +19% 已跑</li>
+<li>法案定價 + 「AI 資產負債表危機」論述 + OpenAI 貸款條件收緊。<strong>跌勢第二日、gap 向下、價近低位 = falling knife 區 → 唔接刀</strong>。要收市企返 $475-480 之上（支撐 475 7x）先算企穩。</li>
+<li><strong>SNDK −8.01%（$84.49）</strong>｜52wk 20.8%｜PE 5.38｜gap −7.19%｜intraday 17.1%｜turnover 1.17%（極重型換手，成交量 13M）｜bid_ask 0.71</li>
+<li>Wells Fargo $100 目標壓 + NAND 價跌 + DRAM 分化（美光相對健康）；量價負面 + 價低 = 派發（distribution）。<strong>唔接刀</strong>；等量縮＋回升先睇。</li>
+<li><strong>MU −5.80%（$753.61）</strong>｜PE 6.8｜52wk 48.7%｜gap −5.11%｜VWAP 761.60（價 −1.05%）｜bid_ask 0.29（ask 34 vs bid 10）｜20d +34.6%</li>
+<li>業績係「好消息唔升」→ 87% 毛利率質疑 + 消費端反彈 + multiple 唔擴張。基本面紀錄強但估值靠回購唔靠倍數 → 屬「優秀基本面 + 壓縮估值」；今日 −5.8% 跟隨法案。<strong>HOLD／觀望，唔接刀</strong>；$725-730（MA20 725.76）睇承接。</li>
+<li><strong>SKHY −5.79%（$123.77）</strong>｜PE 6.1｜52wk 22.3%｜gap −6.12%｜bid_ask 8.3（bid 166 vs ask 20，買盤厚）｜intraday 79.6%（反彈至高位）｜VWAP 124.41</li>
+<li>DRAM/HBM 已預訂至 2029 屬長期正面，但今日同樣被法案斬；bid 邊厚係唯一好特徵。<strong>觀望，唔接刀</strong>。</li>
+<li><strong>INTC −4.56%（$56.50）</strong>｜PE 負｜52wk 19.4%｜gap −3.40%｜bid_ask 2.77（bid 460 vs ask 166 厚）｜intraday 38.8%</li>
+<li>中國 200 億 AI 晶片承諾屬潛在利好但市場唔信／已定價（Cramer 已清倉）。<strong>觀察，唔追</strong>。</li>
+<li><strong>WDC −4.35%（$350.50）</strong>｜PE 13.6｜52wk 28.6%｜20d +40.3%｜gap −4.01%｜bid_ask 1.55 — 「一週 +16% 靠 Trump-Xi 晶片談判、今日回吐」→ 純政策頭寸；<strong>回吐日，唔接刀</strong>。</li>
+<li><strong>STX −5.11%（$580.43）</strong>｜PE 30.5｜52wk 35.3%｜20d +33.8%｜gap −5.34%｜bid_ask 1.2 — 同類；<strong>觀望</strong>。</li>
+<li><strong>TSM −4.09%（$343.40）</strong>｜PE 23.3｜52wk 25.2%｜gap −4.28%｜intraday 81.8%｜bid_ask 0.37（賣方較重）— 中美晶片管制波及；<strong>觀望</strong>。</li>
+<li><strong>DELL −4.95%（$338.06）</strong>｜PE 14.25｜52wk 47.1%｜gap −3.84%｜intraday 10.2%｜bid_ask 0.80 — 20d +27.9% 已跑，今日回吐；<strong>觀望</strong>。</li>
+<li><strong>AMKR −6.33%（$30.36）</strong>｜PE 12.2｜52wk <strong>2.1%（近 52 週幾乎最低）</strong>｜gap −5.95%｜bid_ask 3.45（bid 300 vs ask 87 厚）｜VWAP 30.52 — 52wk 位置 2.1% = 深價受損股；跌穿 $30 支撐 6x 唔遠，<strong>唔接刀（深價唔等於平）</strong>；$29-30 係要睇嘅承接區。</li>
+<li><strong>BE −5.01%（$200.16）</strong>｜PE 121｜20d <strong>+48.0%</strong>｜gap −4.60%｜intraday 76%｜bid_ask 0.45 — 20日 +48% = 超擴 + 高 PE；<strong>過度擴張風險第一，唔加</strong>。</li>
+<li><strong>CRWV −2.95%（$53.24）</strong>｜PE 負｜5d <strong>+38.7%</strong>｜52wk 15.7%｜gap −3.14%｜bid_ask 32（bid 32 vs ask 1 但薄）— neocloud 融資壓力 = credit_regime 提過嘅 contained 例（CDS 爆但 HY 平靜）；高空概念；<strong>唔接</strong>。</li>
+<li><strong>NET −0.81%（$394.76）</strong>｜PE 負｜52wk <strong>98.6%（歷史新高）</strong>｜5d +27.75%｜intraday 90.3%｜bid_ask <strong>0.02</strong>（bid 2 vs ask 100）— 最極端過擴張、賣壓壓倒；<strong>唔好接</strong>。</li>
+<li><strong>XLK −2.53%（164.33）</strong>｜52wk 49.7%｜MA50 170.7 &gt; 價 → 板塊受壓但結構中性，唔當買點。</li>
+<li><strong>CRWD −1.41%（$252.5）</strong>｜52wk 82.9%｜20d +11.6%｜bid_ask 2.0（bid 200 vs ask 100）｜AI 網絡安全題材 top-pick 論述 → <strong>觀察，唔追高</strong>。</li>
+<li><strong>CAT −1.99%（$569.87）</strong>｜52wk <strong>11.0%</strong>｜5d +9.25%｜gap −2.88%｜intraday 95.3%｜bid_ask 0.4 — 深價股 + gap 跌；<strong>唔接刀</strong>，等五日線修復。</li>
+<li><strong>AAL −1.77%（$11.94）</strong>｜52wk 21.2%｜PE 負｜趨勢 15/100｜bid_ask 0.79｜turnover 0.34% — MA10 12.21／MA20 12.36／MA50 12.60 全在上（空頭排列）→ <strong>唔接</strong>。</li>
+<li><strong>GS −1.10%（$811.70）</strong>｜52wk 11.7%｜PE 11.7｜20d +3.80%｜MA20 812.12 → 價企中樞；bid_ask 0.32 — 金融受 5.02% 息環境順風但今日小跌；<strong>觀察</strong>（防守桶候選，未有突破）。</li>
+<li><strong>TSLA −0.79%（$388.44）</strong>｜PE 427｜52wk 52.9%｜intraday 94.9%｜gap −1.27%｜bid_ask 1.12 — 中國汽車禁令成本風險 + PE 427 → <strong>唔接</strong>。</li>
+<li>反方向堅：AAPL +0.53%、META +0.56%、AMZN +0.11%、MSFT −0.32%。</li>
+<br>
+<h3 class="md-h">6. 新倉 setup 候選（只列「回踩強支撐 + 非 falling knife」）</h3>
+<li>前提：今日係開市 6 分鐘極早段 → 只能做 pre-screen，8 綠檔真正驗證要等 30 分鐘後覆核。</li>
+<li><strong>首選觀察：MCD（$285.2）</strong> — 已重回 MA20 281.38；防守輪動；息率 2.61%；rate beta −0.48（高息順風）；唯 52wk 54.7% 唔平；支撐 270（28x）。收市企 281 之上 → 可考慮；否則等 270。</li>
+<li><strong>次選：RTX（$206.66）</strong> — 趨勢分數 70/100（全 watchlist 最高之一）、20d +8%；MA10 202.5 / MA20 201.4 / MA50 197.4 全向上；支撐 195（33x）/200（32x）；國防（地緣多事）。<strong>屬「可分批入」候選</strong>，但現價 206.7 已 52wk 66.7% → 只可等回踩 MA10 202.5。</li>
+<li><strong>XLV / XLP / XLU</strong> — 今日修復日 +1.21/+1.04/+0.32%，但趨勢分僅 15/10/55，XLV 5d −0.19%、XLP 5d −2.01% → 只係 rebound 唔係轉勢；要趨勢分 &gt;45 先轉真正買點。</li>
+<li><strong>LLY（$1,331.55）</strong> +1.3% 但趨勢 10/100、五/二十日均負 → 唔算 setup。<strong>COST（$1,045.75）</strong> +1.47% 收復 MA50 1047.5 邊緣、但 20d −6.5%、PE 47.7 → 只觀察。</li>
+<li><strong>CVX / XOM</strong> +1.47/+1.61%，52wk 69.6/59.9%，趨勢 30/100，bid_ask 0.15 薄 → 日內輪動，觀察。</li>
+<li><strong>剛喺 52 週新低附近仍跌：CAT / GS / AMKR / INTC</strong> → 「深價唔等於平」：要 MA10 轉平 + 量縮 + 收市企線上先算。</li>
+<li><strong>結論：今日冇一個完全通過 8 綠檔嘅新 BUY；最值得備名係 MCD（守 281）同 RTX（回踩 202.5）；其餘只入觀察表。</strong></li>
+<br>
+<h3 class="md-h">7. 風險預算 &amp; 紀律</h3>
+<li>制度格：正常（−2.93% 回撤 / +0.82% 回報）｜模型預測 −3.00%｜傳染判定 contained（−3.83% budget）→ 用正常 risk budget，無系統減倉需要。</li>
+<li>單一最大風險：<strong>GOOGL 26.4% 股票倉 + 未實現 −$1,320</strong>；加 AMZN 31.3% → 兩者 57.7%（平均相關 0.28）；20d 已 +9% 反彈 → MA50 296 係較好嘅減倉點。</li>
+<li>估值壓力：10Y 5.02% 推高折現率 → 倉內 PE 最高：AAPL 38.3、MSFT 23.9、META 24.8；低 PE 防守：GOOGL 15.0、AMZN 21.8、WMT 46.8（貴）。</li>
+<li>紀律：<strong>唔接刀</strong>（AMD/SNDK/MU/SKHY/AMKR/BE/CRWV/NET/DELL/TSM/STX/WDC 今日全係「第二日跌 + gap 向下 + 早段近低位」）；放量後縮量 → 止蝕收緊；止蝕用 DAILY ATR×2.5 + 移動止蝕；真倉操作要 confirm 先落。</li>
+<li>三桶現金框架：現金 77.1% 高 → 唔建議用晒；T-bill 50-60%、防禦 25-35%、業績後 15-20%。</li>
+<li>觀察觸發：VIX 由 5d −28.7% 回彈到 17.5-18 → 低水平上升；VIX&gt;20 就改「攻勢減速」模式（但信貸仍平靜 → 唔係制度警示）。</li>
+<li>時效聲明：所有價格係 22:36 HKT（09:36 ET）早段 snapshot；全日量／盤中方向要 30 分鐘後同收市覆核先落實際決策。</li>
+<br>
+<p>--- EN: Chip export control bills (Senate 12-20, House 12-21) repriced semis -4~8% today; AI complex pullback after 20d +30~48% runs; credit regime calm/contained (HYG -0.70% from 60d high) → normal risk budget; clear defensive rotation (XLV/XLP/COST/MCD/CVX/XOM/LLY green, XLK/SOXX red). All 8 holdings HOLD; no new BUY passes 8-green (early-session 6-min data unreliable); watch MCD (reclaimed MA20 281) and RTX (trend 70/100, pullback to MA10 202.5). GOOGL = largest unrealized loss -$1,320 at 26.4% of equity; trim zone near MA50 296. No knife-catching on AMD/SNDK/MU/SKHY/AMKR/NET/CRWV/BE/DELL/TSM/STX/WDC. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3089 · 2026-12-22 22:43 HKT</p>
+</footer>
+</body>
+</html>
