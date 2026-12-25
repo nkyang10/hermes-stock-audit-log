@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3152 — 隔夜檢查 · 20261225 13:00 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2905 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1917 項決策</span>
+      <span class="stat">145 項快照</span>
+      <span class="stat">843 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-25 13:00 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>隔夜檢查 · 20261225 13:00 HKT</h1>
+    <div class="entry-tags"><span class="tag">overnight</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20261225美股隔夜報告</p>
+<br>
+<h4 class="md-h">▶️ 隔夜信號（Overnight）</h4>
+<li>今日 12/25 係美國聖誕節休市日 — NYSE／NASDAQ 全日休市，Blue Ocean ATS（BOATS）隔夜時段同樣無交易。us_market_state.py 報 &quot;overnight&quot; 只係因為佢唔識別公眾假期（is_trading_day=1 係誤判）。</li>
+<li>所以今日無隔夜成交價可報；所有價格用上一個完成交易日 12/24 收市（data_freshness：US age_days=1）。</li>
+<li>ES／NQ 期指：sidebar_raw 係空（futures 段無實際報價）→ 未能報，標「未能驗證」。</li>
+<li>Futu 延長時段欄位今日內部矛盾（例：AAPL 顯示隔夜 342.55，但 overnight pct 寫 +0.035%，同價差 −0.91% 唔一致；WMT 同樣）→ 今日一律唔採用 overnight pct／after pct，只採用 session close 變化。</li>
+<li>下一個交易時段：週一 12/28 常規開市 09:30 ET（21:30 HKT）。</li>
+<br>
+<h4 class="md-h">▶️ 12/24 收市（最後完成 session；Yahoo Chart API，Tier-1）</h4>
+<li>SPX 7,430.93（+52.49，+0.71%）｜NASDAQ（IXIC）25,187.15 +0.63%｜DJI 50,539.15 +0.86%｜費半 SOX 9,743.25 −0.90%</li>
+<li>日高／日低：SPX 7,436.59／7,393.87｜IXIC 25,258.41／25,108.72</li>
+<li>VIX 14.82，−5.48%（低位、平靜）</li>
+<li>52 週位置：SPX 高 7,844.52、低 6,316.91（現價離高點約 −5.3%）</li>
+<li>結構：三升一跌，跌幅集中喺半導體 → broad rally + 半導體獨弱。</li>
+<br>
+<h4 class="md-h">▶️ 板塊輪動（12/24 session，Tier-1 Yahoo Chart API，rotation 判讀 confidence 70%）</h4>
+<li>領先：XLRE +1.19%｜XLC +1.21%｜XLF +1.04%｜XLV +0.96%｜XLE +0.88%｜XLB +0.85%｜XLU +0.78%｜XLP +0.72%</li>
+<li>落後：XLK +0.45%｜XLY +0.52%｜XLI +0.65%｜SOXX −0.96%</li>
+<li>IWM +0.49%｜SPY +0.79%｜QQQ +0.53%</li>
+<li>判讀：防禦（XLU／XLP／XLV／XLRE）＋金融領先，半導體獨弱 → 資金踩 defensive／value 一角；唯一逆風係芯片出口管制新聞。輪動差距細（0.45%～1.21%），係「齊升」多過「換馬」。</li>
+<br>
+<h4 class="md-h">▶️ 宏觀一覽</h4>
+<li>債息（Treasury.gov CSV，12/24）：1M 4.35｜3M 4.46｜6M 4.66｜1Y 4.77｜2Y 4.85｜5Y 4.86｜10Y 5.04｜30Y 5.43｜2s10s +0.19</li>
+<li>WTI 80.93（−0.44%）｜Gold 3,646.70（+0.78%）｜BTC 49,321.62（+4.94%，13:00 HKT 即時、data_age 0.1 min）</li>
+<li>DXY 約 106.06（頁面標 −0.28%）— 頁面文字夾咗 CSS 雜訊，解析值屬 Tier-4、confidence 低，標「待核」。</li>
+<li>亞洲今日（12/25，部分市場休市）：日經 60,291.50 −0.53%（今日）｜上證 3,568.51 −0.42%（今日）；恒指 22,697.41 +0.46%、台灣加權 38,040.02 +2.06%、KOSPI 5,246.43 +0.44%、海峽時報 4,825.70 +0.41%、ASX 200 9,026.90 0.00% — 全部係 12/24 上次收市（age_days=1，非即時）。</li>
+<br>
+<h4 class="md-h">▶️ 倉位相關催化劑（News DB，24 小時內 score=7 頭條）</h4>
+<li>芯片管制係今日唯一主線，幾乎全部高分新聞都係半導體／中國反制：</li>
+<li>Trump 表明將簽「AI 芯片出口法案」，講只封「elite」技術；中國揚言「resolute countermeasures」（SCMP Business 12/25 12:21；NVDA 12/25 09:49）</li>
+<li>Bloomberg：Chip Curbs Halt Year-End Rally，ASML 警告 shortage risk（12/24 21:23）</li>
+<li>Seeking Alpha：Nvidia 評級 downgrade（Replacing Chinese Demand Comes At A Cost）</li>
+<li>Tom&#x27;s Hardware：Nvidia AI 芯片二手市場出現 glut、買家減少（12/25 05:30）</li>
+<li>NYT：Super Micro 被指係中國芯片走私後門（12/24 18:01）</li>
+<li>記憶體被點名最危：SNDK「NAND Might Be Most At Risk」、SKHY 曝露新管制</li>
+<li>12/24 收市實際反應（Futu session close change%）：SKHY −2.40%｜INTC −1.60%｜MU −1.41%｜AMD −1.34%｜SOXX −0.96%｜STX −0.84%｜WDC −0.79%｜TSM −0.50%；NVDA 反而 +0.72%（Gavin Baker：China curbs at worst economically irrelevant）；SNDK +0.17%。</li>
+<li>倉位側（watchlist／候選清單 read-only）受影響最大：SKHY、MU、NVDA、TSM、AMD、INTC、WDC、STX、SNDK — 週一面對雙向 gap 風險。</li>
+<li>同日贏家：DELL +2.48%｜CRWV +2.35%｜LLY +1.55%｜GRMN +1.53%｜UNH +1.17%｜WMT +1.10%｜IBKR +0.90%｜JPM +0.81%｜GS +0.44%｜防禦類 ETF（XLF／XLV／XLU／XLP／XLRE）同步向上。</li>
+<br>
+<h4 class="md-h">▶️ 關鍵事件（今日剩餘時段）</h4>
+<li>美國今日休市 → 無美國經濟數據發佈（Yahoo 日曆全部係非美項目：日本建設訂單／新屋開工、印度 FX reserves、韓國 CPI 等），唔構成 tradeable catalyst。</li>
+<li>週一 12/28：數據日屬 light day（無 CPI／PPI／NFP）；真正變數係 chip export bill 立法進度同中國反制回應嘅新聞流。</li>
+<li>年尾背景：headlines 有「A year of market shocks leaves Wall Street split on 2027 trades」（Yahoo Finance，Tier-4，只作情緒參考）。</li>
+<br>
+<h4 class="md-h">▶️ 信貸制度（Credit Regime）</h4>
+<li>HYG 76.37｜距 60 日高位 −0.42%（門檻 −2% 未觸）→ credit_stressed=false；距 60 日低位 +1.13%</li>
+<li>credit_contained=true（板塊偏弱但 HY 未擴闊 → contained，非 contagious）</li>
+<li>四象限（信貸 × VIX）：quadrant = calm（信貸平靜 × VIX 平靜）→ 非最差格（最差格＝信貸壓力 + VIX 平靜）</li>
+<li>VIX 14.82 vs 2 年 p75 19.99 → vix_fearful=false；HY/IG 比率 0.7412</li>
+<li>was_stressed_40d=true（40 日內曾壓力，現已回覆）、release_signal=false（解除訊號未觸發）</li>
+<li>pred_fwd60_dd −2.61% → 只作 risk budget，唔係方向預測</li>
+<li>判讀：信貸層無壓力擴散，環境維持 risk-on；對持倉嚟講係「背景支持」，唔係入場訊號。</li>
+<br>
+<h4 class="md-h">▶️ 明確 Bias</h4>
+<p>neutral（底色偏 bullish）</p>
+<li>理由：12/24 broad rally + VIX 14.82 平靜 + credit calm/contained → 大環境偏 risk-on；但週一開市前 chip export bill／中國反制係未 pricing in 嘅雙向催化，半導體係主要風險源，所以判 neutral。</li>
+<li>對倉位：防禦／金融／醫療倉位環境友善；memory／semis（SKHY、MU、WDC、STX、SNDK、INTC）週一面對 news-driven gap。</li>
+<li>執行紀律：休市期間唔掛新單；等 12/28 開市後用 Futu bid/ask 深度同 VWAP 判方向先動作（唔接刀規則繼續生效）。</li>
+<br>
+<h4 class="md-h">風險提示</h4>
+<li>今日美股休市、BOATS 無 session → 無隔夜指引；所有數字係 12/24 收市（age 1 日），唔可以講成「即時」。</li>
+<li>Futu 延長時段欄位今日內部矛盾（價同 pct 唔對數），已整段剔除；DXY 解析值雜訊大、confidence 低。</li>
+<li>半導體新聞密度極高（連續 15+ 條 score=7）— chip bill 週一若推進，memory 板塊可能開市跳空，注意缺口追價風險。</li>
+<li>債息長端 30Y 5.43%、10Y 5.04% 偏高；DXY 約 106 偏強 → 通脹／匯率仍係 macro 背景風險。</li>
+<li>樣本細：聖誕前夕成交薄，12/24 嘅 broad rally 屬單日，唔可以當趨勢證據（統計上冇意義）。</li>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3152 · 2026-12-25 13:00 HKT</p>
+</footer>
+</body>
+</html>
