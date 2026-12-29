@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3197 — 隔夜檢查 · 20261229 13:00 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 2950 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1949 項決策</span>
+      <span class="stat">145 項快照</span>
+      <span class="stat">856 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2026-12-29 13:00 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>隔夜檢查 · 20261229 13:00 HKT</h1>
+    <div class="entry-tags"><span class="tag">overnight</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20261229美股隔夜報告</p>
+<br>
+<p>（HKT 13:00 / ET 00:00 — 美股 regular 已收市，BOATS 隔夜時段行緊；距開市約 9.5 小時）</p>
+<br>
+<h4 class="md-h">▶️ 隔夜信號（Overnight）</h4>
+<li>ES/NQ 期指：script output 嘅 futures 欄位只有標籤冇報價（Yahoo sidebar 抽唔到數），<strong>期指點數未能驗證</strong>。改用 SPY／QQQ 隔夜報價做代理（Futu, Tier-3）。</li>
+<li>SPY 隔夜 $738.74，較 regular 收市 $738.58 偏離 +0.02%；QQQ $679.26，較收市 $678.67 偏離 +0.09% → 兩者都 &lt;0.1%，隔夜資金無方向、純觀望。</li>
+<li>隔夜個股（Futu overnight，相對收市）：CRWV +1.52%、SKHY +0.79%、BE +0.67%、WDC +0.56%、SNDK +0.42%、DELL +0.41%、MU +0.38%、STX +0.38%、SOXX +0.28%；跌幅側 AAL -0.33%、WMT -0.28%、UNH -0.20%、MCD -0.21%。全部細幅，無 risk-off 抛售。</li>
+<li>⚠️ Futu <code>pre_change_pct</code>（NVDA -2.26%、MU -4.08%、SNDK -4.38%、STX -3.01% 等）係<strong>上一交易日（12/28）盤前</strong>殘留值，唔係今日盤前（今日盤前 16:00 HKT / 04:00 ET 先開）— 唔可以當「今朝盤前轉弱」。</li>
+<li>波動率：VIX 15.43（12/28 收市，較前一日 14.82 +4.12%，日內高曾見 17.29），仍遠低於 2 年 75 分位 19.99。</li>
+<br>
+<h4 class="md-h">▶️ 倉位相關催化劑</h4>
+<li>模擬組合 8 隻持倉隔夜（相對 12/28 收市）：AAPL $343.61（-0.04%）｜MSFT $464.29（+0.12%）｜GOOGL $290.34（+0.06%）｜AMZN $273.94（-0.04%）｜WMT $123.98（-0.28%）｜MCD $287.21（-0.21%）｜META $728.66（-0.06%）｜IBKR $81.68（-0.17%）→ 全部 &lt;0.3%，無持倉級別異動。</li>
+<li>⚠️ portfolio.json last_updated = 2026-12-22 23:40，內含 current_price 係舊數（例：AAPL current 343.52），唔可以用嚟計浮盈／止蝕位；現金 $80,940.56、總值 $105,207.04 同樣係舊存檔。</li>
+<li>12/28 收市真正有動嘅 watchlist 名字：跌方 DELL -3.27%、SKHY -2.37%、TSLA -1.95%、MU -1.81%；升方 INTC +2.40%、AMKR +1.86%、CVX +1.66%、UNH +1.39%、CRWV +1.30%、STX +0.91%、SOXX +0.60%。</li>
+<li>硬盤／記憶體鏈分化：12/28 SOXX +0.60%、STX +0.91% 逆市升，但 MU -1.81%、DELL -3.27% 齊跌 → 板塊內部輪動，唔係一致趨勢。</li>
+<li>52 週位置（Futu）：DELL 51.1%、MU 46.2%、WDC 28.8%、STX 38.1%、SKHY 20.0%、SNDK 20.8%、AMKR 3.3%、CRWV 20.2% → 記憶體／硬件鏈普遍低位區，反彈屬超跌修復，未確認轉勢。</li>
+<li>其它參考：WTI $80.80（-0.16%）、Gold $3,617.30（-0.81%，回吐）、BTC $49,120（-0.24%）。</li>
+<br>
+<h4 class="md-h">▶️ 關鍵事件</h4>
+<li>今晚美國數據（Yahoo calendar Tier-3，全部無 forecast 值）：Redbook YY 21:55 HKT；Monthly Home Price Index（10 月，前值 444.4）＋ CaseShiller 20（YY 前值 2.6%、MM NSA 前值 -0.5%）22:00 HKT；Dallas Fed Services Revenues（前值 4.5）＋Texas Services Sector Outlook（前值 -2.1）23:30 HKT。</li>
+<li>無 CPI／PPI／非農 → 典型「數據真空」日，方向主要靠 headlines 同年尾資金流。</li>
+<li>12/28 收市 headline（Yahoo Finance 首頁，Tier-3/4，未經第二來源佐證）：「US strikes Cuba as Trump cites &#x27;imminent threat&#x27;, pushing stocks lower」；另「Megaspeed now faces criminal charges in Singapore」、「Disney&#x27;s healthcare cuts expose a growing nightmare for American workers」。</li>
+<li>古巴空襲係 12/28 收市偏軟嘅候選解釋，但三大指數只跌 0.11%~0.38%，市場反應輕微。</li>
+<li>作息提醒：本週五 1/1 元旦休市（市場慣例，非 script 數據）→ 本週只有 4 個交易日，年底成交偏薄。</li>
+<br>
+<h4 class="md-h">▶️ 板塊輪動（12/28 收市，Yahoo Chart API Tier-1）</h4>
+<li>防守跑贏增長：XLP +0.31%、XLE +0.35%、XLV -0.07%、XLU -0.14%；對比 QQQ -0.32%、IWM -0.32%、SPY -0.22%、XLF -0.21%。信心 70%（單日數據，唔可當趨勢）。</li>
+<li>指數：SPX 7,418.97（-0.16%）、IXIC 25,090.63（-0.38%）、DJI 50,481.92（-0.11%）、SOX 9,825.07（+0.84% 逆市升）。</li>
+<li>殖利率（Treasury.gov CSV，12/28）：1M 4.36｜3M 4.50｜2Y 4.85｜5Y 4.87｜10Y 5.04｜30Y 5.44｜2s10s +19bp → 正斜率、10Y 企 5% 以上屬估值上限壓力。</li>
+<li>亞洲今日即時（Tier-1，age 0 日）：台灣加權 38,620.68（+1.98%）、KOSPI 5,207.36（+1.33%）、恒指 22,602.24（+0.98%）、日經 60,507.22（+0.93%）、海峽時報 4,873.08（+0.94%）、ASX 200 9,081.30（+0.60%）、上證 3,562.14（+0.24%）→ 亞洲風險偏好明顯好過美股 12/28 收市。</li>
+<li>⚠️ DXY 頁面抽到 106.43 但格式殘缺（Tier-4，信心低），未作結論。</li>
+<br>
+<h4 class="md-h">▶️ 技術位（12/28 日內區間，非均線）</h4>
+<li>SPX：支撐 7,379.10（日低）／阻力 7,422.55（日高）；距 52 週高 7,844.52 仲有 5.4%。</li>
+<li>SPY：支撐 734.78／阻力 739.12（收 738.58）；QQQ：支撐 672.19／阻力 679.38（收 678.67）。</li>
+<li>SOX 日內 9,571.6–9,866.0（振幅 3.2%）；52 週位置：SPY 73.9%、QQQ 60.2%、IWM 46.0%、XLRE 93.7%（房地產貼頂）。</li>
+<br>
+<h4 class="md-h">▶️ 信貸制度（Credit Regime）</h4>
+<li>HYG $76.29，距 60 日高位 -0.53%（壓力門檻 -2% 未觸）→ <strong>credit_stressed = false、credit_contained = true</strong>（距 60 日低位回升 +1.02%）。</li>
+<li>hy_ig_ratio 0.7413｜VIX 15.43 對 2 年 p75 19.99 → <strong>vix_fearful = false</strong>。</li>
+<li>四象限（信貸 × VIX）＝ <strong>calm</strong> — 非最差格（信貸壓力＋VIX 平靜，歷史回撤 -4.60%）。</li>
+<li>傳染測試：板塊偏弱但 HY 平靜 → contained（歷史 -3.83%），未擴闊、未見傳染。</li>
+<li>was_stressed_40d = true（40 日內曾壓力，現已回復）｜release_signal = false → <strong>未觸發解除訊號，唔當「當日返場」</strong>。</li>
+<li>pred_fwd60_dd = -2.71% → 只作 risk budget，唔係方向預測（rolling OOS 3/13 年、係數翻轉 38%）。</li>
+<li>⚠️ HYG／VIX 讀數基底係 12/28 收市（age 1 日），屬背景制度讀數，非即時。</li>
+<br>
+<h4 class="md-h">▶️ 明確 Bias</h4>
+<p><strong>NEUTRAL（偏審慎，conviction 中等）</strong></p>
+<li>① 隔夜 BOATS 近乎零偏離（SPY +0.02%、QQQ +0.09%）→ 冇隔夜方向。</li>
+<li>② 利好側：亞洲今日全線升（台股 +1.98%、KOSPI +1.33% 領升）＋ SOX 12/28 逆市 +0.84%；信用制度 calm。</li>
+<li>③ 利空側：VIX 收市 +4.12%、10Y 企 5.04%（30Y 5.44%）、12/28 收市防守跑贏增長、古巴空襲 headline → 輕微風險溢價上升。</li>
+<li>④ 年末因素：1/1 休市令本週只 4 個交易日，成交薄 → 隔夜／盤前假突破機會高。</li>
+<li>⑤ 執行紀律：BOATS 隔夜唔掛新單、唔做任何動作；等 21:30 HKT 開市後用 Futu bid/ask 深度 + VWAP 判方向先郁（唔接刀規則繼續生效）。</li>
+<br>
+<h4 class="md-h">風險提示</h4>
+<li>⚠️ 美股指數／VIX／HYG／債息為 12/28 上次收市（age_days = 1），唔可講成「即時」；只有亞洲指數、WTI／金／BTC、Futu 隔夜報價係新鮮數據。</li>
+<li>ES/NQ 期指實數缺席（futures 欄位壞），隔夜方向純靠 ETF 代理，confidence 較低。</li>
+<li>經濟日曆全部無 forecast 值，實際影響力有限；古巴 headline Tier-3/4 未經第二來源佐證 → 只當候選解釋，唔當因果。</li>
+<li>模擬組合 portfolio.json last_updated 2026-12-22，價格欄位係舊數，唔可用嚟計損益／止蝕。</li>
+<li>單日板塊輪動樣本只一日，冇統計意義，唔可當趨勢。</li>
+<li>年底流動性薄，盤口深度縮水，止蝕單易被掃 → 唔建議隔夜追單/追突破。</li>
+<li>Confidence：個股隔夜數字 85-95%（Futu API direct）｜輪動判讀 65-70%｜headline 影響 40%。</li>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3197 · 2026-12-29 13:00 HKT</p>
+</footer>
+</body>
+</html>
