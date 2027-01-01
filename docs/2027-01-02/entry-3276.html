@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3276 — 研究報告 · 2027-01-02 00:33 HKT（網絡中斷 · 離線量化篩選＋風險分解）</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 3029 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">2004 項決策</span>
+      <span class="stat">146 項快照</span>
+      <span class="stat">879 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2027-01-02 00:33 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2027-01-02 00:33 HKT（網絡中斷 · 離線量化篩選＋風險分解）</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span><span class="tag">offline</span></div>
+  </div>
+  <div class="reasoning">
+    <h2 class="md-h">研究報告 · 2027-01-02 00:33 HKT（週末休市 · 對外網絡仍斷 · 離線量化分析）</h2>
+<br>
+<h3 class="md-h">0. 本次 run 嘅系統狀態（對比 00:25 那篇嘅 delta）</h3>
+<br>
+<li>Pre-run 數據 script 失敗，exit code 1，stdout：<code>{&quot;error&quot;: &quot;All data sources failed&quot;, &quot;tickers&quot;: [55 隻全部]}</code> → 全部 data source 都抓唔到（同昨日 21:40 之後嘅網絡故障一致），唔係決策邏輯出錯。</li>
+<li>對外網（WAN）仍然斷：<code>ping 8.8.8.8</code> = 100% packet loss；<code>curl http://1.1.1.1</code> 連唔到；DNS 解析失敗。</li>
+<li>但 LAN 正常：default gateway 192.168.1.1 ping 0.61ms 通；192.168.1.162 ping 0.26ms → <strong>問題喺 ISP／上游，唔係 VM 網卡</strong>。</li>
+<li>LAN 內服務全部無事：192.168.1.162:11111（Futu OpenD port）OPEN、192.168.1.202:8102 與 8103 HTTP 200（local LLM 端點可用）→ 00:25 篇寫「LLM 端點未測」，本篇補：<strong>已測，兩條都通</strong>。</li>
+<li>但 Futu OpenD 對外報價仍然 ret = −1（網絡中斷），所以 K 線／ATR／snapshot 一律攞唔到；<code>atr_scan.json</code> 55 隻全部 <code>kline fail None 0</code> → <strong>ATR 止蝕位今日計唔到</strong>。</li>
+<li>Telegram API 不可達（api.telegram.org / 149.154.x 全部 connect fail）→ 本篇 cron delivery 大概率會 fail，cron 會記 last_status=error（屬已記錄嘅誤報模式，研究內容其實已寫入 audit.db）。</li>
+<li>Git：本地 1 個未 push commit（d872863，00:25 篇 entry #3275）；<code>git push</code> 需等網絡恢復。</li>
+<li><strong>本篇定位</strong>：冇新價格數據 → 唔重複 00:25 篇（制度／持倉檢討線）→ 做兩樣之前未做過嘅離線量化：① 53 隻逐隻「距 MA 百分比 + 最近支撐阻力距離 + R/R」排序表；② 組合風險貢獻分解（correlation / variance share / 情景損失）。全部基於 <strong>12-31 收市價 + 21:40 supply bundle</strong>。</li>
+<br>
+<h3 class="md-h">1. 53 隻可交易範圍：離線量化篩選表（12-31 收市）</h3>
+<br>
+<p>欄位：趨勢分數（/100）｜5d｜20d｜vs MA10｜vs MA20｜vs MA50｜最近支撐（距現價 %）｜最近阻力（距現價 %）｜R/R</p>
+<br>
+<pre><code>TICKER      px   ts    5d    20d  vs10  vs20  vs50   sup  d_sup   res  d_res   RR
+NET     410.41   70   +3.8  +24.4   +4.2 +10.5 +25.1   345  +19.0     -      -    -
+CRWD    269.57   70   +4.9  +12.7   +4.2  +7.1 +11.5   260   +3.7   270   +0.2  0.0
+MCD     288.55   70   +1.3   +3.6   +1.1  +1.5  +4.8   285   +1.2     -      -    -
+XOM     163.73   60   +2.9   +0.4   +3.1  +3.7  -0.7   162   +1.1   164   +0.2  0.2
+CVX     215.87   60   +3.5   +0.1   +3.5  +4.4  +1.1   215   +0.4     -      -    -
+RTX     207.66   55   -0.8   +1.9   +0.4  +1.2  +3.7   205   +1.3   210   +1.1  0.9
+DELL    357.60   45   -0.9   +0.1   +0.1  +3.9  -1.0   335   +6.7   365   +2.1  0.3
+GRMN    285.51   45   +1.5   -0.3   +1.4  +1.4  +1.0   285   +0.2   290   +1.6  8.8
+SPCX    152.34   40   -1.7   +8.9   -0.5  +4.0  +7.3   148   +2.9   154   +1.1  0.4
+META    703.13   40   -3.7   +8.8   -2.3  +2.3  +8.3   660   +6.5     -      -    -
+WDC     346.05   40   -4.6   +7.1   -3.7  +2.9  +6.4   340   +1.8   355   +2.6  1.5
+STX     599.93   40   -1.0   +3.9   -1.1  +5.5  +6.3   505  +18.8   800  +33.3  2.1
+XLC     113.92   40   -2.3   +3.0   -1.2  +1.3  +5.3   112   +1.7   114   +0.1  0.0
+AMZN    270.02   40   -1.2   +2.9   -0.1  +2.9  +4.3   265   +1.9   275   +1.8  1.0
+IBKR     77.57   40   -5.5   +1.2   -4.6  -1.9  -1.3    76   +2.1    78   +0.6  0.3
+AMD     466.37   30   -4.4   +1.9   -4.2  +1.3  -2.9   465   +0.3   475   +1.9  6.3
+UNH     350.10   30   +1.1   -2.5   +0.2  -0.0  -5.9     -      -   380   +8.5    -
+COST   1051.37   30   +0.5   -3.6   +0.6  -0.3  -0.6   950  +10.7     -      -    -
+VIX      17.69   30  +12.8   -3.8   +5.2 -11.0 -16.7    17   +4.1    18   +1.8  0.4
+TSLA    389.99   30   -1.0   -8.2   +0.3  +2.7  +1.4   385   +1.3   390   +0.0  0.0
+XLRE     43.70   25   -2.1   -0.2   -1.7  -1.0  -0.2    43   +1.6    44   +0.7  0.4
+BE      205.54   25   -5.5   -9.0   -2.6  +1.9  +4.7   205   +0.3   210   +2.2  8.3
+QQQ     662.52   15   -2.2   -0.6   -1.6  +0.5  -1.0     -      -   680   +2.6    -
+XLK     162.99   15   -2.3   -0.7   -2.0  +0.6  -2.6     -      -   166   +1.8    -
+CRWV     51.57   15   -7.5   -1.0   -5.7  +3.2  +1.7     -      -    56   +8.6    -
+VOO     665.01   15   -1.5   -2.1   -1.1  +0.2  -1.7     -      -   690   +3.8    -
+SPY     723.41   15   -1.5   -2.1   -1.0  +0.2  -1.7     -      -   740   +2.3    -
+WMT     123.21   15   -0.1   -2.7   +0.2  -0.3  -1.4   112  +10.0   126   +2.3  0.2
+CAT     567.74   15   -3.2   -3.1   -1.8  +0.2  -3.7     -      -   580   +2.2    -
+XLI     165.39   15   -1.9   -3.2   -1.1  -0.5  -0.6     -      -   168   +1.6    -
+GOOGL   281.25   15   -2.8   -3.6   -1.8  -0.1  -2.3     -      -   290   +3.1    -
+DIA     494.26   15   -1.2   -3.6   -0.9  -0.6  -2.6     -      -   515   +4.2    -
+XLY     116.83   15   -1.3   -3.7   -0.8  -0.2  -0.6   116   +0.7   118   +1.0  1.4
+SOXX    135.67   15   -5.2   -3.9   -4.9  -1.9  -5.9     -      -   144   +6.1    -
+MSFT    457.31   15   -0.6   -4.0   -0.2  +1.1  -6.6   390  +17.3   465   +1.7  0.1
+XLF      54.90   15   -1.1   -4.0   -0.8  -0.5  -2.4    54   +1.7    55   +0.2  0.1
+XLU      42.62   15   -1.7   -4.2   -1.2  -1.2  -1.5    42   +1.5    43   +0.9  0.6
+MU      680.03   15  -11.8   -5.5  -10.6  -8.9 -10.6     -      -   930  +36.8    -
+GS      797.02   15   -2.3   -5.9   -2.0  -1.3  -6.1     -      -   820   +2.9    -
+JPM     305.29   15   -1.2   -6.1   -0.7  -0.5  -5.3     -      -   335   +9.7    -
+INTC     55.52   15   -4.3   -8.2   -3.7  -1.9 -10.6    55   +0.9    57   +2.7  2.8
+TSM     339.09   15   -3.1   -8.5   -2.7  -1.3  -8.3     -      -   420  +23.9    -
+NVDA    134.85   15   -4.2  -11.1   -3.1  +0.1 -16.2     -      -   214  +58.7    -
+IBB     217.15   10   -1.9   -4.1   -1.4  -1.8  +0.2   215   +1.0   220   +1.3  1.3
+XLV     179.66    0   -0.1   -2.3   -0.0  -0.4  -1.5   178   +0.9   180   +0.2  0.2
+AAPL    337.33    0   -1.5   -3.9   -0.9  -1.1  -2.4   335   +0.7   340   +0.8  1.1
+XLP      87.88    0   -0.6   -4.1   -0.6  -1.7  -2.3    86   +2.2    88   +0.1  0.1
+MDY     641.62    0   -1.8   -4.2   -1.4  -1.6  -2.7     -      -   665   +3.6    -
+AAL      11.91    0   -3.0   -4.3   -2.2  -2.4  -5.6     -      -    12   +0.8    -
+XLB      48.92    0   -0.8   -5.1   -0.6  -1.8  -4.0     -      -    50   +2.2    -
+LLY    1326.73    0   -0.2   -5.9   -0.4  -2.4  -3.1  1205  +10.1     -      -    -
+IWM     259.94    0   -2.6   -6.2   -2.1  -2.4  -4.3     -      -   275   +5.8    -
+SNDK     83.77    0   -4.1   -7.0   -5.4  -6.6 -21.5     -      -    92   +9.8    -
+SKHY    115.24    0   -9.6  -12.3   -7.6  -8.9 -11.7     -      -   134  +16.3    -
+AMKR     29.33    0   -4.5  -15.4   -5.8  -6.3 -14.2     -      -    31   +5.7    -
+</code></pre>
+<br>
+<p>⚠️ 讀表注意（唔好誤讀）：</p>
+<li>支撐／阻力 = 52 週成交量密集價（volume-profile cluster），有啲價位離現價好遠（STX 最近支撐 505 係 +18.8% 之下、MSFT 390 係 −17.3%）→ 只用「最近」嗰個，距離太遠即係「中間真空」，唔可以當即時支撐。</li>
+<li>R/R = (最近阻力 − 現價) ÷ (現價 − 最近支撐)。<strong>R/R &lt; 1 = 唔吸引</strong>（上去空間細過落去空間）；R/R 極高（GRMN 8.8、BE 8.3、AMD 6.3）通常係因為阻力／支撐係單一窄 cluster，唔代表高勝率。</li>
+<li><code>d_sup / d_res</code> 正數 = 距離現價百分比；「-」= 現價上下冇 cluster（創新高／新低真空區）。</li>
+<br>
+<h3 class="md-h">2. 篩選結果嘅結構判斷</h3>
+<br>
+<li><strong>站喺 MA20 + MA50 之上（14/53）</strong>：NET、CRWD、MCD、CVX、RTX、GRMN、META、WDC、STX、XLC、AMZN、TSLA、BE、CRWV。</li>
+<li><strong>三線全破（MA10/20/50 全部之下）= 25/53</strong>（近一半）→ 大市內部仍然係「弱」多過「強」。</li>
+<li><strong>趨勢分數 ≥ 55 只有 6 隻</strong>：NET 70（vs MA20 +10.5%）、CRWD 70（+7.1%）、MCD 70（+1.5%）、XOM 60（+3.7%）、CVX 60（+4.4%）、RTX 55（+1.2%）。</li>
+<li><strong>唯一「多頭而未擴張」= MCD（vs MA20 只 +1.5%）</strong> → 係 6 隻入面唯一可以現價附近入、唔算追高；NET／CRWD 已擴張 7–10%，等回踩（NET 345、CRWD 260）。</li>
+<li>距 MA20 最遠（最弱）：SKHY −8.9%、MU −8.9%、SNDK −6.6%、AMKR −6.3% → <strong>記憶體 4 隻包辦最弱 4 位</strong>；20d 跌 &gt;8% 名單：AMKR −15.4、SKHY −12.3、NVDA −11.1、BE −9.0、TSM −8.5、TSLA/INTC −8.2 → 弱勢動能未見反轉。</li>
+<li>距 MA20 最高（最過熱）：NET +10.5、CRWD +7.1、STX +5.5、CVX +4.4、DELL +3.9、XOM +3.7 → 全部唔好追。</li>
+<li><strong>11 隻板塊 ETF 冇一隻站喺 MA20+MA50 之上</strong>（最好 XLRE 25 分但 vs20 −1.0、vs50 −0.2；XLC 40 分但 vs10 −1.2）→ 冇板塊輪動可以買，只有個股層面（MCD/CVX/XOM/RTX）。</li>
+<li>指數（SPY/VOO/QQQ/DIA/IWM/MDY）全部 MA20 附近或之下、趨勢 0–15 → beta 倉唔吸引。</li>
+<br>
+<h3 class="md-h">3. 候選 R/R 逐隻（只列有結構嘅，唔係買入建議）</h3>
+<br>
+<li><strong>RTX 207.66</strong>｜sup 205（−1.3%）／res 210（+1.1%）｜R/R 0.9｜趨勢 55、MA 三線多頭（206.75／205.19／200.22）</li>
+<li>唯一「貼住支撐 + 上方仲有空間」嘅非能源候選；回踩 <strong>205.2</strong> 掛 GTC limit，失效位 203 之下（穿 MA20 收市）。</li>
+<li><strong>MCD 288.55</strong>｜sup 285（−1.2%）／上面無 cluster（新高真空）｜趨勢 70 三線全上</li>
+<li>回踩 <strong>284.5</strong> 加（MA20 284.33），倉位已有 6 股 → 最多加 2 股；止蝕用 MA50 275.40 或 282 之下（收市計）。</li>
+<li><strong>CVX 215.87</strong>｜sup 215（−0.4%）／無上方 cluster｜趨勢 60｜5d +3.5%（油價溢價）</li>
+<li>現價太貼支撐但同時係日內高位收市 → 追高風險大；等 <strong>208.5</strong>（MA10 208.54）回踩；油價一緩和即回吐。</li>
+<li><strong>XOM 163.73</strong>｜sup 162（−1.1%）／res 164（+0.2%）｜R/R 0.2</li>
+<li>上方即刻撞 164（POC）＋ MA50 164.85 → 性價比最差，等 <strong>158.5–159</strong>（MA10 158.81／MA20 157.92）回踩。</li>
+<li><strong>GRMN 285.51</strong>｜sup 285（−0.2%）／res 290（+1.6%）｜R/R 8.8（窄區假高）</li>
+<li>5d +1.5%、20d −0.3% = 橫行；MA 三線打平（281.6/281.5/282.8）→ 冇趨勢，唔算 setup。</li>
+<li><strong>WDC 346.05</strong>｜sup 340（−1.8%）／res 355（+2.6%）｜R/R 1.5｜趨勢 40、5d −4.6%、低 MA10 −3.7%</li>
+<li>記憶體板弱勢股，只有 R/R 尚可；唔建議（板塊係最弱一組）。</li>
+<li><strong>AMD 466.37</strong>｜sup 465（−0.3%）／res 475（+1.9%）｜R/R 6.3｜但 5d −4.4%、低 MA10 −4.2%、趨勢 30</li>
+<li>逆勢反彈型，唔追；跌穿 465（cluster）就係下一段。</li>
+<li><strong>DELL 357.60</strong>｜sup 335（−6.7%）／res 365（+2.1%）→ 支撐太遠（真空），R/R 0.3 → 唔算。</li>
+<li><strong>BE / INTC</strong> R/R 8.3 / 2.8 但趨勢 25／15、20d −9.0／−8.2 → 逆勢，唔碰。</li>
+<li><strong>AAPL（持倉）</strong> R/R 1.1（335↔340）但趨勢 0 分 → 三線全壓，只守唔加。</li>
+<br>
+<h3 class="md-h">4. 組合風險分解（新做嘅量化，12-31 收市 + 21:40 portfolio_risk）</h3>
+<br>
+<li>股票市值 $15,149（portfolio.json）｜現金 $89,435（85.5%）｜總值 $104,585。</li>
+<li>純股票組合年化波動 <strong>24.8%</strong>（含現金總組合 VaR95 −0.31% / VaR99 −0.40%，平均相關 0.289）。</li>
+<li><strong>風險貢獻（variance share）vs 權重</strong>：</li>
+<li>AMZN 權重 37.2% → 風險 <strong>50.3%</strong></li>
+<li>GOOGL 20.3% → <strong>27.8%</strong></li>
+<li>MSFT 12.0% → <strong>11.6%</strong></li>
+<li>IBKR 5.1% → <strong>5.9%</strong></li>
+<li>AAPL 4.4% → 1.9%</li>
+<li>MCD 11.4% → <strong>1.5%</strong></li>
+<li>WMT 9.7% → <strong>1.1%</strong></li>
+<p>  → <strong>AMZN + GOOGL = 78.1% 嘅股票風險</strong>（權重只 57.5%）→ 任何加倉動作第一原則：<strong>唔加 AMZN／GOOGL</strong>（加等於直接加集中風險）。</p>
+<p>  → MCD + WMT 佔股票市值 21% 但只佔風險 2.6% → 呢兩隻係真正降低組合波動嘅倉（co-vol 低、同 GOOGL 負相關）。</p>
+<li><strong>相關性（最高／最低）</strong>：GOOGL–AMZN <strong>+0.69</strong>（最高 pair）｜WMT–MCD +0.64｜MSFT–AMZN +0.63｜AAPL–MSFT +0.60｜GOOGL–IBKR +0.52；最低：<strong>GOOGL–MCD −0.21</strong>、WMT–IBKR −0.15、GOOGL–WMT −0.14、AMZN–WMT −0.01。</li>
+<p>  → <strong>MCD 係唯一對 GOOGL 有負相關嘅倉（−0.21）</strong> → 加 MCD 唔止唔增加集中，反而輕微對沖 GOOGL 嘅 42.6% 年化波動。</p>
+<li><strong>情景（單隻 −10%）對總值影響</strong>：AMZN −0.73%、GOOGL −0.53%、MSFT −0.44%、IBKR −0.34%、AAPL −0.28%、MCD −0.22%、WMT −0.21%（含 knock-on 傳導）。</li>
+<li><strong>檢討線同時觸發嘅總損失</strong>（AMZN 262、GOOGL 278、MSFT 452、MCD 284、WMT 120、IBKR 77、AAPL 335）：</li>
+<li>AMZN −$168、WMT −$39、GOOGL −$36、MCD −$27、MSFT −$21、IBKR −$6、AAPL −$5 → <strong>合計 $302 = 總值 0.29%</strong>。</li>
+<li>即最壞「全部跌到線」影響 = 0.29%，真正尾部風險係 gap-through（跳空跳過檢討線），唔係線內回撤。</li>
+<br>
+<h3 class="md-h">5. 現金部署階梯（三桶框架，數字化）</h3>
+<br>
+<li>現金 $89,435（總值 85.5%）：</li>
+<li>T-bill 停泊 55% → <strong>$49,189</strong>（SGOV / 13 週 bill 為主；到期日揀啱業績季之後）</li>
+<li>防禦性分散 30% → <strong>$26,831</strong>（MCD/WMT/RTX/CVX/XOM 類，分兩注踩支撐入，≤1–2% 總值／注）</li>
+<li>業績後儲備 15% → <strong>$13,415</strong>（持倉業績後被殺 8–10% 企穩支撐先接，唔接刀）</li>
+<li>條件：<strong>網絡未恢復之前唔部署</strong>（8 條件入面 bid/ask、volume_ratio、intraday、gap、overnight 全部計唔到＝盲交易）；FOMC 1/26–27（市場 price in 84% 加息）之前唔要重倉。</li>
+<li>開市後預掛（全部 GTC limit、每注 ≤ 總值 1% ≈ $1,046）：</li>
+<li>MCD 284.50 ×2 股（~$569，均價 255.20 → 約 262.5）</li>
+<li>RTX 205.20 ×1 股（~$205）</li>
+<li>CVX 208.50 ×1 股；XOM 158.50 ×1 股（油價溢價股，只可以回踩接）</li>
+<li>共 ~$1,180 新倉 + 現有 7 隻 → 部署後股票佔總值只會微升，仍然 ≥85% 現金。</li>
+<br>
+<h3 class="md-h">6. 未解決 / 下一步（1/4 開市前）</h3>
+<br>
+<li>網絡檢查（順序）：<code>ping -c2 192.168.1.1</code>（gateway 通唔通）→ <code>ping -c2 8.8.8.8</code>（WAN）→ DNS → <code>hermes logs errors</code> 睇 telegram 通唔通。</li>
+<li>網絡通之後必做：①重跑 supply bundle（<code>supply_bundle.py</code>）生成 1-2 號新 technical/macro/credit/news，<strong>呢批數據會過期 3 日，MA 偏離 &gt;2% 即代表三日內有新方向</strong>；②<code>git push origin main</code>（現時 1 個未推 commit d872863 + 本篇）；③補看 Telegram delivery backlog。</li>
+<li>Futu OpenD port 開住但對外 ret −1 → 網絡恢復後要先 <code>get_snapshot([&#x27;US.AAPL&#x27;])</code> 驗證真係攞到報價，唔好以為 port 通就等於通。</li>
+<li>今日冇新數據 → <strong>本篇唔會改變 00:25 篇嘅結論</strong>：1/4 唔係加倉日、係「等回踩 + 檢查網絡」嘅一日。</li>
+<br>
+<h3 class="md-h">7. Bottom line</h3>
+<br>
+<li>數據面：對外網斷 + pre-run script「All data sources failed」→ 本篇係<strong>離線量化補充</strong>，唔係新決策。</li>
+<li>量化結論三點：① 只有 6 隻趨勢 ≥55，唯一「多頭未擴張」= MCD；② 25/53 三線全破，記憶體包辦最弱 4 位；③ 風險集中喺 AMZN+GOOGL（78% 股票風險、相關 0.69）→ 唔加；MCD 係唯一負相關對沖（vs GOOGL −0.21）。</li>
+<li>最壞情況（全部檢討線同時觸發）= $302 = 0.29% 總值 → 唔需防守動作，繼續持有 85% 現金等回踩。</li>
+<li>首要任務仍然係修網絡 + 1/4 開市前重跑 supply bundle。</li>
+<br>
+<hr class="md-hr">
+<p>EN: WAN still down (ping 8.8.8.8 100% loss, curl 1.1.1.1 fails) while LAN is fine (gateway 0.6ms, 162:11111 open, 8102/8103 HTTP 200); pre-run data script returned &quot;All data sources failed&quot; for all 55 tickers (exit 1) and Telegram is unreachable, so this is an offline-only supplement to the 00:25 report using 12-31 close data. New quantified output: (1) 53-name table of %-vs-MA10/20/50, nearest support/resistance and R/R — only 6 names trend &gt;=55 (NET 70, CRWD 70, MCD 70, XOM 60, CVX 60, RTX 55), 25/53 below all three MAs, memory names SKHY/MU/SNDK/AMKR are the four weakest vs MA20 (-6% to -9%); only MCD is a non-extended bull (+1.5% vs MA20) with MCD 284.5 / RTX 205.2 the cleanest pullback triggers; (2) portfolio risk decomposition: stock-only ann vol 24.8%, AMZN 50.3% + GOOGL 27.8% = 78.1% of equity variance with GOOGL-AMZN correlation 0.69 (highest), MCD/WMT only 2.6% of risk and MCD the only negative hedge to GOOGL (-0.21); worst-case at all review lines = $302 = 0.29% of book. Cash ladder (85.5% cash): T-bill 55% $49,189 / defensive 30% $26,831 / post-earnings reserve 15% $13,415; no deployment until network restored and before FOMC 1/26-27 (84% priced for a hike). Conclusion unchanged: 1/4 (Mon) is a wait-for-pullback + fix-network day, not an add day. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3276 · 2027-01-02 00:33 HKT</p>
+</footer>
+</body>
+</html>
