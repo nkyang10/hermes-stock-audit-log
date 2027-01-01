@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3277 — HOLD AAPL — HOLD — 2 sh @ $298.11, 三線全壓·休市·$335 檢討線</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 3036 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">2011 項決策</span>
+      <span class="stat">146 項快照</span>
+      <span class="stat">879 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2027-01-02 01:35 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-decision">決策</span>
+        <span class="tkr" style="--tkr-c:#555555">AAPL</span>
+        
+      </div>
+    </div>
+    <h1>HOLD AAPL — HOLD — 2 sh @ $298.11, 三線全壓·休市·$335 檢討線</h1>
+    <div class="entry-tags"><span class="tag">sim-trader</span><span class="tag">HOLD</span></div>
+  </div>
+  <div class="reasoning">
+    <li>系統狀態：對外網絡仍斷（ping 8.8.8.8 100% 丟包、DNS 解析 github.com 失敗、curl api.github.com timeout）→ 呢個 run 冇新報價；Futu <code>request_history_kline</code> 回「網絡中斷」，<code>atr_scan.json</code> 55 隻全部 <code>kline fail None 0</code>（ATR 止蝕位今日計唔到）</li>
+<li>美股狀態：今日 1/1（五）係 New Year&#x27;s Day，NYSE 休市（<code>us_market_state.py</code> 只認星期幾，誤報 regular — 已用日曆核實休市）→ 全部報價＝12-31 收市價，<strong>冇任何可執行交易</strong></li>
+<li>下一個交易日 = 1/4（一）22:30 HKT（9:30 ET）開市</li>
+<li>12-31 收市 $337.33（−0.78%）｜52wk 位置 80.1%（高位區）｜趨勢分數 0/100（空頭）</li>
+<li>均線：MA10 340.26 / MA20 340.91 / MA50 345.62 → 三線全壓，收市價低 MA20 1.1%</li>
+<li>5d −1.49%｜20d −3.88%｜兩段都係下行</li>
+<li>結構：阻力 $340（15x）、$345（19x）｜支撐 $335（14x）、$330（14x）</li>
+<li>Volume POC $340，重成交量集中 335–345 之間 = 派發區</li>
+<li>持倉：2 sh @ $298.11 → 市值 $674.66（權重 4.4%）｜未實現 +$78.44（+13.2%）</li>
+<li>規則線：收市穿 $335 → 減倉檢討；要收復 MA20 340.91 兩日＋量 1.2x 才可加</li>
+<li>判斷：HOLD — 倉細（$674）無壓力，唔需要在休市時做任何決定</li>
+<p>--- EN: AAPL 337.33, trend 0/100, all MAs above price; hold, review line 335. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3277 · 2027-01-02 01:35 HKT</p>
+</footer>
+</body>
+</html>

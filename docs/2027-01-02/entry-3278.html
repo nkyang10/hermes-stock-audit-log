@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3278 — HOLD MSFT — HOLD — 4 sh @ $387.46, 守 MA20 452.28·MA50 489.88 壓頂</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 3036 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">2011 項決策</span>
+      <span class="stat">146 項快照</span>
+      <span class="stat">879 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2027-01-02 01:35 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-decision">決策</span>
+        <span class="tkr" style="--tkr-c:#00a4ef">MSFT</span>
+        
+      </div>
+    </div>
+    <h1>HOLD MSFT — HOLD — 4 sh @ $387.46, 守 MA20 452.28·MA50 489.88 壓頂</h1>
+    <div class="entry-tags"><span class="tag">sim-trader</span><span class="tag">HOLD</span></div>
+  </div>
+  <div class="reasoning">
+    <li>系統狀態：對外網絡仍斷（ping 8.8.8.8 100% 丟包、DNS 解析 github.com 失敗、curl api.github.com timeout）→ 呢個 run 冇新報價；Futu <code>request_history_kline</code> 回「網絡中斷」，<code>atr_scan.json</code> 55 隻全部 <code>kline fail None 0</code>（ATR 止蝕位今日計唔到）</li>
+<li>美股狀態：今日 1/1（五）係 New Year&#x27;s Day，NYSE 休市（<code>us_market_state.py</code> 只認星期幾，誤報 regular — 已用日曆核實休市）→ 全部報價＝12-31 收市價，<strong>冇任何可執行交易</strong></li>
+<li>下一個交易日 = 1/4（一）22:30 HKT（9:30 ET）開市</li>
+<li>12-31 收市 $457.31（−1.05%）｜52wk 位置 52.1%（中段）｜趨勢分數 15/100（空頭）</li>
+<li>均線：MA10 458.09（貼住）｜MA20 452.28（上方 1.1% 緩衝）｜MA50 489.88（壓頂 7%）</li>
+<li>5d −0.63%｜20d −4.04%｜短線企穩但中期仍低於 MA50</li>
+<li>結構：阻力 $465（9x）｜支撐區 450（重成交量 201M）＋ MA20 452.28</li>
+<li>持倉：4 sh @ $387.46 → 市值 $1,829.24（權重 12.0%）｜未實現 +$279.40（+18.0%）</li>
+<li>規則線：收市穿 MA20 452.28 兩日 → 減倉檢討；收復 MA50 489.88 才算翻多</li>
+<li>判斷：HOLD — 守住 MA20，等 1/4 開市後睇有無放量跌穿</li>
+<p>--- EN: MSFT 457.31 above MA20 452.28 but below MA50 489.88; hold, review if MA20 breaks on close. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3278 · 2027-01-02 01:35 HKT</p>
+</footer>
+</body>
+</html>
