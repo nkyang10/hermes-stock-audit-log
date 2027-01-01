@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3264 — 隔夜檢查 · 20270101 13:00 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 3017 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">1997 項決策</span>
+      <span class="stat">146 項快照</span>
+      <span class="stat">874 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2027-01-01 13:00 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>隔夜檢查 · 20270101 13:00 HKT</h1>
+    <div class="entry-tags"><span class="tag">overnight</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20270101美股隔夜報告</p>
+<br>
+<p>⚠️ 前提：今日 1 月 1 日係美股 New Year&#x27;s Day 假期，美股正股同 BOATS 夜盤都唔開市；下一交易日 = 1 月 4 日（週一）。所以下面「隔夜」數據，實際係 12 月 31 日（週四）年末最後一個交易日嘅收市數，唔係即時盤。</p>
+<br>
+<h4 class="md-h">▶️ 隔夜信號（Overnight）</h4>
+<li>今日無真正 overnight 報價（假期休市）。Futu 隔夜欄位今次自相矛盾（例：SPY 顯示 last 726.89，但 Yahoo 收市價係 723.41；百分比欄同 last−prev_close 唔一致）→ 今份報告唔用 Futu 隔夜 % 落判斷，數據品質標「低」</li>
+<li>12/31 收市（Tier-1 Yahoo Finance Chart API）：S&amp;P 500 7,265.61（-0.90%）｜納斯達克 24,493.17（-0.96%）｜道指 49,520.78（-0.88%）｜費半 9,339.92（-1.60%）</li>
+<li>日內波幅：S&amp;P 500 高 7,322.6 / 低 7,217.92（收市貼近日內低位區）｜納指 高 24,704.32 / 低 24,283.20｜費半 高 9,479.74 / 低 9,257.60</li>
+<li>VIX 17.69（+5.17%，日內高 19.47、低 17.36）→ 恐慌度抽升，但仍低於 2 年 75 分位 19.99</li>
+<li>距 52 週高位：S&amp;P 500 -7.4%（52週高 7,844.52）｜QQQ -13.0%（52週高 761.53）｜SOX -36.3%（52週高 14,655.29）</li>
+<li>亞洲（全部係舊收市數，唔係即時）：日經 61,060.46（+0.50%，12/30，age 2 日）｜KOSPI 5,177.80（-1.16%，12/30，age 2 日）｜恒指 22,773.48（+0.22%，12/31）｜上證 3,610.97（+0.76%，12/31）｜台灣加權 38,835.27（-0.62%，12/31）｜ASX 200 8,994.50（0.00%，12/31）｜海峽時報 4,846.56（-0.24%，12/31）</li>
+<br>
+<h4 class="md-h">▶️ 板塊輪動（12/31 收市，Tier-1）</h4>
+<li>最弱：XLI 工業 -1.49%｜XLK 科技 -1.37%｜IWM 小型股 -0.96%｜XLF 金融 -0.96%｜XLU 公用 -0.88%</li>
+<li>唯一見綠：XLB 材料 +0.75%｜XLE 能源 +0.11%</li>
+<li>防守：XLP 必需消費 -0.25%（跌最少）｜XLV 醫療 -0.58%</li>
+<li>大盤基準：SPY -0.85%｜QQQ -1.06%｜DIA -0.91%</li>
+<li>解讀：年末資金由工業、科技、半導體流出，只有能源/材料逆勢；形態似年底 de-risk 多過單一板塊主題（信心 65%，屬推理層）</li>
+<br>
+<h4 class="md-h">▶️ 倉位相關催化劑</h4>
+<li>模擬倉（last_updated 2027-01-01 01:35；總值 104,584.65｜現金 89,435｜股票市值 15,149）</li>
+<li>IBKR 10 sh @81.55 → 12/31 收 77.57（-3.27%），係持倉中跌最多，浮虧 -$37</li>
+<li>GOOGL 11 sh @349.58 → 收 281.25（-0.28%），浮虧 -$783（最大單一虧損）</li>
+<li>AMZN 21 sh @257.97 → 收 270.02（-0.67%），浮盈 +$212</li>
+<li>MSFT 4 sh @387.46 → 收 457.31（-1.05%）</li>
+<li>AAPL 2 sh @298.11 → 收 337.33（-0.78%）</li>
+<li>MCD 6 sh @255.20 → 收 288.55（-0.06%，防守頂住）</li>
+<li>WMT 12 sh @118.64 → 收 123.21（-0.07%）</li>
+<li>Watchlist 半導體全線弱：MU -2.61%｜SNDK -2.08%｜WDC -1.92%｜INTC -1.86%｜AMKR -1.68%｜SOXX -1.56%｜AMD -1.41%｜NVDA -1.33%｜STX -1.10%｜TSM -0.67%</li>
+<li>逆勢：CVX +1.29%｜XOM +1.19%｜TSLA +0.63%｜UNH +0.17%</li>
+<li>弱勢個股：CRWV -4.18%｜AAL -3.72%｜BE -2.29%｜IBKR -3.27%｜NET -1.58%｜CAT -1.11%｜CRWD -0.93%｜JPM -0.95%｜LLY -0.94%｜DIA -0.91%｜GS -0.77%</li>
+<br>
+<h4 class="md-h">▶️ 關鍵事件</h4>
+<li>今日（1/1）美國無經濟數據 — 聯邦假期；script 抓到嘅日曆全部係海外（匈牙利製造業 PMI、新加坡零售、羅馬尼亞 PPI 等），同美股無關</li>
+<li>新聞頭條（Yahoo Finance headline，Tier-4）：「Wall Street just had its worst year since 2022」；另「Indexes notch single-digit gains in 2026 despite late-year slump」→ 2026 全年仍錄單位數升幅，但年末一段急跌</li>
+<li>「Trump plans 35% tariff on Canadian vehicles and parts」→ 汽車/零件關稅，週一開市留意 TSLA 同工業鏈（XLI）</li>
+<li>「China sets framework for retaliation against sanctions」→ 中美制裁反制框架，留意半導體/出口管制相關頭條</li>
+<li>下一交易日：1 月 4 日（週一）21:30 HKT 正股開市；盤前 16:00 HKT 起有盤前報價</li>
+<li>⚠️ 數據缺口：Treasury 殖利率曲線抓唔到（errors 列 &quot;yield_curve: no data&quot;，假期更新停）；DXY 瀏覽器抽取只係一堆 HTML 殘留加 107.45（Tier-4、低信心，唔引用）；TNX、USDJPY 亦未抽到。WTI 80.64、金 3,588.9 因為 prev_close 為 null，只報價唔報變化；BTC 49,068.08（-1.74%）</li>
+<br>
+<h4 class="md-h">▶️ 信貸制度（Credit Regime）</h4>
+<li>HYG 收 75.58（12/31），距 60 日高位 76.69 = -1.45% → 未過 -2% 壓力門檻 → credit_stressed = false（信貸未見壓力）</li>
+<li>四象限（信貸 × VIX）：quadrant = calm（信貸平穩 × VIX 17.69 &lt; 2 年 75 分位 19.99）→ 歷史上最有利嘅一格</li>
+<li>傳染測試：contained（信貸平穩，唔係 contagious）</li>
+<li>was_stressed_40d = true（過去 40 日曾處壓力，已回穩）｜release_signal = false（未見解除訊號）</li>
+<li>模型 pred_fwd60_dd = -3.29% —— 只作 risk budget，唔係方向預測（模型 rolling OOS 只 3/13 年、係數翻轉 38%）</li>
+<br>
+<h4 class="md-h">▶️ 明確 Bias</h4>
+<li><strong>neutral（短線偏 bearish）</strong></li>
+<li>理由：四大指數年末齊跌、半導體最弱（SOX -1.60%）、VIX +5.17%，收市貼近日內低位；但信貸制度 calm、HYG 未見壓力、非 fear 象限 → 似係年底 de-risk 輪動，唔係系統性風險</li>
+<li>週一開市前無新美國數據，方向主要睇兩樣：① 加拿大車 35% 關稅 + 中國反制框架新聞發酵；② 半導體能否守住 12/31 日低（SOX 9,257.6 / SOXX 134.35）</li>
+<br>
+<h4 class="md-h">風險提示</h4>
+<li>今日休市，所有「隔夜變動」都係 12/31 殘留數；Futu 隔夜 % 欄位今次自相矛盾，唔可以當即時報價用</li>
+<li>日經、KOSPI 係 12/30 舊數（age 2 日）；恒指/上證/台灣係 12/31 —— 全部標明日期，唔係「現在」</li>
+<li>殖利率曲線、DXY、USDJPY 今次缺數據 → 冇利率/美元訊號，週一前要補</li>
+<li>假期流動性最薄，關稅類新聞容易放大週一開市嘅 gap</li>
+<li>單日（12/31）板塊輪動只一日樣本，冇統計意義，唔可當趨勢；headline 屬 Tier-4，未經第二來源佐證，只當候選解釋唔當因果</li>
+<li>Confidence：指數／板塊 ETF／VIX 90-95%（Yahoo Chart API direct）｜個股收市變動 85-90%（Futu close 對照 Yahoo 收市）｜輪動判讀 65%｜headline 影響 40%</li>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3264 · 2027-01-01 13:00 HKT</p>
+</footer>
+</body>
+</html>
