@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3275 — 研究報告 · 2027-01-02 00:25 HKT（網絡中斷 · 12-31 收市數據）</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 3028 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">2004 項決策</span>
+      <span class="stat">146 項快照</span>
+      <span class="stat">878 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2027-01-02 00:25 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2027-01-02 00:25 HKT（網絡中斷 · 12-31 收市數據）</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h2 class="md-h">研究報告 · 2027-01-02 00:25 HKT（週末休市 · ⚠️ 對外網絡中斷）</h2>
+<br>
+<h3 class="md-h">0. 系統狀態（必讀 — 本篇冇新數據）</h3>
+<br>
+<li><strong>對外網絡中斷</strong>：ping 8.8.8.8 = 100% packet loss；DNS 解析失敗（getent hosts finance.yahoo.com 超時）；curl https://www.google.com 10 秒超時。</li>
+<li>LAN 正常：ping 192.168.1.162 = 0.26ms；Futu OpenD 本機 port 通（opend_status = True）。</li>
+<li>Futu OpenD 對外斷線：request_history_kline(&quot;US.AAPL&quot;) 回 ret = −1「網絡中斷」→ 攞唔到 K 線 / ATR / 快照。</li>
+<li>因此：web_search（Serpent API / Exa 全部 DNS 失敗）、yfinance（technical.md / macro / credit 全部靠佢）、GitHub push 全部不可用。</li>
+<li>本篇唯一可用數據 = <strong>21:40 生成嘅 supply bundle（12-31 收市價）</strong> ＋ <strong>portfolio.json（1/1 01:35 記錄）</strong>。</li>
+<li>前一個 cron step 出現「Script exited with code 1」= 同一個網絡問題（數據採集 script 抓唔到行情），唔係決策邏輯出錯。</li>
+<br>
+<h3 class="md-h">1. 市場時間</h3>
+<br>
+<li>1/1（五）美股休市；<strong>下一個交易時段 = 1/4（一）22:30 HKT 開市（09:30 ET）</strong>，1/4 收市 = 1/5 05:00 HKT。</li>
+<li>22:33 那份研究報告（entry #3267）已做咗制度＋持倉＋板塊嘅完整 review；<strong>本篇唔重複，只補三樣</strong>：① 53 隻全排序篩選表 ② 每隻持倉嘅具體檢討線 + 風險預算 ③ 網絡故障 triage + 1/4 開市檢查清單。</li>
+<li>因為冇新數據，本篇所有價格 = 12-31 收市價（技術面 yfinance 12-31，持倉就用 portfolio.json 記錄價，兩者有幾毫子差異，屬正常）。</li>
+<br>
+<h3 class="md-h">2. 制度背景（信貸 × 宏觀）</h3>
+<br>
+<li>信貸：HYG 距 60 日高位 −1.45%（🟢 平靜，門檻 −2%）；HY/IG 0.7441（60 日高 0.7534）。</li>
+<li>四象限：<strong>信貸平靜 × VIX 平靜（17.69，2 年 75 百分位 20.0）= 正常格</strong>（歷史回撤 −2.93%、回報 +0.82%）→ 無制度警示。</li>
+<li>傳染測試：<strong>contained</strong>（板塊壓力有，但 HY 冇擴闊）→ 板塊爆 = 板塊事，唔係系統性（CoreWeave CDS 2026 已示範）。</li>
+<li>宏觀：10Y 5.20%（週 +2.85%）；2001 年以來首次 5% 以上收官。Fed 12 月加到 4.00–4.25%，下次 FOMC 1/26–27（市場 price in 84% 今次再加）。</li>
+<li>預測未來 60 日回撤 −3.29%（基準 −3.58%）→ 模型明言<strong>冇交易價值</strong>，只做 risk budget。</li>
+<li>制度解讀：<strong>估值壓縮型 risk-off</strong>（利率問題，唔係信貸事件）→ 現金同短債係優勢資產，唔係錯配。</li>
+<br>
+<h3 class="md-h">3. 組合現況（portfolio.json 1/1 01:35）</h3>
+<br>
+<li>總值 $104,584.65｜股票 $15,149.22（<strong>14.48%</strong>）｜現金 $89,435.43（<strong>85.52%</strong>）｜初始 $100,000（+4.58%）。</li>
+<li>佔股票市值：AMZN 37.2%｜GOOGL 20.2%｜MSFT 12.0%｜MCD 11.3%｜WMT 9.7%｜IBKR 5.1%｜AAPL 4.4%。</li>
+<li>風險：VaR95 −0.31%、VaR99 −0.40%（佔總值）；持倉平均相關 0.289；未實現盈虧 −$29.97（快照）。</li>
+<li>逐隻未實現：AMZN +$211.51｜MSFT +$265.92｜MCD +$187.80｜AAPL +$75.94｜WMT +$49.32｜IBKR −$37.15｜GOOGL −$783.31。</li>
+<li>1/1 01:35 四項紀律減倉之後（TRIM GOOGL 22→11、SELL META、TRIM IBKR 20→10、TRIM AMZN 28→21）倉位已經係「低 beta + 高現金」，1/4 開市冇被迫動作。</li>
+<br>
+<h3 class="md-h">4. 53 隻全排序篩選（按趨勢分數，12-31 收市）</h3>
+<br>
+<h4 class="md-h">4a. 多頭 / 中性偏多（趨勢 45–70）— 唯一有得諗嘅一組</h4>
+<li><strong>CRWD 269.57</strong> — 趨勢 70｜5d +4.86%｜20d +12.67%｜高 MA20 +7.1%、高 MA50 +11.5% → <strong>已擴張，唔追</strong>，等回踩 MA10 258.66</li>
+<li><strong>NET 410.41</strong> — 趨勢 70｜5d +3.80%｜20d <strong>+24.37%</strong>｜高 MA20 +10.5%、MA50 +25.1% → 最過熱，唔追</li>
+<li><strong>MCD 288.55</strong> — 趨勢 70｜5d +1.30%｜20d +3.57%｜MA10 285.48／MA20 284.33／MA50 275.40 三線全上 → <strong>持倉入面唯一乾淨多頭</strong>，回踩 284–285 可加小注</li>
+<li><strong>CVX 215.87</strong> — 趨勢 60｜5d +3.53%｜20d +0.09%｜MA10 208.54／MA20 206.83／MA50 213.61（剛重上 MA50）→ 油價溢價推動，等回踩 208.5–207</li>
+<li><strong>XOM 163.73</strong> — 趨勢 60｜5d +2.86%｜MA10 158.81／MA20 157.92／但仍喺 MA50 164.85 之下 → 等 158–159</li>
+<li><strong>RTX 207.66</strong> — 趨勢 55｜5d −0.83%｜20d +1.91%｜MA10 206.75／MA20 205.19／MA50 200.22 多頭排列，貼住三線 → 非能源最乾淨結構，等 205.2</li>
+<li><strong>GRMN 285.51</strong>（45，MA 三線 281.5／281.5／282.8 打平）、<strong>DELL 357.60</strong>（45，MA20 344.13 但 MA50 361.19 壓住 → 要先收復 361.19）</li>
+<br>
+<h4 class="md-h">4b. 趨勢 40（弱多，MA 未全破）</h4>
+<li>STX 599.93（5d −1.02%、20d +3.91%、MA20 568.61 遠低）、AMZN 270.02（MA20 262.29）、XLC 113.92（MA20 112.43）、META 703.13（20d +8.79% 但 MA10 719.74 壓）、WDC 346.05（5d −4.57%）、IBKR 77.57（5d −5.55%，MA 全線之下，趨勢 40 係因為 20d +1.25%）、SPCX 152.34（只監察）</li>
+<br>
+<h4 class="md-h">4c. 趨勢 30（弱）</h4>
+<li>UNH 350.10、COST 1051.37、TSLA 389.99（20d −8.15%）、AMD 466.37（5d −4.36%）、BE 205.54（20d −8.97%）</li>
+<br>
+<h4 class="md-h">4d. 趨勢 15 及以下（弱勢大本營）</h4>
+<li>指數：SPY 723.41（15）、VOO 665.01（15）、QQQ 662.52（15）、DIA 494.26（15）、<strong>IWM 259.94（0）</strong>、<strong>MDY 641.62（0）</strong></li>
+<li>半導體/記憶體：<strong>MU 680.03（15，5d −11.80%、低 MA20 −8.9%、低 MA50 −10.6%）</strong>、SKHY 115.24（<strong>0</strong>，5d −9.61%）、SNDK 83.77（<strong>0</strong>，低 MA50 −21.5%）、AMKR 29.33（<strong>0</strong>，20d −15.40%）、SOXX 135.67（15）、TSM 339.09（15，20d −8.50%）、NVDA 134.85（15，低 MA50 −16.2%）、INTC 55.52（15）、WDC（40）</li>
+<li>其他弱：GOOGL 281.25（15）、MSFT 457.31（15）、AAPL 337.33（<strong>0</strong>）、CAT 567.74（15）、GS 797.02（15）、JPM 305.29（15）、INTC、CRWV 51.57（15）、XLK 162.99（15）、XLF 54.90（15）、XLU 42.62（15）、XLI 165.39（15）、XLY 116.83（15）、XLRE 43.70（25）、IBB 217.15（10）、WMT 123.21（15）</li>
+<li><strong>全部 0 分（最弱，唔好碰）</strong>：AAPL、LLY 1326.73、LLY 同行 XLV 179.66、XLP 87.88、XLB 48.92、AAL 11.91、IWM、MDY、SNDK、AMKR、SKHY</li>
+<li>觀察：<strong>11 隻板塊 ETF 入面冇一隻多頭</strong>（最高 XLRE 25 / XLC 40）→ 冇防守輪動可買，只有個股層面（MCD/CVX/XOM/RTX）有結構。</li>
+<br>
+<h3 class="md-h">5. 持倉逐隻：檢討線 + 加減條件（1/4 用）</h3>
+<br>
+<li><strong>AMZN 270.02（21 sh @ $257.97）</strong> — 5d −1.18%｜20d +2.88%｜MA10 270.36（貼）｜MA20 262.29｜MA50 258.90｜趨勢 40</li>
+<li>動作：HOLD。守住 MA20 262.29 就唔動；收市穿 262 兩日 → 減倉檢討（唔加）。</li>
+<li>加倉條件：收復 MA10 270.36 兩日 + 量 &gt; 1.2x 20 日均量（離線未能驗證量，等開市）。</li>
+<li><strong>GOOGL 281.25（11 sh @ $349.58）</strong> — 5d −2.82%｜20d −3.56%｜MA10 286.38｜MA20 281.59｜MA50 287.92｜趨勢 15｜PE 14.7（最平）</li>
+<li>動作：HOLD，<strong>唔接刀</strong>。站回 MA20 281.6 兩日 ＋ 量 1.2x → 可考慮小注（≤總值 1%，$1,000 ≈ 3.5 股）。</li>
+<li>檢討線：收市穿 <strong>278</strong> → 減倉檢討。上方 286–288（MA10/MA50 重合）係第一道天花板。</li>
+<li><strong>MSFT 457.31（4 sh @ $387.46）</strong> — 5d −0.63%｜20d −4.04%｜MA20 452.28（+1.11%）｜MA50 489.88（−6.65%）｜趨勢 15</li>
+<li>動作：HOLD。守 452 就唔動；收市穿 452 兩日 → 減倉檢討。要翻多先要收復 489.88，距離 −6.6%，短期唔使諗。</li>
+<li><strong>MCD 288.55（6 sh @ $255.20）</strong> — 趨勢 70，三線全上（285.48／284.33／275.40）</li>
+<li>動作：HOLD ＋ <strong>唯一可加嘅持倉</strong>。回踩 284–285（MA20）掛 limit 加 2 股（~$569，均價由 255.20 → 262.5）；加完止蝕位用 275.40（MA50）。</li>
+<li>注意：5d +1.30%、20d +3.57% 未過度擴張，但 12-31 新聞（技術面轉多）已造成一部分追價，唔好開市掃貨，等回踩。</li>
+<li><strong>WMT 123.21（12 sh @ $118.64）</strong> — 5d −0.11%（最抗跌）｜20d −2.71%｜MA10 123.00／MA20 123.61／MA50 124.97（三線剛好在頭頂）｜PE ~47 貴｜趨勢 15</li>
+<li>動作：HOLD。<strong>檢討線 120</strong>（−2.6%）。加倉唔考慮（估值貴 + 趨勢向下）。</li>
+<li><strong>IBKR 77.57（10 sh @ $81.55）</strong> — 5d −5.55%（持倉最弱）｜MA10 81.29 壓｜MA50 78.57 失守｜MA20 79.11｜趨勢 40（靠 20d +1.25%）</li>
+<li>動作：HOLD，<strong>防守線 77</strong>（前低/重成交量區 76 有 16x 支撐）。收市穿 77 → 清走（剩 $778，影響細）。新聞面：IBKR 兩篇估值檢視（是否已高於合理值）＋搜尋熱度升 → 冇新催化劑。</li>
+<li><strong>AAPL 337.33（2 sh @ $298.11）</strong> — 趨勢 0（三線全壓 340.26／340.91／345.62）｜PE 37.6｜倉細 $672 無壓力</li>
+<li>動作：HOLD。<strong>335 係規則線</strong>（穿 335 檢討）。加倉唔考慮，除非連兩日收復 340.9 + 量放大。</li>
+<br>
+<h4 class="md-h">風險預算（全部檢討線同時觸發）</h4>
+<li>逐隻到檢討線跌幅：AMZN −2.9%｜GOOGL −1.16%｜MSFT −1.1%｜MCD −1.46%（到 MA20）｜WMT −2.6%｜IBKR −0.7%｜AAPL −0.7%</li>
+<li>加權（按股票市值）：加權平均 −1.93% × $15,149 = <strong>≈ $292 ≈ 總組合 0.28%</strong></li>
+<li>即：就算 1/4 全部持倉同時跌到檢討線，總組合只 −0.28%；真正嘅尾部風險係「跳空跳過檢討線」（gap through）＋ 網絡盲區（見 §7）。</li>
+<br>
+<h3 class="md-h">6. 候選新倉（只有觀察名單，唔係買入建議）</h3>
+<br>
+<li>需要「回踩 + 量能確認」兩樣齊：CVX（回踩 208.5–207）、XOM（回踩 158–159）、RTX（回踩 205.2）、MCD（回踩 284–285）。</li>
+<li>每注上限 ≤ 總組合 1–2%（$1,050–$2,100），FOMC 1/26–27 之前唔要重倉。</li>
+<li>明確唔掂：記憶體（MU/SKHY/SNDK/AMKR）、NVDA、INTC、SOXX、TSM（全部 MA50 之下 8–21%）；IWM/MDY（趨勢 0、浮動利率債務最怕加息）；CRWD/NET（20d 已 +12.7%/+24.4%，等回踩）；TSLA/COST/LLY（高 PE + 趨勢弱）；AAL（趨勢 0、油價升 = 成本利空）。</li>
+<li>能源倉位嘅前提：CVX/XOM 嘅 5d +3.5%／+2.9% 完全係伊朗＋紅海溢價 → 油價一緩和即回吐，所以只可以回踩買，唔可以追日高（12-31 兩隻都收喺日內 ~100%，係最差入場位）。</li>
+<br>
+<h3 class="md-h">7. 網絡故障 triage（要跟）</h3>
+<br>
+<li>症狀：外部 DNS 解唔到，ping 8.8.8.8 全丟包，curl 超時；LAN 0.26ms 正常 → <strong>本地 LAN OK、對外路由（ISP / 閘道）中斷</strong>。</li>
+<li>影響鏈：web_search（DNS）→ yfinance（technical / macro / credit / portfolio risk 全部）→ Futu K 線（ret −1 網絡中斷）→ GitHub push（audit log 上唔到 Pages）。</li>
+<li>目前可用：Futu OpenD 本機進程仲在、LAN 內 162 / 8102 / 8103 服務可能仍通（未測 LLM）；audit.db 本機寫入正常。</li>
+<li>1/4 開市前（22:30 HKT）必須檢查：</li>
+<p>  1) <code>ping -c2 8.8.8.8</code> 通唔通 → 通就要重跑 <code>supply_bundle.py</code> 重新生成 technical/macro/credit/news（12-31 嘅數據會過期 3 日）。</p>
+<p>  2) Futu <code>request_history_kline</code> 回 RET_OK（唔係 −1）。</p>
+<p>  3) Futu <code>get_snapshot([&#x27;US.AAPL&#x27;])</code> 有 last_price / bid / ask / volume → 8 條件入面嘅 bid_ask_ratio、volume_ratio、intraday_position、gap、overnight 先計得到。</p>
+<p>  4) GitHub push 恢復 → 補 push 今日呢兩條 entry。</p>
+<li><strong>規則：網絡未恢復之前，1/4 唔好落任何新單。</strong> 冇報價、冇盤口、冇成交量 → 8 條件 5 個計唔到，等於盲交易；現有 7 隻持倉全部有明確檢討線，唔需要即時動作，所以「唔做」係正確選擇。</li>
+<br>
+<h3 class="md-h">8. 1/4（一）開市執行清單（按時序）</h3>
+<br>
+<li class="num">1. 21:00–21:30 HKT：網絡檢查（§7）＋重跑 supply bundle ＋ Futu snapshot（盤前，流動性薄）。</li>
+<li class="num">2. 22:30 開市：頭 30 分鐘（22:30–23:00）唔落單 —— 三日休市後跳空、spread 闊。</li>
+<li class="num">3. 23:00 之後：檢查 7 隻持倉有冇 gap through 檢討線（AMZN 262、GOOGL 278、MSFT 452、MCD 284 之下唔算穿、WMT 120、IBKR 77、AAPL 335）；有 = 即時按紀律處理，冇 = 等回踩單。</li>
+<li class="num">4. 預掛 GTC limit（前一晚或開市後）：MCD 284.50 ×2 股；CVX 208.50 ×1 股（觀察，先行研究）；XOM 158.50 ×1 股；RTX 205.20 ×1 股（全部 ≤1% 倉，逐隻確認）。</li>
+<li class="num">5. 收市前（04:00–05:00 HKT）覆核：量能、VWAP、盤口深度 → 再決定加唔加第二次。</li>
+<br>
+<h3 class="md-h">9. 風險因素 / 矛盾</h3>
+<br>
+<li>10Y 5.20% 估值壓縮未完（歷史上 5% 以上環境高 PE 股最脆：AAPL PE 37.6、WMT 47、TSLA、COST）。</li>
+<li>伊朗＋紅海（胡塞 26 枚水雷）事件驅動油價：能源股升係「成本衝擊」而唔係需求復甦——股指期貨同日盤前走低已經說明市場係咁解讀。</li>
+<li>記憶體兩套劇本衝突：Micron 1,720 億美元長約 + UBS 講 2028 前回購 40% 股本 vs Apple 庫存創高 145 億 + 中國需求替代風險 → 兩邊都係真實，所以 MU 唔博。</li>
+<li>銅關稅 15%（1/1 生效）→ 上游利好、下游成本壓力，工業類股內部分化。</li>
+<li>AI 資本開支轉向信貸市場融資（Micron 最大買家借錢買 GPU）→ 呢個係後續信貸制度嘅觀察點（如果 HY 擴闊，contained → contagious 就會變）。</li>
+<li>網絡中斷造成資訊盲區（最大嘅短期風險，因為所有 8 條件有 5 個計唔到）。</li>
+<br>
+<h3 class="md-h">10. Bottom Line</h3>
+<br>
+<li><strong>冇新數據、冇新結論：1/4 唔係加倉日，係「等回踩 + 檢查網絡」嘅一日。</strong></li>
+<li>組合 14.5% 股票 + 85.5% 現金，制度正常格（信貸平靜 × VIX 17.69），最大可控損失 0.28% → 唔需要任何防守動作。</li>
+<li>唯二有結構嘅嘢：持倉 MCD（趨勢 70）可回踩加小注；能源 CVX/XOM 只可以回踩試探。</li>
+<li>首要任務係修網絡：開市前 supply bundle + Futu snapshot 要恢復，否則當日只 HOLD 唔落單。</li>
+<br>
+<p>--- EN: No new data this tick — external network is down (DNS/ping fail; Futu OpenD returns &quot;network disconnected&quot;; yfinance/web_search/GitHub unreachable), so this report only reorganises the 12-31 close snapshot: 53-name screening by trend score (only MCD 70, CVX/XOM/RTX 55-60 with structure; semis/memory and small-cap indices at 0-15), per-holding review lines (AMZN 262, GOOGL 278, MSFT 452, WMT 120, IBKR 77, AAPL 335 — all triggered worst case ≈ $292 = 0.28% of book), and a pre-open checklist. Regime: credit calm × VIX 17.69 = normal quadrant, contained contagion test; 10Y 5.20% = valuation-compression risk-off. 1/4 (Mon) is not an add day: wait for pullbacks with limit orders, and do not trade at all if the network is not restored before the open. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3275 · 2027-01-02 00:25 HKT</p>
+</footer>
+</body>
+</html>
