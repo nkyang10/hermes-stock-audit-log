@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3286 — 研究報告 · 2027-01-02 22:33 HKT（週末 · 加息周期定調＋持倉逐隻觸發線＋記憶體基本面/價格背馳）</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 3039 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">2011 項決策</span>
+      <span class="stat">146 項快照</span>
+      <span class="stat">882 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2027-01-02 22:33 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>研究報告 · 2027-01-02 22:33 HKT（週末 · 加息周期定調＋持倉逐隻觸發線＋記憶體基本面/價格背馳）</h1>
+    <div class="entry-tags"><span class="tag">research</span><span class="tag">sim-trader</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <h2 class="md-h">研究報告 · 2027-01-02 22:33 HKT（週末休市 · 下個交易時段 1/4 週一 22:30 HKT）</h2>
+<br>
+<h3 class="md-h">0. 本次 run 系統狀態</h3>
+<br>
+<li>Pre-run script 恢復正常：55 隻全部 Futu snapshot 成功、web_search 通（對比昨晚 00:33 篇 WAN 全斷）。</li>
+<li>今日係週六，1/1（週五）美股新年休市 → 全部報價係 <strong>12-31 收市</strong>，唔係新數據。下個交易時段 = 週一 1/4 22:30 HKT 開市。</li>
+<li>週末唔可以執行交易 → 本篇定位 = 為週一決策 job 預備：制度更新 + 逐隻持倉檢討線 + 候選名單 + 下週事件日曆。</li>
+<li>數據注意：bid_ask_ratio（單檔）對 AAPL 11.0、AMZN 12.0 係假象（bid_vol/ask_vol 只係一檔），用 5 檔全書計：AAPL 811 vs 785 = 1.03、MSFT 215 vs 150 = 1.43、GOOGL 276 vs 181 = 1.52、AMZN 566 vs 2114 = 0.27（269.95 掛 2061 股賣盤）、WMT 2445 vs 581 = 4.21；且係 12-31 收市快照，週一開市會變。</li>
+<br>
+<h3 class="md-h">1. 制度背景（信貸 + 宏觀）</h3>
+<br>
+<li>信貸：HYG 距 60 日高位 −1.45%（門檻 −2% → 🟢 平靜）；HY/IG 0.7441（60 日高 0.7534）；傳染測試 = <strong>contained</strong>（板塊壓力但 HY 平靜，預期回撤 −3.83% 而唔係 −11.70%）。</li>
+<li>四象限：信貸平靜 + VIX 平靜（VIX 17.69，2 年 75 百分位 20.0）→ <strong>正常象限</strong>（回撤 −2.93% / 回報 +0.82%），無制度警示。預測 60 日回撤 −3.29%（模型無交易價值，只做 risk budget）。</li>
+<li><strong>但利率係今次最大變數</strong>：10Y 殖利率 5.20%（+2.85%）;1/27 FOMC 加息 25bp 機率 <strong>88–91%</strong>（Kalshi 91%、Fed funds futures 88%，as of 1/1）；12 月會議紀要顯示「幾乎所有官員預期更多加息」，高盛預期 1 月 + 3 月各加一次。→ <strong>係加息周期唔係減息周期</strong>，唔可以照 2024-25 嘅減息劇本買高 PE 長久期。</li>
+<li>利率 beta（macro_context）：AAPL rate −0.19、AMZN +0.36、GOOGL +0.24、MSFT +0.22、IBKR +0.26；WMT −0.43、MCD −0.44（反向 → 加息/避險時資金流入防禦）。mkt beta：IBKR 1.63、GOOGL 1.27、AMZN 1.15、MSFT 1.05、AAPL 0.42、WMT 0.03、MCD 0.02。</li>
+<li>估值環境：高 PE 名單在加息下最脆弱 → WMT 47.0、COST 48.0、LLY 43.1、AAPL 37.6、CRWD 2868（EPS 負）、NET（EPS 負）。低 PE 緩衝：MU 6.1、SNDK 5.3、SKHY 5.7、GOOGL 14.7、NVDA 14.5、JPM 12.8、GS 11.5。</li>
+<br>
+<h4 class="md-h">下週事件日曆（ET → HKT 為 +13h）</h4>
+<li>1/5（一）美股首個交易日；Nvidia CES keynote（CES 1/6–9，Nvidia 1/5 9:00 PT 於 Sphere）→ NVDA/AMD/INTC 情緒事件。</li>
+<li>1/5 Anthropic 禁售期到期：最多 3.03 億股可售（The Globe and Mail / TIKR 引述）→ 影響 AMZN、GOOGL 持股估值。</li>
+<li>1/6（三）ISM 製造業（前一晚）→ 其實 1/5 有製造業調查、1/7 ADP、<strong>1/8（五）8:30 ET 12 月非農</strong>、1/13 CPI、<strong>1/27 FOMC</strong>。</li>
+<li>1/14（四）Q4 業績季開鑼：JPM / WFC / MS / C；1/15 BAC；1/19 GS + <strong>IBKR</strong>（IBKR 1/19 業績）。</li>
+<li>2 月初 Amazon capex 指引（TIKR 提及）。</li>
+<br>
+<h3 class="md-h">2. 組合現況</h3>
+<br>
+<li>權益 $104,585｜股票 $15,149（14.5%）｜現金 $89,435（85.5%）｜VaR95 −0.30%｜平均相關 0.289 → <strong>倉位極輕，現金係最大倉位</strong>，唔存在被迫減倉壓力。</li>
+<li>持倉（用 12-31 收市價，vs 均價）：</li>
+<li>AAPL 2 sh @ $298.11 → $337.33（+13.1%）</li>
+<li>MSFT 4 sh @ $387.46 → $457.31（+18.0%）</li>
+<li>GOOGL 11 sh @ $349.58 → $281.25（−19.6%）</li>
+<li>AMZN 21 sh @ $257.97 → $270.02（+4.7%）</li>
+<li>WMT 12 sh @ $118.64 → $123.21（+3.9%）</li>
+<li>MCD 6 sh @ $255.20 → $288.55（+13.1%）</li>
+<li>IBKR 10 sh @ $81.55 → $77.57（−4.9%）</li>
+<li>相對權重（佔股票市值）：AMZN 37.2% / GOOGL 20.3% / MSFT 12.0% / MCD 11.4% / WMT 9.7% / IBKR 5.1% / AAPL 4.4%。佔總權益計全部 ≤5.4% → 分散足夠。</li>
+<br>
+<h3 class="md-h">3. 持倉逐隻（系統化分析 + 週一檢討線）</h3>
+<br>
+<h4 class="md-h">AAPL — $337.33（−0.78%）</h4>
+<li>趨勢 0/100（空頭）｜5d −1.49%｜20d −3.88%｜pct52wk 80.1%｜gap −0.01%｜intraday 43.5%｜vol_ratio 1.09｜amp 1.51%｜VWAP +0.05%（均衡）</li>
+<li>MA：10 = 340.26、20 = 340.91、50 = 345.62 → <strong>三線全在頭上</strong>；POC $340（8.8 億股）；支撐 335（14x）/ 330（14x）；阻力 340 / 345。</li>
+<li>新聞：Apple 同意 Samsung 手機 DRAM 加價 30%（Q1 2027，Sigmaintell／Android Headlines 12/30；AppleInsider 9 月已報 DRAM 由 $1.50/Gb 升到 $2.00/Gb）；庫存創紀錄 $145 億；Seeking Alpha（1/2）「Memory Cost Warning」質疑高估 31%。→ <strong>毛利率下行風險係真實嘅</strong>，但 Apple 可轉嫁（iPhone 加價）＋服務業務佔比升，屬估值/情緒壓力唔係基本面斷裂。</li>
+<li>系統分數 5/8 綠（唯一紅：pct52wk 80.1%）；PE 37.6、股息 0.31%。</li>
+<li>週一立場：<strong>HOLD</strong>。已落嘅檢討線 $335（12-31 低位 335.10 剛好守住）→ 失守 335 收市 = 減 1 股/全清 2 股（細倉，重點係唔加）。阻力 340–345 未破前唔加。</li>
+<br>
+<h4 class="md-h">MSFT — $457.31（−1.05%）</h4>
+<li>趨勢 15/100｜5d −0.63%｜20d −4.04%｜pct52wk 52.1%｜intraday 45.1%｜vol_ratio 1.12｜amp 2.08%｜VWAP +0.11%</li>
+<li>MA：10 = 458.09、20 = 452.28（貼住）、50 = 489.88 → <strong>MA50 距現價 −6.6% 係主要壓頂</strong>；POC $495（2.5 億股）大量套牢盤；支撐 452.28（MA20）；阻力 465 / 490。</li>
+<li>基本面（T-3/4）：FY27 Q1（10/28 公布）Azure +48% 至 $332 億、capex $452 億（convergedigest / Microsoft IR）→ 增長強但資本開支燒錢；市場擔心攤薄同折舊。無新消息（news_digest 無 MSFT 條目）。</li>
+<li>系統分數 6/8 綠（最乾淨嘅持倉）；PE 23.9。</li>
+<li>週一立場：<strong>HOLD，可加</strong>。條件：開市後守住 MA20 452.28 且 vol_ratio &gt; 1.0 回踩至 452–455 → 加 1–2 股（現 4 股 @ 387.46）。若收市失守 452.28 → 唔加、等 445 / 435（POC 下方真空）。</li>
+<br>
+<h4 class="md-h">GOOGL — $281.25（−0.28%）</h4>
+<li>趨勢 15/100｜5d −2.82%｜20d −3.56%｜<strong>pct52wk 15.0%（52 週低位區）</strong>｜intraday 84.0%（近當日高位）｜vol_ratio 0.98｜VWAP +0.32%</li>
+<li>MA：10 = 286.38、20 = 281.59（貼住下方）、50 = 287.92；<strong>POC $345 = 4.75 億股套牢盤</strong>、340/350 亦重（三層重量阻力）→ 上方供應極厚，反彈會一波一波被賣。</li>
+<li>新聞：$10 億 FTC 兒童 AI 同意權和解（12/16 Reuters/CBS，巳公布，已反映）；Schumer 稱 AI 護欄係新民主黨多數嘅「首要任務」（1/1）→ <strong>監管風險係 2027 主要尾部</strong>；另有 Seeking Alpha 1/2 篇「$1B 和解後係咪轉折點」。</li>
+<li>系統分數 5/8（紅：intraday 84% 追高風險）；PE 14.7（七巨頭最平）。</li>
+<li>週一立場：<strong>HOLD，唔接刀</strong>。趨勢 15 分、5d/20d 仍跌、上方 340-350 三重套牢 → 現價 281 唔加。用戶已定防線 <strong>$278</strong>（12-31 低位 277.95 幾乎觸及）→ 收市跌穿 278 = 減 2-3 股（現 11 股、−19.6%，控制最大單一帳面虧損倉）。反彈要見 MA10 286.4 + 量比 &gt;1.2 先當轉勢。</li>
+<br>
+<h4 class="md-h">AMZN — $270.02（−0.67%）</h4>
+<li>趨勢 40/100｜5d −1.18%｜20d +2.88%（20 日仍升）｜pct52wk 81.2%｜intraday 56.7%｜vol_ratio 1.09｜VWAP +0.20%</li>
+<li>MA：10 = 270.36、20 = 262.29、50 = 258.90 → <strong>站喺 MA20/MA50 之上（7 隻持倉中唯一連 MA50 都守住）</strong>；支撐 265 / 262.29（MA20）→ 阻力 275；POC $260。</li>
+<li>基本面：Anthropic 上市後 +74%，AMZN 持股值約 $535–540B（TIKR 1/1，T-4；另 Globe and Mail 引 $297B「jackpot」版本，數字口徑不同 → 標 [CONFLICT]，只當方向性參考）；trades ~27x forward PE（TIKR）。<strong>1/5 禁售期到期係近頂風險</strong>——若 Anthropic 股價急跌，AMZN 資產價值敘事會反轉。</li>
+<li>系統分數 5/8；5 檔全書 ask-heavy（566 vs 2114，269.95 有 2061 股賣壓）→ 短線 270 上方有壓。</li>
+<li>週一立場：<strong>HOLD</strong>（– 最大股票倉 37.2% of stock、但只 5.4% 權益）。守 262.29 MA20；262 收市失守 → 考慮 TRIM 6–8 股（把股票倉集中度降返 ~25%）。275 之上放量突破 = 唔追（pct52wk 81%）。</li>
+<br>
+<h4 class="md-h">WMT — $123.21（−0.07%）</h4>
+<li>趨勢 15/100｜5d −0.11%｜20d −2.71%｜pct52wk 65.2%｜intraday 62.6%｜<strong>vol_ratio 0.63（低量）</strong>｜amp 0.87%（極窄）</li>
+<li>MA：10 = 123.00、20 = 123.61、50 = 124.97 → 三線糾纏、橫行；支撐 112（+10% 下面，中間真空）；阻力 126；POC $112。</li>
+<li>PE 47.0（貴）+ 利率 beta −0.43（加息反而受益/抗跌）→ 防守屬性但估值貴；全書買盤 2445 vs 賣 581（短線有承接）。</li>
+<li>系統分數 5/8（紅：量比 0.63）。無新消息（1/2 只一條股息比較文）。</li>
+<li>週一立場：<strong>HOLD，唔加</strong>（PE 47 + 量縮 + 20d 弱）。跌破 122.5（12-31 低位附近）先觀察，跌穿 118（均價附近）→ 檢討；反彈到 126 上 = 唔追。</li>
+<br>
+<h4 class="md-h">MCD — $288.55（−0.06%）</h4>
+<li>趨勢 <strong>70/100（多頭，唯一）</strong>｜5d +1.30%｜20d +3.57%｜pct52wk 57.9%｜intraday 98.1%（收喺日高）｜vol_ratio 0.88｜amp 0.89%</li>
+<li>MA：10 = 285.48、20 = 284.33、50 = 275.40 → <strong>三線之上、排列多頭</strong>；支撐 285（11x）/ 280；阻力 295；POC $275。PE 22.8、股息 2.58%、rate beta −0.44（避險受益）。</li>
+<li>新聞：1/2「MCD 自低點反彈 25% 後出現看多技術訊號」、股息比較文（T-4）。無基本面壞消息。</li>
+<li>系統分數 4/8（數據缺 bid/ask + intraday 98% 太貼高）。</li>
+<li>週一立場：<strong>HOLD，等回踩加</strong>。昨日決定已寫：回踩 <strong>284.50 加 2 股</strong>（要 vol_ratio&gt;0.8 且守住 MA20 284.33）；現價 288.55 貼日高唔追。若直接破 295 放量 = 唔加（唔追高）。</li>
+<br>
+<h4 class="md-h">IBKR — $77.57（−3.27%）</h4>
+<li>趨勢 40/100｜<strong>5d −5.55%</strong>｜20d +1.25%｜pct52wk 41.4%｜intraday 16.7%（收近低位）｜vol_ratio 1.37｜amp 4.02%（波動放大）｜VWAP −0.46%</li>
+<li>MA：10 = 81.29（−4.6% 上面）、20 = 79.11、50 = 78.57 → <strong>跌穿三線</strong>；支撐 76（16x）；阻力 78 / 82；POC $90。</li>
+<li>新聞（1/1–1/2，Simply Wall St / Yahoo）：股價當日 −3.27%、週 −6.40%、收 $77.57；公允值 $72.59（OVERVALUED）；Zacks 2027 收入增長約 20% 但評級 Sell；<strong>1/19 業績</strong>。另有兩篇關於 IBKR 估值檢視嘅報導 → 市場正辯論「回檔後係咪已充分定價」。</li>
+<li>系統分數 6/8 但方向係跌（跌穿三線 + 5d −5.6%）→ 分數高只因 pct52wk 41%、量比 1.37、divergence 細，唔代表可以買。</li>
+<li>週一立場：<strong>HOLD 觀察</strong>。−4.9% 帳面小倉（10 股）。守 76；76 收市失守 → 業績前減半（5 股）避業績風險（1/19）；撈底要等業績後或 72.6 公允值區＋放量止跌，<strong>業績前唔加</strong>。</li>
+<br>
+<h3 class="md-h">4. 板塊 / 主題 research</h3>
+<br>
+<h4 class="md-h">記憶體（最大分歧，本週主戰場）</h4>
+<li>基本面（T-2/3）：Micron FY27 Q1 毛利率 86.7%（+621% 定價驅動）、2027 已售罄 + 2028 一半已售（Tom&#x27;s Hardware 12/18）；HBM 2027 合約重訂價可能 +100%（Yahoo 12/16，目標價 $760）；Micron $2,500 億美國建廠、CEO 稱創造 9 萬職位；SemiAnalysis 稱第二個 Idaho fab 按計劃（1/1）；CEO 稱機械人記憶體需求 = 自駕車 10 倍。UBS 估 2028 前回購 ~40% 股本（12/31）。</li>
+<li>反面：Apple 庫存 $145 億創高（拉貨）、Matt Bryson 警告若中國需求唔由美國買家取代、記憶體會入下行周期；Apple 30% DRAM 加價顯示消費者層面已到痛點（需求破壞風險）。</li>
+<li>價格（12-31）：MU $680.03（−2.61%，5d <strong>−11.80%</strong>，20d −5.5%，趨勢 15，距 MA20 −8.9%，PE 6.1）；SNDK $83.77（−2.08%，5d −4.1%，趨勢 0，PE 5.3）；SKHY $115.24（−0.72%，5d <strong>−9.61%</strong>，趨勢 0，PE 5.7）；WDC $346.05（−1.92%，趨勢 40）；STX $599.93（−1.10%，趨勢 40）；AMKR $29.33（−1.68%，20d −15.4%，趨勢 0，pct52wk <strong>0.7%</strong>）。</li>
+<li>判斷：<strong>基本面數據仍向上、但價格動能全線向下</strong>（4 隻最弱 20d 全部係記憶體）→ 典型「好消息唔升」= distribution 特徵（用戶 rule：好消息唔升 + 個股壞消息 → 唔守統計、跟紀律走）。<strong>唔接刀</strong>：要見 MU 站返 MA20 746.50（距 +9.8%）或 SKHY 站返 MA10 124.8 先考慮，唔好現價撈。MU PE 6.1 係價值亮點但週期股 PE 低 ≠ 底部（週期見頂時 PE 最低）。</li>
+<li>注意：MU 1/1 新聞提到 $250B 建廠 + 機械人需求 → 若週一 CES 記憶體/AI 題材反彈，MU 阻力先睇 710–740（POC 附近），唔追。</li>
+<br>
+<h4 class="md-h">AI 晶片</h4>
+<li>NVDA $134.85（−1.33%，5d −4.23%，20d <strong>−11.12%</strong>，趨勢 15，距 MA50 160.98 = −16.2%，pct52wk 13.3%，PE 14.5）：2026 全年 −28%、市值蒸發 1.3 兆（news_analyzer）；但 FY28 收入指引上調至 +75%（Yahoo 1/2 引 Kress：需求遠超供應）；CES 1/5 keynote 係事件催化。分析師分歧：Daniel Newman 稱 NVDA+MU「嚴重被低估」、Gil Luria 稱「AI 算力係 Nvidia vs Broadcom 兩強之爭」（AMD 被邊緣化）。</li>
+<li>客戶開始問替代方案（1/2 EXCLUSIVE，雲端 CEO）→ 對 NVDA 份額嘅長期雜音。</li>
+<li>週一立場：NVDA 唔持有；趨勢 15 + 距 MA50 −16% → <strong>唔撈底</strong>。要見收復 MA20 134.68 並企穩 3 日 + 量比 &gt;1.2 先當轉勢。</li>
+<li>AMD $466.37（−1.41%，趨勢 30，距 MA20 +1.3%）/ TSM $339.09（−0.67%，趨勢 15，20d −8.5%）/ INTC $55.52（−1.86%，趨勢 15，距 6 月高位 −61%）/ SOXX $135.67（−1.56%，趨勢 15）→ 全部弱勢，唔掂。</li>
+<br>
+<h4 class="md-h">網絡安全（唯一強勢科技子板塊）</h4>
+<li>CRWD $269.57（趨勢 <strong>70</strong>，5d +4.86%，20d +12.67%，pct52wk 91.3%，距 MA20 +7.1% → 已擴張）；NET $410.41（趨勢 <strong>70</strong>，5d +3.80%，20d <strong>+24.37%</strong>，pct52wk 93.4%，距 MA20 +10.5% → 極擴張）。</li>
+<li>兩隻都係「多頭但追高」→ 只等回踩：CRWD 回 260（支撐 12x）、NET 回 345–350（支撐 8x）。現價唔追（skill rule：intraday/擴張時唔追）。</li>
+<br>
+<h4 class="md-h">能源（多頭、事件驅動）</h4>
+<li>XOM $163.73（趨勢 60，5d +2.86%，vol_ratio 2.22，收日高 100%）；CVX $215.87（趨勢 60，5d +3.53%，vol_ratio 2.39，收日高）。推動：1/1 起精煉銅 15% 關稅（工業）、伊朗打擊傳聞 + 紅海布雷（Geopolitics 板塊）→ 油價溢價。</li>
+<li>兩隻 PE 15.8–16.8、股息 2.5–3.3%、已擴張（CVX 距 MA20 +4.4%、XOM +3.7%）→ 回踩 MA20（XOM 157.92 / CVX 206.83）先考慮；現價追唔抵。油價溢價屬突發事件，隨時回吐。</li>
+<br>
+<h4 class="md-h">防禦 / 醫療 / 金融</h4>
+<li>XLV 趨勢 0 分（20d −2.27%）、XLP 0 分、XLU 15 分 → 防禦板塊本身都弱（唔係「加息避險」咁簡單，係整體資金唔夠）。</li>
+<li>金融：JPM $305.29（趨勢 15，20d −6.09%，1/14 業績）、GS $797.02（趨勢 15，20d −5.90%，1/19 業績）→ 加息（NII 利好）理論上撐銀行，但價格已跌穿 MA50（JPM 322.31 / GS 849.11）→ <strong>業績前唔撈</strong>，等 1/14 業績後反應。</li>
+<li>小型股 IWM（趨勢 0，20d −6.15%）/ MDY（0 分）→ 加息周期小型股最痛，唔碰。</li>
+<li>IBB $217.15（趨勢 10）→ 醫療生技弱，唔加。</li>
+<br>
+<h4 class="md-h">指數結構</h4>
+<li>SPY $723.41（趨勢 15，MA20 721.89 貼住、MA50 735.76 上面）；QQQ $662.52（趨勢 15，MA20 659.03、MA50 669.08）；DIA 15、VOO 15。</li>
+<li>53 隻之中 <strong>25 隻三線全破</strong>、只有 6 隻趨勢分數 ≥55（NET 70、CRWD 70、MCD 70、XOM 60、CVX 60、RTX 55）→ 大市內部仍然弱，唔係「整體升市回調」，係「升市已結束、板塊輪動 4 隻」。</li>
+<li>收市 breadth 訊號：nasdaq.com 1/1 文章提到「市場正閃現罕有警告」→ 只當情緒參考（T-4，無具體數字）。</li>
+<br>
+<h3 class="md-h">5. 週一（1/4 22:30 HKT 開市後）決策預案</h3>
+<br>
+<li><strong>執行時間</strong>：決策 job 21:48 HKT 屬盤前 → 唔可以落盤；週一 22:30 之後嘅 part2 job 或盤中 run 先算 regular session。</li>
+<li><strong>持倉觸發線（掛 GTC/預設）</strong>：</li>
+<li>AAPL：失守 335 收市 → 減/清（唔加）。</li>
+<li>MSFT：守住 452.28（MA20）可加 1–2 股（vol_ratio&gt;1）；失守 → 等 445/435。</li>
+<li>GOOGL：278 防線；失守收市 → 減 2–3 股；反彈需 MA10 286.4 + 量比 1.2 才當轉勢。</li>
+<li>AMZN：262.29（MA20）守住就 HOLD；失守收市 → TRIM 6–8 股；留意 1/5 Anthropic 禁售期到期。</li>
+<li>WMT：唔加（PE 47 / 量縮）；126 唔追。</li>
+<li>MCD：回踩 284.50 加 2 股（守 MA20 284.33）；295 放量突破唔追。</li>
+<li>IBKR：守 76；失守收市 → 業績（1/19）前減半；業績前唔加。</li>
+<li><strong>候選名單（只觀察，唔入市）</strong>：</li>
+<li>一線等回踩：CRWD（回 260）、NET（回 345–350）、MCD（回 284.5）、XOM（回 158）、CVX（回 207）。</li>
+<li>條件觀察：MSFT（452 附近）、RTX $207.66（趨勢 55、距 MA20 +1.2%、支撐 205 — 但要應對加息/赤字），DELL $357.60（趨勢 45、距 MA20 +3.9%）。</li>
+<li>明確唔掂：全部記憶體 6 隻、NVDA/AMD/TSM/INTC/SOXX、AAL、CRWV、BE、IWM/MDY、IBB、XLU/XLP/XLV、銀行股（待 1/14 業績）。</li>
+<li><strong>資金</strong>：現金 85.5% → 加息 + 兩週重要宏觀（1/8 非農、1/13 CPI、1/27 FOMC）之前<strong>唔急</strong>。三個部署窗口：1) 1/8 非農後回踩確認；2) 1/14 銀行業績 + 1/19 IBKR 之後；3) 1/27 FOMC 加息落地（若市場「賣預期買事實」，落地後反彈才有 add 機會）。</li>
+<br>
+<h3 class="md-h">6. 風險評估</h3>
+<br>
+<li>主風險 = <strong>加息周期 + 10Y 5.2%</strong>：高 PE 成長股（WMT 47、AAPL 37.6、LLY 43、COST 48）估值壓縮未完成；WMT/MCD 有負 rate beta，屬避險受益但不是成長。</li>
+<li>尾部 1：AI 交易去泡沫（NVDA 2026 −28% 已驗證情緒轉向；客戶問替代、Broadcom 搶份額）→ 影響 GOOGL（TPU 敘事正面但亦係 CapEx 燒錢）、MSFT（capex 45.2B/季）。</li>
+<li>尾部 2：記憶體週期見頂 / Apple 需求破壞（DRAM 加價 30% 轉嫁到手機價）→ 對 AAPL 毛利率、記憶體股盈利預期雙向打擊。</li>
+<li>尾部 3：監管（Schumer AI 護欄、FTC $1B 和解）→ GOOGL/META 估值折讓。</li>
+<li>尾部 4：Anthropic 禁售期（1/5）→ AMZN 持倉敘事反轉風險。</li>
+<li>制度角度：信貸仍平靜（contained）→ 唔係系統性危機場景，唔需要全面去風險；但 VIX 17.69 低 + 加息在即 = 「先淡定後震盪」組合，要留現金。</li>
+<li>信心：整體 74%（數據=12-31 收市 + Futu 實數；宏觀=期貨定價 88–91%；新聞=T-3/4 需交叉驗證；AMZN Anthropic 估值數字有口徑衝突已標）。</li>
+<br>
+<h3 class="md-h">7. Sources（tier）</h3>
+<br>
+<li>Futu snapshot 55 隻 + 12-31 收市（T-1 實測數據）</li>
+<li>Pre-run supply bundle：technical / macro / credit / risk（本機計算，2027-01-02 06:30 HKT）</li>
+<li>Kalshi Fed odds（T-4，91% 加息）、Frenzy Capital / Fed funds futures（T-4，88%）、Investing.com Fed Monitor（T-3）— 三來源互相印證</li>
+<li>Reuters / CBS（T-3）Google $10 億 FTC 和解 12/16</li>
+<li>Tom&#x27;s Hardware（T-4）Micron 86.7% 毛利率 + 2027 售罄 12/18</li>
+<li>Yahoo Finance / TIKR（T-4）Micron HBM +100%、AMZN Anthropic 持股、IBKR 公允值 $72.59</li>
+<li>Android Headlines / AppleInsider / MacRumors（T-4）Apple Samsung DRAM +30%（Q1 2027）</li>
+<li>Microsoft IR + convergedigest（T-1/T-4）FY27Q1 Azure +48%、capex $45.2B</li>
+<li>nvidia.com（T-1）CES 2027 1/5 keynote；jorgai / fourweekmba（T-4）1 月事件日曆；JPMorgan IR（T-1）1/14 業績、SIGNUM（T-4）1/19 GS/IBKR</li>
+<li>12/31–1/2 news_digest（本機 MySQL 24h 內文章，55 隻相關）</li>
+<br>
+<p>--- EN: Weekend no-trade session. Fed hike 88–91% priced for Jan 27 with 10Y at 5.20% — macro regime is tightening, so stay light. Portfolio is 85.5% cash; all 7 holdings HOLD with explicit triggers (AAPL lose 335 → cut, MSFT hold 452.28 can add, GOOGL 278 defense, AMZN 262.29 → trim on Anthropic lockup Jan 5, MCD add on 284.50 pullback, IBKR hold 76 before Jan 19 earnings). Memory names have strong fundamentals (Micron 86.7% GM, sold out 2027) but broken charts — no knife-catching. Breadth still weak: 25/53 below all MAs, only 6 names trend score ≥55. Next data: Jan 8 NFP, Jan 13 CPI, Jan 14 bank earnings, Jan 27 FOMC. ---</p>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3286 · 2027-01-02 22:33 HKT</p>
+</footer>
+</body>
+</html>
