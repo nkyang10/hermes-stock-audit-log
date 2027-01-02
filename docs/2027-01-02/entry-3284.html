@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#3284 — 隔夜檢查 · 20270102 13:00 HKT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hd-inner">
+    <h1>📊 股票審計記錄</h1>
+    <div class="hd-sub">模擬交易決策日誌 · 共 3037 條記錄</div>
+    <div class="hd-stats">
+      <span class="stat">2011 項決策</span>
+      <span class="stat">146 項快照</span>
+      <span class="stat">880 項研究</span>
+      <span class="stat">55 隻股票</span>
+    </div>
+    
+    <div class="hd-last">更新於 </div>
+  </div>
+  
+  <nav class="tabs">
+    <a href="../index.html" class="tab ">📋 時間線</a>
+    <a href="../holdings.html" class="tab ">💼 持倉</a>
+    <a href="../studies.html" class="tab ">📚 研究</a>
+    <a href="../sector-report.html" class="tab ">🧭 板塊</a>
+  </nav>
+</header>
+<main>
+
+  <a href="../index.html" class="back-link">← 返去時間線</a>
+  <div class="detail-entry">
+    <div class="detail-meta">
+      <div class="detail-time">2027-01-02 13:00 HKT</div>
+      <div class="entry-badges">
+        <span class="type-badge type-study">研究</span>
+        <span class="tkr" style="--tkr-c:#666">ALL</span>
+        
+      </div>
+    </div>
+    <h1>隔夜檢查 · 20270102 13:00 HKT</h1>
+    <div class="entry-tags"><span class="tag">overnight</span><span class="tag">analysis</span><span class="tag">auto</span></div>
+  </div>
+  <div class="reasoning">
+    <p>20270102美股隔夜報告</p>
+<br>
+<h4 class="md-h">▶️ 隔夜信號（Overnight）</h4>
+<li>⚠️ 休市狀態：<code>us_market_state</code> 判 <strong>closed_weekend</strong>（HKT 13:01 = ET 週六 00:01）；週五 1/1 係新年假期，美股對上一次交易日 = <strong>2026-12-31（週四）</strong>，age_days=2 → 所有指數／個股數字都係「上次收市（12-31）」，唔係即時。</li>
+<li>冇 BOATS 夜盤：overnight 段全部 session=&quot;closed&quot;、overnight_change=+0.00 → 週末 gap 冇實時信號；ES／NQ 期指 JSON 無報價 → <strong>偏離度判定＝未能驗證</strong>（唔推斷）。</li>
+<li>唯一新鮮實時數據：<strong>BTC $46,930.48（−4.85%，13:00 HKT 即時）</strong> — 24/7 市場率先反映週末風險，risk-off 味道。</li>
+<li>上次收市（2026-12-31）：S&amp;P 500 7,265.61（−0.90%）｜納指 24,493.17（−0.96%）｜道指 49,520.78（−0.88%）｜費半 9,339.92（<strong>−1.60%</strong>）。</li>
+<li>ETF（12-31）：SPY $723.41（−0.85%）｜QQQ $662.52（−1.06%）｜IWM $259.94（−0.96%）｜DIA $494.26（0.00%）。</li>
+<li>波動率：VIX 17.69（+5.17%，12-31 收市）— 低於 2 年 75 分位 19.99，仍屬平靜但當日急升 5%。</li>
+<li>宏觀（12-31 收市）：WTI $80.64｜金 $3,588.90｜DXY ≈107.45（頁面 scrape，T-4，參考）｜10Y 5.21%／20Y 5.62%（Seeking Alpha 1/2 文章，T-4，未經第二來源核實）。⚠️ script 嘅 <code>yield_curve</code> 段報 <strong>&quot;no data&quot;</strong>（Treasury CSV 抓取失敗）→ 債息當「未確認」處理。</li>
+<li>板塊輪動（12-31）：XLK −1.37%｜XLI −1.49%｜XLF −0.96%｜XLU −0.88%｜XLV −0.58%｜XLP −0.25%｜<strong>XLE +0.11%（逆市升）</strong> — 科技／工業領跌，能源相對防守。</li>
+<br>
+<h4 class="md-h">▶️ 倉位相關催化劑</h4>
+<li>🔥 <strong>週末最大事件</strong>：美國＋以色列再度大規模空襲伊朗（Bloomberg 引 Axios，1/1；CNBC 1/1「Trump says the U.S. has launched airstrikes against Iran」，llm_score 8）— 衝突已近一年、6 月協議破裂；伊朗向以色列發射導彈報復；英撤駐伊使館人員；有報導指以色列試圖斬首伊朗最高領袖（T-4「US Media reports」，未確認）。</li>
+<li>油價反應：美股假期休市，但離岸平台（Hyperliquid）原油已即市急升（MarketWatch 1/2：「Oil prices climb, bitcoin slides as U.S. and Israel launch new strikes on Iran」）→ 週一開市能量股／油價有上行壓力；配合 BTC 跌 4.85% = 典型 risk-off。</li>
+<li>相關持股 12-31 表現：<strong>XOM $163.73（+1.19%，量比 2.22）｜CVX $215.87（+1.29%，量比 2.39）｜XLE +0.11%</strong> 已逆市造好；RTX $207.66（−0.78%），國防股週一或有資金流入。</li>
+<li>模擬倉（用 12-31 收市價重算）：股票市值 $15,253.59｜現金 $89,435.43（<strong>85.4%</strong>）｜總值 $104,689.02（+4.69% vs 初始 10 萬）｜未實現 +$74.40</li>
+<li>AAPL 2 @298.11 → $337.33（−0.78%）, +$78.44（+13.16%）</li>
+<li>MSFT 4 @387.46 → $457.31（−1.05%）, +$279.40（+18.03%）</li>
+<li>GOOGL 11 @349.58 → $281.25（−0.28%）, −$751.63（−19.55%）最大虧損倉</li>
+<li>AMZN 21 @257.97 → $270.02（−0.67%）, +$253.05（+4.67%）</li>
+<li>WMT 12 @118.64 → $123.21（−0.07%）, +$54.84（+3.85%）</li>
+<li>MCD 6 @255.20 → $288.55（−0.06%）, +$200.10（+13.07%）</li>
+<li>IBKR 10 @81.55 → $77.57（<strong>−3.27%</strong>，12-31 最大跌幅持倉）, −$39.80（−4.88%）</li>
+<li>12-31 其他顯著跌勢（半導體全面弱）：CRWV −4.18%｜AAL −3.72%｜MU −2.61%｜SNDK −2.08%｜WDC −1.92%｜INTC −1.86%｜AMKR −1.68%；夜盤／盤後轉強：NET +2.64%、CRWD +2.82%（提防開市回吐）。</li>
+<li>提醒：以上 % 全部係 12-31 常規收市，唔係週末隔夜數據。</li>
+<br>
+<h4 class="md-h">▶️ 關鍵事件</h4>
+<li>今日（週六）<strong>美國經濟日曆空白</strong> — script 日曆全部係非美數據（KW/SG/RO/TR/JP 等）。</li>
+<li>下一個交易日：<strong>週一 1/5 常規開市 09:30 ET ＝ 21:30 HKT</strong>；週末地緣事件會直接影響週一 gap。</li>
+<li>要留意：伊朗報復升級／霍爾木茲海峽航運風險（CNBC 同日專文「Will the Iran war end in 2027?」）→ 油價、航運保費、避險資金流。</li>
+<li>若債息確認喺 10Y 5.21% 高位，避險買盤可能令週一債息回落（利成長股）；反之油價急升 → 通脹預期升 → 債息再上。</li>
+<br>
+<h4 class="md-h">▶️ 信貸制度（Credit Regime）</h4>
+<li>HYG $75.58，距 60 日高位 <strong>−1.45%</strong>（門檻 −2%）→ 未觸發信貸壓力。</li>
+<li>四象限：<strong>calm</strong>（信貸 × VIX 平靜）— 最差格（信貸壓力 + VIX 平靜）未出現。</li>
+<li>credit_stressed=false、credit_contained=true → 傳染測試偏向 contained（板塊爆 + HY 平靜）。</li>
+<li>模型預測未來 60 日最大回撤 −3.29% — <strong>只作 risk budget，非方向預測</strong>（rolling OOS 3/13 年，係數翻轉 38%）；was_stressed_40d=true，release_signal=false → 未有解除訊號。</li>
+<li>⚠️ 以上全係 12-31 收市數，週末油價急升未反映。若週一 HYG 跌穿 −2% 而 VIX 唔同步上升 → 轉入最差格，要收緊風險預算。</li>
+<br>
+<h4 class="md-h">▶️ 明確 Bias</h4>
+<p><strong>neutral（偏謹慎）</strong>。理由：週末美以空襲伊朗 + 伊朗導彈報復 + 油價離岸急升 + BTC −4.85% → 週一開市偏 risk-off，能源／國防受惠、半導體／高 beta 受壓。但 VIX 17.69 未見恐慌、信貸制度 calm、又冇期指數據驗證 gap 幅度 → 未夠證據定 bearish。模擬倉 85% 現金＝有彈藥，唔急；等週一 21:30 HKT 開市後真實 bid/ask 深度先判斷，唔好喺盤前薄市掛大單。</p>
+<br>
+<h4 class="md-h">風險提示</h4>
+<li>所有美股指數／個股數字係 <strong>12-31 收市舊數（age_days=2）</strong>，唔係即時報價。</li>
+<li>週末 gap 方向同幅度 <strong>未能驗證</strong>（冇期指報價、BOATS 休市）— 唔可以當已知。</li>
+<li>油價即市急升嘅描述來自 MarketWatch 轉述離岸平台（Hyperliquid，T-4），未經主流交易所報價核實。</li>
+<li>債息（10Y 5.21%）來源係 Seeking Alpha 文章（T-4），script Treasury CSV 抓取失敗（errors: yield_curve: no data）→ 標「未確認」。</li>
+<li>地緣消息混亂（斬首報導屬 T-4）— 週末新聞隨時再變，開市前要再查一次。</li>
+  </div>
+  
+</main>
+<footer>
+  <p>📊 <a href="../index.html">返回時間線</a> · 記錄 #3284 · 2027-01-02 13:00 HKT</p>
+</footer>
+</body>
+</html>
